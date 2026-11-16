@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2차 연구 결과</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f3f5f8;--surface:#fff;--surface-2:#eef1f5;--ink:#111519;--ink-2:#4b5462;--ink-3:#7d8794;--line:#dbe0e7;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--e3:#9a55d6;--warn:#b7791f;--good:#0ca30c;--bad:#d03b3b;--goal:rgba(27,175,122,.10);
+--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1015;--surface:#161b22;--surface-2:#1c222b;--ink:#eef1f5;--ink-2:#a9b2be;--ink-3:#78828f;--line:#2a323d;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--e3:#b276e6;--warn:#d69e2e;--goal:rgba(25,158,112,.16);--shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -14px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1015;--surface:#161b22;--surface-2:#1c222b;--ink:#eef1f5;--ink-2:#a9b2be;--ink-3:#78828f;--line:#2a323d;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--e3:#b276e6;--warn:#d69e2e;--goal:rgba(25,158,112,.16);--shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -14px rgba(0,0,0,.7)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR",system-ui,"Malgun Gothic",sans-serif;line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 16px 90px}.back{font-size:13px}a{color:var(--s1)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin-top:18px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.25;font-weight:600;letter-spacing:-.02em;margin:10px 0 0}h2{font-size:21px;font-weight:600;margin:0 0 6px}h3{font-size:16px;font-weight:600;margin:20px 0 6px}
+.dek{color:var(--ink-2);max-width:72ch;margin:12px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px 24px;margin-top:22px}
+.card p,.card li{color:var(--ink-2);font-size:14.5px}b,strong{color:var(--ink);font-weight:600}
+.num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);letter-spacing:.08em}
+.small{font-size:13px!important;color:var(--ink-3)!important}
+code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}nav.toc a{font-size:12.5px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--ink-2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.tile2{background:var(--surface-2);border-radius:10px;padding:14px 16px}.tile2 .k{font-size:12.5px;color:var(--ink-3)}.tile2 .v{font-size:22px;font-weight:600;margin:4px 0 2px;line-height:1.3}.tile2 .s{font-size:12.5px;color:var(--ink-2)}
+ul.big li{font-size:15px;margin:8px 0}
+.callout{background:var(--surface-2);border-left:3px solid var(--s2);border-radius:6px;padding:12px 16px;margin:12px 0;font-size:15px;color:var(--ink)}
+.tbl{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink-3);font-weight:500;background:var(--surface-2);white-space:nowrap}td.c,th.c{text-align:center;white-space:nowrap}
+.ci{display:block;font-size:11.5px;color:var(--ink-3)}
+.ok{color:var(--good);font-weight:600;white-space:nowrap}.no{color:var(--bad);font-weight:600;white-space:nowrap}.warn{color:var(--warn);font-weight:600;white-space:nowrap}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart .grid{stroke:var(--line);stroke-width:1}.chart .axis{fill:var(--ink-3);font-size:11px}.chart .lab{fill:var(--ink-2);font-size:12px}.chart .val{fill:var(--ink);font-size:12px;font-weight:500}
+.chart .bar{fill:var(--ink-3);opacity:.55}.chart .bar.hi{fill:var(--s1);opacity:1}.chart .ref{stroke:var(--s2);stroke-width:2;stroke-dasharray:4 3}
+.chart .goal{fill:var(--goal)}.chart .goal-t{fill:var(--s3);font-size:12px;font-weight:500}
+.chart .pt-dqn{fill:var(--s1);stroke:var(--surface);stroke-width:2}.chart .pt-ppo{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+.chart .ln{stroke-width:2}.chart .ln.c1{stroke:var(--s1)}.chart .ln.c2{stroke:var(--s2)}.chart .ln.c3{stroke:var(--s3)}.chart .dot.c1{fill:var(--s1)}.chart .dot.c2{fill:var(--s2)}.chart .dot.c3{fill:var(--s3)}
+.chart .pt-base{fill:var(--ink);stroke:var(--surface);stroke-width:2}.chart .cell-na{fill:var(--surface-2)}.chart .cellv{font-size:12.5px;font-weight:600}
+.chart .hov:hover .bar,.chart .hov:hover circle:not([fill=transparent]){opacity:1;stroke:var(--ink);stroke-width:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink-2);margin-top:10px}.legend .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sw.dqn{background:var(--s1)}.sw.rul{background:var(--s3)}.sw.ppo{background:var(--s2)}.sw.base{background:var(--ink);border-radius:2px}.sw.goal{background:var(--goal);border:1px solid var(--s3);border-radius:2px}
+.maps{display:grid;grid-template-columns:1fr;gap:8px;max-width:680px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}@media (max-width:700px){.qa{grid-template-columns:1fr}}
+.qa .q{background:var(--surface-2);border-radius:10px;padding:14px 16px;border-top:3px solid var(--e3)}.qa b{display:block;margin-bottom:4px}.qa span{font-size:13.5px;color:var(--ink-2)}
+.steps{counter-reset:s;list-style:none;padding:0;margin-top:12px}.steps li{position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line)}.steps li:last-child{border-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:var(--ink);font:600 13px/28px "IBM Plex Mono",monospace;text-align:center}
+.steps .when{display:block;font-size:13px;color:var(--ink-3)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12.5px;line-height:1.5;padding:8px 10px;border-radius:6px;white-space:pre-line;max-width:320px;opacity:0;transition:opacity .08s;z-index:9}
+footer{margin-top:30px;font-size:12.5px;color:var(--ink-3)}
+@media (max-width:700px){.card{padding:18px 16px}}
+</style></head><body><div class="wrap">
+
+<a class="back" href="index.html">← 결과 모아보기</a>
+<div class="eyebrow">핸드오버 AI 연구 · 2차 · 첫 실행 결과 · 2026-11-16</div>
+<h1>2차 연구 첫 결과: 무엇을 알아냈나</h1>
+<p class="dek">설계도(<a href="research_architecture.html">연구 구조도 3판</a>)대로 0단계 점검부터 전체 조합 탐색까지 처음으로 끝까지 돌렸다.
+이 페이지는 그 결과를 처음 읽는 사람도 알 수 있게 쉬운 말로 정리한 것이다. 모든 숫자는 <b>학습에 쓰지 않은 평가 세션</b>에서 잰 값이고,
+"실제 망"(측정 당시 기지국이 실제로 한 판단)과 비교한 것이다.</p>
+<nav class="toc"><a href="#tldr">한눈에</a><a href="#s0">0단계 점검</a><a href="#bias">중요 발견</a><a href="#s1">1단계 위험</a><a href="#s2">2단계 신호</a>
+<a href="#base">기준선</a><a href="#grid">전체 조합</a><a href="#heat">조합 지도</a><a href="#why">무엇이 결과를 바꾸나</a><a href="#mean">의미</a><a href="#who">모델이 찾는 것</a><a href="#free">3 dB 풀기</a><a href="#next">다음 할 일</a><a href="#how">실험 방법</a></nav>
+
+<div class="card" id="tldr"><div class="num">한눈에</div><h2>결과 요약</h2><div class="tiles"><div class="tile2"><div class="k">4가지 성공 기준을 모두 넘은 조합</div><div class="v">0 / 72</div><div class="s">약전계 기준(95% 구간 위쪽 끝 ≤ +0.2%p)에서 전부 걸림</div></div><div class="tile2"><div class="k">평균값으로 허용치를 지킨 것 중 최고</div><div class="v">Double DQN · D +둘 다 · 위험 자동 위험 규칙 · 신호 LSTM</div><div class="s">HO +31% · 핑퐁 +93% · 약전계 +0.18%p · 손실 +0.80 dB</div></div><div class="tile2"><div class="k">허용치 무시하고 HO를 가장 많이 줄인 쪽</div><div class="v">Double DQN · D +둘 다 · 위험 LightGBM · 신호 GRU</div><div class="s">HO +37% · 핑퐁 +98% · 대신 약전계 +0.50%p · 손실 +1.28 dB</div></div><div class="tile2"><div class="k">돌린 정책 학습</div><div class="v">720회</div><div class="s">72구성 × 5분할 × 시드 2 (+ 기준선 35회) · 43분</div></div></div>
+<ul class="big">
+<li><b>핑퐁은 거의 다 없앨 수 있다.</b> 강화학습 정책 대부분이 핑퐁을 90% 넘게 줄였다(목표 80%). HO도 30% 안팎 줄었다(목표 30%).</li>
+<li><b>진짜 벽은 "약한 신호 시간이 늘지 않게"다.</b> 이동을 줄이면 약전계(−105 dBm 이하) 시간이 조금씩 는다. 72개 조합 모두 이 기준을 엄격하게(95% 구간 위쪽 끝으로) 보면 통과하지 못했다. 평균값으로만 보면 15개가 허용치 안이다.</li>
+<li><b>미래 예측(1·2단계)을 넣어도 평균적으로 나아지지 않았다.</b> Double DQN 기준 예측 없음(A) 효용 +58%, 둘 다 넣음(D) 평균 +58%. 결과 차이를 가장 많이 만든 건 예측기가 아니라 <b>정책 종류</b>(차이의 29%)였다.</li>
+<li><b>측정 자체에 큰 함정이 있었다.</b> 폰이 이웃 셀 신호를 서빙 셀보다 4~6 dB 낮게 보고한다(<a href="#bias">중요 발견</a>). 그래서 지금의 "약전계 증가"는 실제보다 부풀려졌을 수 있다. 이번 결과로 "AI가 실패했다"고 결론 내리기는 이르다.</li>
+</ul></div>
+<div class="card" id="s0"><div class="num">01 · 0단계</div><h2>재생 환경 점검: 시뮬레이터를 믿어도 되나</h2>
+<p>모든 실험은 측정 로그를 다시 틀어 "이때 다르게 판단했다면?"을 계산하는 재생 환경 위에서 돈다. 그래서 먼저 이 환경이 제대로 도는지 7가지를 점검했다.</p>
+<div class="tbl"><table><tr><th>점검</th><th>무엇을 봤나</th><th>결과</th><th class="c">판정</th></tr>
+<tr><td>① 원본 재현</td><td>실제 망 행동을 그대로 넣으면 원래 HO·핑퐁 수가 나오나</td><td>HO 1987/1987건, 핑퐁 353/353건 (31세션 전부 일치)</td><td class="c"><span class="ok">✔ 통과</span></td></tr>
+<tr><td>② 기존 코드와 일치</td><td>고정 A3 규칙 결과가 예전 <code>ho_review</code>와 같은가</td><td>HO 1773 · 핑퐁 226 · 강제 243 모두 일치</td><td class="c"><span class="ok">✔ 통과</span></td></tr>
+<tr><td>③ 이웃 vs 서빙 측정</td><td>HO 직전 "이웃으로 본" 목표 셀 RSRP − 직후 "서빙으로 본" RSRP</td><td>중앙값 -4.0 dB (이웃 값이 낮음) → G2 보정값 0.0 dB</td><td class="c"><span class="warn">⚠ 아래 발견</span></td></tr>
+<tr><td>④ 보류 가시율</td><td>옮긴 뒤에도 원래 셀이 이웃 목록에 보이는 비율</td><td>30초 안 56%, 60초 안 41%</td><td class="c"><span class="warn">⚠ 절반 수준</span></td></tr>
+<tr><td>⑤ 누수 점검</td><td>판단 시점 뒤의 데이터를 지워도 입력이 똑같나</td><td>300건 무작위 검사 전부 같음</td><td class="c"><span class="ok">✔ 통과</span></td></tr>
+<tr><td>⑥ SINR 추정기</td><td>HO 직전 추정 SINR vs 직후 실측 SINR 오차</td><td>LightGBM 4.9 dB · 선형식 5.9 dB</td><td class="c"><span class="ok">✔ 통과</span></td></tr>
+<tr><td>⑦ 주파수 간 보정</td><td>대역 쌍별 이웃→서빙 차이</td><td>목표 셀이 직전에 보인 주파수 간 HO 25건뿐 → 대역 쌍마다 5건 이하</td><td class="c"><span class="warn">⚠ 표본 부족</span></td></tr>
+</table></div>
+<p class="small">SINR 추정 오차 약 5 dB는 작지 않다. 그래서 SINR 관련 숫자는 이 페이지에서 참고용으로만 쓴다. 주파수 간 이동(S2)은 표본이 너무 적어 이번 실행에서는 결론을 내지 않는다.</p></div>
+<div class="card" id="bias"><div class="num">02 · 중요 발견</div><h2>폰은 이웃 셀 신호를 실제보다 낮게 보고한다</h2>
+<div class="callout"><b>한 줄로:</b> 같은 셀이라도 "이웃"으로 잴 때가 "서빙"으로 잴 때보다 4~6 dB 낮게 찍힌다. 그리고 이웃 값은 자주 갱신되지 않고 멈춰 있다.</div>
+<div class="tiles">
+<div class="tile2"><div class="k">원래 셀: 서빙 → 이웃으로 바뀌는 순간</div><div class="v">-6 dB</div><div class="s">중앙값 (n=1756) · 셀은 그대로인데 값만 뚝 떨어짐</div></div>
+<div class="tile2"><div class="k">목표 셀: HO 직전 두 행 사이 변화</div><div class="v">59%</div><div class="s">가 정확히 0 dB · 이웃 값이 멈춰 있음(동결)</div></div>
+<div class="tile2"><div class="k">실제 HO 직전, 목표 셀이 3 dB 이상 셌던 비율</div><div class="v">5%</div><div class="s">중앙값으로는 오히려 4 dB 약하게 보임</div></div>
+</div>
+<h3>이게 왜 중요한가</h3>
+<ul>
+<li><b>보류 결과가 불리하게 나온다.</b> 정책이 이동을 보류하면 원래 셀 신호를 이웃 목록에서 읽는다(가정 G1). 그런데 이웃 값이 4~6 dB 낮게 찍히니, 보류하면 신호가 실제보다 나빠진 것처럼 계산된다. 즉 <b>지금 결과의 "신호 손실"과 "약전계 증가"는 실제보다 부풀려졌을 가능성이 크다.</b></li>
+<li><b>"3 dB 기준"이 사실상 7~9 dB 기준이 된다.</b> 실제 망은 폰 눈에 목표 셀이 아직 약해 보일 때 이미 옮긴다. 그래서 "이웃이 3 dB 이상 세지면 후보"라는 규칙은 실제 망보다 훨씬 늦게 반응한다.</li>
+<li><b>1단계가 배운 상황과 정책이 묻는 상황이 다르다.</b> 1단계는 "실제 망이 옮긴 순간"으로 배우는데, 그 순간이 A3 후보 시점이었던 경우는 2.7%뿐이다. 그래서 1단계 성능이 정책 개선으로 잘 이어지지 않을 수 있다.</li>
+</ul>
+<p class="small">처음 설계한 G2(보수) 규칙은 "이웃 값이 높게 나오면 깎는다"였는데, 실제로는 반대 방향이라 보정값이 0이 됐다. 다음 단계에서 "이웃 값에 +4 dB 정도를 더하는" 보정 가정을 추가해 결과가 얼마나 바뀌는지 보는 것을 제안한다.</p></div>
+<div class="card" id="s1"><div class="num">03 · 1단계</div><h2>핑퐁이 될 이동을 미리 알 수 있나</h2>
+<p>실제 망이 셀을 옮긴 1949건마다 "30초 안에 원래 셀로 돌아왔나"를 맞히게 했다. 돌아온 비율은 18%다.
+점수는 <b>PR-AUC</b>(핑퐁이라고 짚은 것 중 진짜 비율과 진짜 핑퐁 중 잡아낸 비율을 함께 보는 점수)로 본다. 아무것도 모르고 찍으면 0.18이 나온다.</p>
+<svg class="chart" viewBox="0 0 640 212" role="img"><line x1="150.0" y1="24" x2="150.0" y2="190" class="grid"/><text x="150.0" y="206" class="axis" text-anchor="middle">0.00</text><line x1="255.0" y1="24" x2="255.0" y2="190" class="grid"/><text x="255.0" y="206" class="axis" text-anchor="middle">0.15</text><line x1="360.0" y1="24" x2="360.0" y2="190" class="grid"/><text x="360.0" y="206" class="axis" text-anchor="middle">0.30</text><line x1="465.0" y1="24" x2="465.0" y2="190" class="grid"/><text x="465.0" y="206" class="axis" text-anchor="middle">0.45</text><line x1="570.0" y1="24" x2="570.0" y2="190" class="grid"/><text x="570.0" y="206" class="axis" text-anchor="middle">0.60</text><g class="hov" data-tip="Logistic
+PR-AUC 0.393 · ROC-AUC 0.756
+Brier 0.131
+묶음별 0.50, 0.42, 0.43, 0.38, 0.39"><rect x="0" y="22" width="640" height="30" fill="transparent"/><text x="140" y="41.0" class="lab" text-anchor="end">Logistic</text><path d="M150,26 h271.1 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-271.1 z" class="bar hi"/><text x="431.1" y="41.0" class="val">0.39</text></g><g class="hov" data-tip="XGBoost
+PR-AUC 0.365 · ROC-AUC 0.725
+Brier 0.133
+묶음별 0.46, 0.38, 0.38, 0.36, 0.36"><rect x="0" y="54" width="640" height="30" fill="transparent"/><text x="140" y="73.0" class="lab" text-anchor="end">XGBoost</text><path d="M150,58 h251.5 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-251.5 z" class="bar"/><text x="411.5" y="73.0" class="val">0.36</text></g><g class="hov" data-tip="GRU
+PR-AUC 0.365 · ROC-AUC 0.743
+Brier 0.136
+묶음별 0.46, 0.46, 0.41, 0.34, 0.37"><rect x="0" y="86" width="640" height="30" fill="transparent"/><text x="140" y="105.0" class="lab" text-anchor="end">GRU</text><path d="M150,90 h251.3 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-251.3 z" class="bar"/><text x="411.3" y="105.0" class="val">0.36</text></g><g class="hov" data-tip="자동 위험 규칙
+PR-AUC 0.345 · ROC-AUC 0.691
+Brier 0.136
+묶음별 0.38, 0.30, 0.30, 0.33, 0.30"><rect x="0" y="118" width="640" height="30" fill="transparent"/><text x="140" y="137.0" class="lab" text-anchor="end">자동 위험 규칙</text><path d="M150,122 h237.7 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-237.7 z" class="bar"/><text x="397.7" y="137.0" class="val">0.35</text></g><g class="hov" data-tip="LightGBM
+PR-AUC 0.345 · ROC-AUC 0.729
+Brier 0.135
+묶음별 0.36, 0.39, 0.35, 0.35, 0.37"><rect x="0" y="150" width="640" height="30" fill="transparent"/><text x="140" y="169.0" class="lab" text-anchor="end">LightGBM</text><path d="M150,154 h237.2 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-237.2 z" class="bar"/><text x="397.2" y="169.0" class="val">0.34</text></g><line x1="276.8" y1="18" x2="276.8" y2="190" class="ref"/><text x="276.8" y="12" class="axis" text-anchor="middle">찍기 수준 0.18</text></svg>
+<ul><li><b>가장 단순한 Logistic이 1등</b>이었다. 복잡한 트리(XGBoost·LightGBM)나 GRU가 이기지 못했다. 데이터가 2천 건 정도라 복잡한 모델의 이점이 없다.</li>
+<li>찍기 수준(0.18)의 약 2배라서 <b>정보는 분명히 있지만, 핑퐁을 확실하게 짚을 수준은 아니다</b>. 핑퐁의 80%를 잡으려면 정상 이동도 꽤 많이 막아야 한다.</li>
+<li>자동 위험 규칙("최근 떠난 셀로 돌아가나" + 문턱)도 0.35로 학습 모델과 크게 차이 나지 않는다.</li></ul></div>
+<div class="card" id="s2"><div class="num">04 · 2단계</div><h2>10초 뒤 신호를 미리 알 수 있나</h2>
+<p>지금 셀의 RSRP가 10초 뒤 몇 dB 변할지 맞히게 했다. 점수는 평균 오차(MAE, 낮을수록 좋음)다.</p>
+<svg class="chart" viewBox="0 0 640 194" role="img"><line x1="150.0" y1="6" x2="150.0" y2="172" class="grid"/><text x="150.0" y="188" class="axis" text-anchor="middle">0.00</text><line x1="255.0" y1="6" x2="255.0" y2="172" class="grid"/><text x="255.0" y="188" class="axis" text-anchor="middle">1.75</text><line x1="360.0" y1="6" x2="360.0" y2="172" class="grid"/><text x="360.0" y="188" class="axis" text-anchor="middle">3.50</text><line x1="465.0" y1="6" x2="465.0" y2="172" class="grid"/><text x="465.0" y="188" class="axis" text-anchor="middle">5.25</text><line x1="570.0" y1="6" x2="570.0" y2="172" class="grid"/><text x="570.0" y="188" class="axis" text-anchor="middle">7.00</text><g class="hov" data-tip="LSTM
+10초 뒤 오차 5.42 dB
+5초 4.64 · 15초 5.79
+현재값 대비 +9.5%
+3 dB 이상 하락 적중 44%"><rect x="0" y="4" width="640" height="30" fill="transparent"/><text x="140" y="23.0" class="lab" text-anchor="end">LSTM</text><path d="M150,8 h321.1 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-321.1 z" class="bar hi"/><text x="481.1" y="23.0" class="val">5.42 dB</text></g><g class="hov" data-tip="LightGBM
+10초 뒤 오차 5.44 dB
+5초 4.69 · 15초 5.92
+현재값 대비 +9.1%
+3 dB 이상 하락 적중 45%"><rect x="0" y="36" width="640" height="30" fill="transparent"/><text x="140" y="55.0" class="lab" text-anchor="end">LightGBM</text><path d="M150,40 h322.2 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-322.2 z" class="bar"/><text x="482.2" y="55.0" class="val">5.44 dB</text></g><g class="hov" data-tip="GRU
+10초 뒤 오차 5.46 dB
+5초 4.70 · 15초 5.79
+현재값 대비 +8.6%
+3 dB 이상 하락 적중 45%"><rect x="0" y="68" width="640" height="30" fill="transparent"/><text x="140" y="87.0" class="lab" text-anchor="end">GRU</text><path d="M150,72 h323.7 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-323.7 z" class="bar"/><text x="483.7" y="87.0" class="val">5.46 dB</text></g><g class="hov" data-tip="현재값 유지
+10초 뒤 오차 6.04 dB
+5초 4.89 · 15초 6.62
+현재값 대비 +0.0%
+3 dB 이상 하락 적중 0%"><rect x="0" y="100" width="640" height="30" fill="transparent"/><text x="140" y="119.0" class="lab" text-anchor="end">현재값 유지</text><path d="M150,104 h358.1 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-358.1 z" class="bar"/><text x="518.1" y="119.0" class="val">6.04 dB</text></g><g class="hov" data-tip="자동 감쇠 추세
+10초 뒤 오차 6.04 dB
+5초 4.90 · 15초 6.63
+현재값 대비 -0.0%
+3 dB 이상 하락 적중 0%"><rect x="0" y="132" width="640" height="30" fill="transparent"/><text x="140" y="151.0" class="lab" text-anchor="end">자동 감쇠 추세</text><path d="M150,136 h358.3 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-358.3 z" class="bar"/><text x="518.3" y="151.0" class="val">6.04 dB</text></g></svg>
+<div class="tbl"><table><tr><th>모델</th><th class="c">5초 뒤</th><th class="c">10초 뒤</th><th class="c">15초 뒤</th><th class="c">현재값 대비</th><th class="c">3 dB 이상 하락 적중</th></tr>
+<tr><td><b>현재값 유지</b></td><td class='c'>4.89</td><td class='c'>6.04</td><td class='c'>6.62</td><td class='c'>+0.0%</td><td class='c'>0%</td></tr><tr><td><b>자동 감쇠 추세</b></td><td class='c'>4.90</td><td class='c'>6.04</td><td class='c'>6.63</td><td class='c'>-0.0%</td><td class='c'>0%</td></tr><tr><td><b>LightGBM</b></td><td class='c'>4.69</td><td class='c'>5.44</td><td class='c'>5.92</td><td class='c'>+9.1%</td><td class='c'>45%</td></tr><tr><td><b>GRU</b></td><td class='c'>4.70</td><td class='c'>5.46</td><td class='c'>5.79</td><td class='c'>+8.6%</td><td class='c'>45%</td></tr><tr><td><b>LSTM</b></td><td class='c'>4.64</td><td class='c'>5.42</td><td class='c'>5.79</td><td class='c'>+9.5%</td><td class='c'>44%</td></tr>
+</table></div>
+<ul><li><b>학습 모델 3개(LightGBM·GRU·LSTM)가 거의 똑같이</b> "그대로 유지"보다 오차를 약 9% 줄였다. 어떤 모델이냐보다 학습을 하느냐가 중요했다.</li>
+<li>큰 하락(3 dB 이상)은 약 45%를 미리 맞혔다. 절반 가까이는 놓친다.</li>
+<li><b>자동 감쇠 추세는 "추세를 믿지 마라"는 답을 찾았다.</b> 자동 탐색이 고른 감쇠 k가 거의 0이다(차량 0.00002). 즉 최근 기울기를 연장하면 오히려 틀린다. 신호가 출렁이기만 하고 방향성이 없다는 뜻이다.</li></ul></div>
+<div class="card" id="base"><div class="num">05 · 기준선</div><h2>AI가 이겨야 할 상대들</h2>
+<p>자동 최적 규칙과 표 Q-learning은 사람이 숫자를 고르지 않고 자동 탐색(Optuna, 200회)이 학습 세션에서 최적값을 찾았다(구조도 5-1절).
+기준 ①~④는 순서대로 <b>약전계 증가 없음</b>(95% 구간 위쪽 끝 ≤ +0.2%p) · <b>신호 손실 1 dB 이내</b> · <b>HO 30% 이상 감소</b> · <b>핑퐁 80% 이상 감소</b>다.</p>
+<div class="tbl"><table><tr><th>방법</th><th class='c'>HO 감소 <span class='ci'>[95%]</span></th><th class='c'>핑퐁 감소</th><th class='c'>약전계 변화 %p <span class='ci'>[95%]</span></th><th class='c'>RSRP 손실 dB</th><th class='c'>기준 ①②③④</th></tr><tr><td><b>실제 망</b></td><td class='c'>+0%<span class='ci'>[+0%, +0%]</span></td><td class='c'>+0%</td><td class='c'>+0.00<span class='ci'>[+0.00, +0.00]</span></td><td class='c'>+0.00</td><td class='c'>✔✔✘✘</td></tr><tr><td><b>고정 A3 (3 dB)</b></td><td class='c'>+9%<span class='ci'>[+7%, +11%]</span></td><td class='c'>+36%</td><td class='c'>-0.06<span class='ci'>[-0.19, +0.01]</span></td><td class='c'>-0.05</td><td class='c'>✔✔✘✘</td></tr><tr><td><b>자동 최적 규칙</b></td><td class='c'>+38%<span class='ci'>[+33%, +43%]</span></td><td class='c'>+92%</td><td class='c'>+0.72<span class='ci'>[+0.29, +1.26]</span></td><td class='c'>+1.40</td><td class='c'>✘✘✔✔</td></tr><tr><td><b>표 Q-learning</b></td><td class='c'>+29%<span class='ci'>[+26%, +32%]</span></td><td class='c'>+94%</td><td class='c'>+0.37<span class='ci'>[+0.10, +0.77]</span></td><td class='c'>+0.68</td><td class='c'>✘✔✘✔</td></tr></table></div>
+<ul><li><b>고정 A3</b>는 신호는 지키지만 HO를 9%밖에 못 줄인다.</li>
+<li><b>자동 최적 규칙은 학습 세션에서는 허용치를 지켰는데 평가 세션에서는 넘었다.</b> 이동수단별로 파라미터 13개를 맞추다 보니 학습 데이터에 과하게 맞춰진(과적합) 것이다. "규칙이니까 안전하다"는 생각이 틀릴 수 있다는 결과다.</li>
+<li><b>표 Q-learning</b>은 HO +29% · 핑퐁 +94%로 꽤 강하다. 신경망 정책이 "꼭 필요했다"고 말하려면 이걸 확실히 이겨야 한다.</li></ul></div>
+<div class="card" id="grid"><div class="num">06 · 전체 조합</div><h2>72가지 조합을 다 돌려 봤다</h2>
+<p>위험 모델 5 × 신호 모델 5 × 켜고 끄기(A·B·C·D) × 정책 2 = 72구성을, 5분할 × 시드 2로 720번 학습했다. 점 하나가 한 구성이다(시드·분할 합산).
+마우스를 올리면 자세한 값이 나온다.</p>
+<div class="legend"><span><i class="sw dqn"></i>Double DQN</span><span><i class="sw ppo"></i>PPO</span><span><i class="sw base"></i>기준선</span><span><i class="sw goal"></i>목표 영역</span></div>
+<svg class="chart" viewBox="0 0 720 420" role="img"><rect x="56.0" y="16.0" width="371.9" height="96.3" class="goal"/><text x="64.0" y="32.0" class="goal-t">목표 영역: 신호 손실 1 dB 이내 · HO 30% 이상 감소</text><line x1="105.6" y1="16" x2="105.6" y2="374" class="grid"/><text x="105.6" y="390" class="axis" text-anchor="middle">+0.00</text><line x1="186.2" y1="16" x2="186.2" y2="374" class="grid"/><text x="186.2" y="390" class="axis" text-anchor="middle">+0.25</text><line x1="266.8" y1="16" x2="266.8" y2="374" class="grid"/><text x="266.8" y="390" class="axis" text-anchor="middle">+0.50</text><line x1="347.4" y1="16" x2="347.4" y2="374" class="grid"/><text x="347.4" y="390" class="axis" text-anchor="middle">+0.75</text><line x1="427.9" y1="16" x2="427.9" y2="374" class="grid"/><text x="427.9" y="390" class="axis" text-anchor="middle">+1.00</text><line x1="508.5" y1="16" x2="508.5" y2="374" class="grid"/><text x="508.5" y="390" class="axis" text-anchor="middle">+1.25</text><line x1="589.1" y1="16" x2="589.1" y2="374" class="grid"/><text x="589.1" y="390" class="axis" text-anchor="middle">+1.50</text><line x1="669.7" y1="16" x2="669.7" y2="374" class="grid"/><text x="669.7" y="390" class="axis" text-anchor="middle">+1.75</text><line x1="56" y1="350.2" x2="700" y2="350.2" class="grid"/><text x="50" y="354.2" class="axis" text-anchor="end">0%</text><line x1="56" y1="270.9" x2="700" y2="270.9" class="grid"/><text x="50" y="274.9" class="axis" text-anchor="end">10%</text><line x1="56" y1="191.6" x2="700" y2="191.6" class="grid"/><text x="50" y="195.6" class="axis" text-anchor="end">20%</text><line x1="56" y1="112.3" x2="700" y2="112.3" class="grid"/><text x="50" y="116.3" class="axis" text-anchor="end">30%</text><line x1="56" y1="33.0" x2="700" y2="33.0" class="grid"/><text x="50" y="37.0" class="axis" text-anchor="end">40%</text><text x="378" y="412" class="axis" text-anchor="middle">평균 RSRP 손실 (dB, 실제 망 대비 · 오른쪽일수록 신호를 더 잃음)</text><text x="14" y="195" class="axis" text-anchor="middle" transform="rotate(-90 14 195)">HO 감소율 (위일수록 좋음)</text><g class="hov" data-tip="PPO · A 현재만
+HO +28% · 핑퐁 +92%
+약전계 +0.15%p · RSRP 손실 +0.52 dB
+4기준 미달"><circle cx="271.7" cy="131.9" r="10" fill="transparent"/><circle cx="271.7" cy="131.9" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · B +신호 · 신호 현재값 유지
+HO +25% · 핑퐁 +84%
+약전계 +0.26%p · RSRP 손실 +0.53 dB
+4기준 미달"><circle cx="276.1" cy="148.1" r="10" fill="transparent"/><circle cx="276.1" cy="148.1" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · B +신호 · 신호 자동 감쇠 추세
+HO +24% · 핑퐁 +76%
+약전계 +0.19%p · RSRP 손실 +0.49 dB
+4기준 미달"><circle cx="265.0" cy="163.9" r="10" fill="transparent"/><circle cx="265.0" cy="163.9" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · B +신호 · 신호 LightGBM
+HO +23% · 핑퐁 +81%
+약전계 +0.15%p · RSRP 손실 +0.35 dB
+4기준 미달"><circle cx="219.8" cy="168.5" r="10" fill="transparent"/><circle cx="219.8" cy="168.5" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · B +신호 · 신호 LSTM
+HO +18% · 핑퐁 +55%
+약전계 +0.27%p · RSRP 손실 +0.39 dB
+4기준 미달"><circle cx="231.5" cy="210.7" r="10" fill="transparent"/><circle cx="231.5" cy="210.7" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · B +신호 · 신호 GRU
+HO +32% · 핑퐁 +76%
+약전계 +0.53%p · RSRP 손실 +1.29 dB
+4기준 미달"><circle cx="520.7" cy="95.6" r="10" fill="transparent"/><circle cx="520.7" cy="95.6" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · C +위험 · 위험 자동 위험 규칙
+HO +26% · 핑퐁 +86%
+약전계 +0.24%p · RSRP 손실 +0.60 dB
+4기준 미달"><circle cx="297.5" cy="142.1" r="10" fill="transparent"/><circle cx="297.5" cy="142.1" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · C +위험 · 위험 Logistic
+HO +25% · 핑퐁 +82%
+약전계 +0.17%p · RSRP 손실 +0.47 dB
+4기준 미달"><circle cx="256.8" cy="153.9" r="10" fill="transparent"/><circle cx="256.8" cy="153.9" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · C +위험 · 위험 XGBoost
+HO +26% · 핑퐁 +84%
+약전계 +0.32%p · RSRP 손실 +0.56 dB
+4기준 미달"><circle cx="287.1" cy="144.3" r="10" fill="transparent"/><circle cx="287.1" cy="144.3" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · C +위험 · 위험 LightGBM
+HO +26% · 핑퐁 +83%
+약전계 +0.19%p · RSRP 손실 +0.50 dB
+4기준 미달"><circle cx="267.9" cy="147.5" r="10" fill="transparent"/><circle cx="267.9" cy="147.5" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 자동 위험 규칙 · 신호 현재값 유지
+HO +28% · 핑퐁 +90%
+약전계 +0.20%p · RSRP 손실 +0.64 dB
+4기준 미달"><circle cx="312.4" cy="125.6" r="10" fill="transparent"/><circle cx="312.4" cy="125.6" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · C +위험 · 위험 GRU
+HO +26% · 핑퐁 +86%
+약전계 +0.21%p · RSRP 손실 +0.48 dB
+4기준 미달"><circle cx="260.5" cy="146.9" r="10" fill="transparent"/><circle cx="260.5" cy="146.9" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 자동 위험 규칙 · 신호 자동 감쇠 추세
+HO +29% · 핑퐁 +86%
+약전계 +0.22%p · RSRP 손실 +0.77 dB
+4기준 미달"><circle cx="352.5" cy="118.0" r="10" fill="transparent"/><circle cx="352.5" cy="118.0" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 자동 위험 규칙 · 신호 GRU
+HO +28% · 핑퐁 +74%
+약전계 +0.75%p · RSRP 손실 +1.10 dB
+4기준 미달"><circle cx="461.1" cy="124.8" r="10" fill="transparent"/><circle cx="461.1" cy="124.8" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 자동 위험 규칙 · 신호 LightGBM
+HO +29% · 핑퐁 +91%
+약전계 +0.20%p · RSRP 손실 +0.63 dB
+4기준 미달"><circle cx="309.1" cy="123.0" r="10" fill="transparent"/><circle cx="309.1" cy="123.0" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 Logistic · 신호 현재값 유지
+HO +27% · 핑퐁 +89%
+약전계 +0.19%p · RSRP 손실 +0.57 dB
+4기준 미달"><circle cx="289.0" cy="133.0" r="10" fill="transparent"/><circle cx="289.0" cy="133.0" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 Logistic · 신호 자동 감쇠 추세
+HO +30% · 핑퐁 +92%
+약전계 +0.20%p · RSRP 손실 +0.78 dB
+4기준 미달"><circle cx="356.0" cy="108.8" r="10" fill="transparent"/><circle cx="356.0" cy="108.8" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 자동 위험 규칙 · 신호 LSTM
+HO +38% · 핑퐁 +86%
+약전계 +0.77%p · RSRP 손실 +1.73 dB
+4기준 미달"><circle cx="663.2" cy="52.2" r="10" fill="transparent"/><circle cx="663.2" cy="52.2" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 Logistic · 신호 LightGBM
+HO +29% · 핑퐁 +90%
+약전계 +0.22%p · RSRP 손실 +0.71 dB
+4기준 미달"><circle cx="335.8" cy="120.0" r="10" fill="transparent"/><circle cx="335.8" cy="120.0" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 Logistic · 신호 GRU
+HO +34% · 핑퐁 +78%
+약전계 +0.80%p · RSRP 손실 +1.49 dB
+4기준 미달"><circle cx="586.1" cy="82.4" r="10" fill="transparent"/><circle cx="586.1" cy="82.4" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 Logistic · 신호 LSTM
+HO +35% · 핑퐁 +79%
+약전계 +0.60%p · RSRP 손실 +1.52 dB
+4기준 미달"><circle cx="594.7" cy="70.7" r="10" fill="transparent"/><circle cx="594.7" cy="70.7" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 XGBoost · 신호 현재값 유지
+HO +26% · 핑퐁 +90%
+약전계 +0.22%p · RSRP 손실 +0.51 dB
+4기준 미달"><circle cx="270.5" cy="140.7" r="10" fill="transparent"/><circle cx="270.5" cy="140.7" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 XGBoost · 신호 LightGBM
+HO +30% · 핑퐁 +93%
+약전계 +0.19%p · RSRP 손실 +0.66 dB
+4기준 미달"><circle cx="318.0" cy="112.6" r="10" fill="transparent"/><circle cx="318.0" cy="112.6" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 XGBoost · 신호 GRU
+HO +33% · 핑퐁 +78%
+약전계 +0.80%p · RSRP 손실 +1.49 dB
+4기준 미달"><circle cx="586.6" cy="86.3" r="10" fill="transparent"/><circle cx="586.6" cy="86.3" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 XGBoost · 신호 자동 감쇠 추세
+HO +26% · 핑퐁 +85%
+약전계 +0.14%p · RSRP 손실 +0.52 dB
+4기준 미달"><circle cx="274.8" cy="140.3" r="10" fill="transparent"/><circle cx="274.8" cy="140.3" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 XGBoost · 신호 LSTM
+HO +35% · 핑퐁 +80%
+약전계 +0.60%p · RSRP 손실 +1.51 dB
+4기준 미달"><circle cx="592.8" cy="74.3" r="10" fill="transparent"/><circle cx="592.8" cy="74.3" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 LightGBM · 신호 현재값 유지
+HO +27% · 핑퐁 +86%
+약전계 +0.22%p · RSRP 손실 +0.51 dB
+4기준 미달"><circle cx="269.5" cy="137.6" r="10" fill="transparent"/><circle cx="269.5" cy="137.6" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 LightGBM · 신호 LightGBM
+HO +30% · 핑퐁 +92%
+약전계 +0.22%p · RSRP 손실 +0.65 dB
+4기준 미달"><circle cx="315.2" cy="115.2" r="10" fill="transparent"/><circle cx="315.2" cy="115.2" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 LightGBM · 신호 GRU
+HO +33% · 핑퐁 +78%
+약전계 +0.80%p · RSRP 손실 +1.49 dB
+4기준 미달"><circle cx="585.9" cy="86.4" r="10" fill="transparent"/><circle cx="585.9" cy="86.4" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 LightGBM · 신호 자동 감쇠 추세
+HO +29% · 핑퐁 +89%
+약전계 +0.22%p · RSRP 손실 +0.69 dB
+4기준 미달"><circle cx="329.1" cy="121.8" r="10" fill="transparent"/><circle cx="329.1" cy="121.8" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 LightGBM · 신호 LSTM
+HO +38% · 핑퐁 +84%
+약전계 +0.68%p · RSRP 손실 +1.71 dB
+4기준 미달"><circle cx="655.4" cy="47.7" r="10" fill="transparent"/><circle cx="655.4" cy="47.7" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 GRU · 신호 GRU
+HO +33% · 핑퐁 +78%
+약전계 +0.80%p · RSRP 손실 +1.49 dB
+4기준 미달"><circle cx="586.6" cy="86.3" r="10" fill="transparent"/><circle cx="586.6" cy="86.3" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 GRU · 신호 현재값 유지
+HO +28% · 핑퐁 +91%
+약전계 +0.21%p · RSRP 손실 +0.58 dB
+4기준 미달"><circle cx="292.6" cy="126.0" r="10" fill="transparent"/><circle cx="292.6" cy="126.0" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 GRU · 신호 LSTM
+HO +38% · 핑퐁 +85%
+약전계 +0.84%p · RSRP 손실 +1.74 dB
+4기준 미달"><circle cx="667.8" cy="48.0" r="10" fill="transparent"/><circle cx="667.8" cy="48.0" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 GRU · 신호 자동 감쇠 추세
+HO +28% · 핑퐁 +92%
+약전계 +0.16%p · RSRP 손실 +0.59 dB
+4기준 미달"><circle cx="294.5" cy="126.5" r="10" fill="transparent"/><circle cx="294.5" cy="126.5" r="5" class="pt-ppo"/></g><g class="hov" data-tip="PPO · D +둘 다 · 위험 GRU · 신호 LightGBM
+HO +28% · 핑퐁 +90%
+약전계 +0.18%p · RSRP 손실 +0.60 dB
+4기준 미달"><circle cx="298.1" cy="131.0" r="10" fill="transparent"/><circle cx="298.1" cy="131.0" r="5" class="pt-ppo"/></g><g class="hov" data-tip="Double DQN · B +신호 · 신호 LSTM
+HO +31% · 핑퐁 +93%
+약전계 +0.20%p · RSRP 손실 +0.82 dB
+4기준 미달"><circle cx="368.4" cy="103.6" r="10" fill="transparent"/><circle cx="368.4" cy="103.6" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · B +신호 · 신호 GRU
+HO +34% · 핑퐁 +98%
+약전계 +0.55%p · RSRP 손실 +1.06 dB
+4기준 미달"><circle cx="448.8" cy="77.8" r="10" fill="transparent"/><circle cx="448.8" cy="77.8" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · B +신호 · 신호 현재값 유지
+HO +30% · 핑퐁 +97%
+약전계 +0.26%p · RSRP 손실 +0.88 dB
+4기준 미달"><circle cx="388.8" cy="109.2" r="10" fill="transparent"/><circle cx="388.8" cy="109.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · A 현재만
+HO +30% · 핑퐁 +97%
+약전계 +0.29%p · RSRP 손실 +0.80 dB
+4기준 미달"><circle cx="364.1" cy="113.2" r="10" fill="transparent"/><circle cx="364.1" cy="113.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · B +신호 · 신호 자동 감쇠 추세
+HO +31% · 핑퐁 +98%
+약전계 +0.28%p · RSRP 손실 +0.84 dB
+4기준 미달"><circle cx="375.4" cy="101.8" r="10" fill="transparent"/><circle cx="375.4" cy="101.8" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · B +신호 · 신호 LightGBM
+HO +32% · 핑퐁 +98%
+약전계 +0.30%p · RSRP 손실 +0.87 dB
+4기준 미달"><circle cx="384.5" cy="99.2" r="10" fill="transparent"/><circle cx="384.5" cy="99.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · C +위험 · 위험 자동 위험 규칙
+HO +31% · 핑퐁 +97%
+약전계 +0.35%p · RSRP 손실 +0.88 dB
+4기준 미달"><circle cx="388.0" cy="100.6" r="10" fill="transparent"/><circle cx="388.0" cy="100.6" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · C +위험 · 위험 Logistic
+HO +30% · 핑퐁 +97%
+약전계 +0.28%p · RSRP 손실 +0.80 dB
+4기준 미달"><circle cx="362.2" cy="113.8" r="10" fill="transparent"/><circle cx="362.2" cy="113.8" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · C +위험 · 위험 LightGBM
+HO +31% · 핑퐁 +97%
+약전계 +0.33%p · RSRP 손실 +0.94 dB
+4기준 미달"><circle cx="409.4" cy="102.2" r="10" fill="transparent"/><circle cx="409.4" cy="102.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · C +위험 · 위험 XGBoost
+HO +30% · 핑퐁 +97%
+약전계 +0.29%p · RSRP 손실 +0.81 dB
+4기준 미달"><circle cx="365.6" cy="109.8" r="10" fill="transparent"/><circle cx="365.6" cy="109.8" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 자동 위험 규칙 · 신호 LSTM
+HO +31% · 핑퐁 +93%
+약전계 +0.18%p · RSRP 손실 +0.80 dB
+4기준 미달"><circle cx="364.2" cy="100.6" r="10" fill="transparent"/><circle cx="364.2" cy="100.6" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 자동 위험 규칙 · 신호 GRU
+HO +34% · 핑퐁 +94%
+약전계 +0.34%p · RSRP 손실 +1.01 dB
+4기준 미달"><circle cx="430.5" cy="82.0" r="10" fill="transparent"/><circle cx="430.5" cy="82.0" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 자동 위험 규칙 · 신호 현재값 유지
+HO +31% · 핑퐁 +96%
+약전계 +0.30%p · RSRP 손실 +0.86 dB
+4기준 미달"><circle cx="383.8" cy="105.6" r="10" fill="transparent"/><circle cx="383.8" cy="105.6" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · C +위험 · 위험 GRU
+HO +30% · 핑퐁 +95%
+약전계 +0.30%p · RSRP 손실 +0.82 dB
+4기준 미달"><circle cx="370.9" cy="111.9" r="10" fill="transparent"/><circle cx="370.9" cy="111.9" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 자동 위험 규칙 · 신호 자동 감쇠 추세
+HO +31% · 핑퐁 +97%
+약전계 +0.30%p · RSRP 손실 +0.82 dB
+4기준 미달"><circle cx="370.6" cy="105.2" r="10" fill="transparent"/><circle cx="370.6" cy="105.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 자동 위험 규칙 · 신호 LightGBM
+HO +30% · 핑퐁 +97%
+약전계 +0.28%p · RSRP 손실 +0.86 dB
+4기준 미달"><circle cx="383.3" cy="109.4" r="10" fill="transparent"/><circle cx="383.3" cy="109.4" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 Logistic · 신호 자동 감쇠 추세
+HO +31% · 핑퐁 +96%
+약전계 +0.35%p · RSRP 손실 +0.77 dB
+4기준 미달"><circle cx="352.2" cy="108.2" r="10" fill="transparent"/><circle cx="352.2" cy="108.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 Logistic · 신호 현재값 유지
+HO +30% · 핑퐁 +96%
+약전계 +0.28%p · RSRP 손실 +0.80 dB
+4기준 미달"><circle cx="364.3" cy="112.2" r="10" fill="transparent"/><circle cx="364.3" cy="112.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 Logistic · 신호 GRU
+HO +32% · 핑퐁 +93%
+약전계 +0.30%p · RSRP 손실 +0.95 dB
+4기준 미달"><circle cx="412.7" cy="96.6" r="10" fill="transparent"/><circle cx="412.7" cy="96.6" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 Logistic · 신호 LightGBM
+HO +31% · 핑퐁 +98%
+약전계 +0.33%p · RSRP 손실 +0.82 dB
+4기준 미달"><circle cx="369.8" cy="107.2" r="10" fill="transparent"/><circle cx="369.8" cy="107.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 Logistic · 신호 LSTM
+HO +28% · 핑퐁 +92%
+약전계 +0.29%p · RSRP 손실 +0.69 dB
+4기준 미달"><circle cx="328.2" cy="128.9" r="10" fill="transparent"/><circle cx="328.2" cy="128.9" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 XGBoost · 신호 현재값 유지
+HO +31% · 핑퐁 +96%
+약전계 +0.35%p · RSRP 손실 +0.87 dB
+4기준 미달"><circle cx="386.4" cy="105.2" r="10" fill="transparent"/><circle cx="386.4" cy="105.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 XGBoost · 신호 GRU
+HO +34% · 핑퐁 +98%
+약전계 +0.39%p · RSRP 손실 +1.05 dB
+4기준 미달"><circle cx="443.7" cy="82.3" r="10" fill="transparent"/><circle cx="443.7" cy="82.3" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 XGBoost · 신호 자동 감쇠 추세
+HO +30% · 핑퐁 +97%
+약전계 +0.34%p · RSRP 손실 +0.81 dB
+4기준 미달"><circle cx="367.8" cy="108.6" r="10" fill="transparent"/><circle cx="367.8" cy="108.6" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 XGBoost · 신호 LSTM
+HO +33% · 핑퐁 +93%
+약전계 +0.38%p · RSRP 손실 +0.95 dB
+4기준 미달"><circle cx="411.9" cy="91.8" r="10" fill="transparent"/><circle cx="411.9" cy="91.8" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 XGBoost · 신호 LightGBM
+HO +30% · 핑퐁 +97%
+약전계 +0.34%p · RSRP 손실 +0.81 dB
+4기준 미달"><circle cx="367.5" cy="108.8" r="10" fill="transparent"/><circle cx="367.5" cy="108.8" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 LightGBM · 신호 GRU
+HO +37% · 핑퐁 +98%
+약전계 +0.50%p · RSRP 손실 +1.28 dB
+4기준 미달"><circle cx="517.2" cy="56.1" r="10" fill="transparent"/><circle cx="517.2" cy="56.1" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 LightGBM · 신호 현재값 유지
+HO +31% · 핑퐁 +97%
+약전계 +0.26%p · RSRP 손실 +0.81 dB
+4기준 미달"><circle cx="366.3" cy="108.2" r="10" fill="transparent"/><circle cx="366.3" cy="108.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 LightGBM · 신호 자동 감쇠 추세
+HO +31% · 핑퐁 +97%
+약전계 +0.40%p · RSRP 손실 +0.94 dB
+4기준 미달"><circle cx="408.8" cy="102.0" r="10" fill="transparent"/><circle cx="408.8" cy="102.0" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 LightGBM · 신호 LightGBM
+HO +31% · 핑퐁 +97%
+약전계 +0.26%p · RSRP 손실 +0.90 dB
+4기준 미달"><circle cx="394.2" cy="104.6" r="10" fill="transparent"/><circle cx="394.2" cy="104.6" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 LightGBM · 신호 LSTM
+HO +30% · 핑퐁 +89%
+약전계 +0.14%p · RSRP 손실 +0.67 dB
+4기준 미달"><circle cx="320.2" cy="116.0" r="10" fill="transparent"/><circle cx="320.2" cy="116.0" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 GRU · 신호 LSTM
+HO +31% · 핑퐁 +90%
+약전계 +0.18%p · RSRP 손실 +0.76 dB
+4기준 미달"><circle cx="349.2" cy="105.6" r="10" fill="transparent"/><circle cx="349.2" cy="105.6" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 GRU · 신호 현재값 유지
+HO +31% · 핑퐁 +97%
+약전계 +0.35%p · RSRP 손실 +0.84 dB
+4기준 미달"><circle cx="376.8" cy="107.2" r="10" fill="transparent"/><circle cx="376.8" cy="107.2" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 GRU · 신호 GRU
+HO +32% · 핑퐁 +93%
+약전계 +0.37%p · RSRP 손실 +1.01 dB
+4기준 미달"><circle cx="430.5" cy="92.8" r="10" fill="transparent"/><circle cx="430.5" cy="92.8" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 GRU · 신호 LightGBM
+HO +31% · 핑퐁 +97%
+약전계 +0.32%p · RSRP 손실 +0.83 dB
+4기준 미달"><circle cx="372.7" cy="104.4" r="10" fill="transparent"/><circle cx="372.7" cy="104.4" r="5" class="pt-dqn"/></g><g class="hov" data-tip="Double DQN · D +둘 다 · 위험 GRU · 신호 자동 감쇠 추세
+HO +30% · 핑퐁 +96%
+약전계 +0.29%p · RSRP 손실 +0.83 dB
+4기준 미달"><circle cx="371.9" cy="110.0" r="10" fill="transparent"/><circle cx="371.9" cy="110.0" r="5" class="pt-dqn"/></g><g class="hov" data-tip="실제 망 (기준선)
+HO +0% · 핑퐁 +0%
+약전계 +0.00%p · 손실 +0.00 dB"><circle cx="105.6" cy="350.2" r="12" fill="transparent"/><rect x="99.6" y="344.2" width="12" height="12" class="pt-base"/><text x="115.6" y="342.2" class="lab">실제 망</text></g><g class="hov" data-tip="고정 A3 (3 dB) (기준선)
+HO +9% · 핑퐁 +36%
+약전계 -0.06%p · 손실 -0.05 dB"><circle cx="88.2" cy="280.4" r="12" fill="transparent"/><rect x="82.2" y="274.4" width="12" height="12" class="pt-base"/><text x="98.2" y="272.4" class="lab">고정 A3 (3 dB)</text></g><g class="hov" data-tip="자동 최적 규칙 (기준선)
+HO +38% · 핑퐁 +92%
+약전계 +0.72%p · 손실 +1.40 dB"><circle cx="556.7" cy="50.1" r="12" fill="transparent"/><rect x="550.7" y="44.1" width="12" height="12" class="pt-base"/><text x="566.7" y="42.1" class="lab">자동 최적 규칙</text></g><g class="hov" data-tip="표 Q-learning (기준선)
+HO +29% · 핑퐁 +94%
+약전계 +0.37%p · 손실 +0.68 dB"><circle cx="325.6" cy="121.1" r="12" fill="transparent"/><rect x="319.6" y="115.1" width="12" height="12" class="pt-base"/><text x="335.6" y="143.1" class="lab">표 Q-learning</text></g></svg>
+<ul><li><b>점들이 오른쪽 위로 비스듬한 띠를 이룬다.</b> HO를 많이 줄인 구성일수록 신호를 더 잃는다. 공짜 점심은 없다.</li>
+<li><b>초록 목표 영역 안에 들어온 점도 있지만</b>, 이 그림에 없는 세 번째 기준(약전계 시간 증가 없음)에서 걸린다.</li>
+<li><b>Double DQN(파랑)은 위쪽·오른쪽, PPO(주황)는 아래쪽·왼쪽</b>에 몰린다. DQN은 HO를 더 줄이고 신호를 더 잃고, PPO는 덜 줄이고 신호를 더 지킨다.</li>
+<li>평균값으로 허용치(약전계 +0.2%p·손실 1 dB)를 지킨 구성은 <b>15개 / 72개</b>(대부분 PPO). 약전계를 95% 구간 위쪽 끝으로 엄격하게 보면 <b>0개</b>, 네 기준을 모두 넘은 구성도 <b>0개</b>다.</li>
+<li>예측 없이 가장 단순한 <b>PPO · A 현재만</b>이 HO +28% · 약전계 +0.15%p · 손실 +0.52 dB로, 허용치 안에서 꽤 좋은 절충을 보였다.</li></ul>
+<h3>평균값으로 허용치를 지킨 구성 우선, 효용 순 상위 12</h3>
+<p class="small">효용 = HO 1점 + 핑퐁 4점으로 센 벌점이 실제 망보다 몇 % 줄었나. 대괄호는 평가 세션을 다시 뽑아 잰 95% 구간. 앞의 12개가 평균값 기준 허용치(약전계 +0.2%p·손실 1 dB) 안이다.</p>
+<div class="tbl"><table><tr><th>방법</th><th class='c'>HO 감소 <span class='ci'>[95%]</span></th><th class='c'>핑퐁 감소</th><th class='c'>약전계 변화 %p <span class='ci'>[95%]</span></th><th class='c'>RSRP 손실 dB</th><th class='c'>기준 ①②③④</th></tr><tr><td><b>Double DQN · D +둘 다 · 자동 위험 규칙 · LSTM</b></td><td class='c'>+31%<span class='ci'>[+27%, +37%]</span></td><td class='c'>+93%</td><td class='c'>+0.18<span class='ci'>[+0.06, +0.36]</span></td><td class='c'>+0.80</td><td class='c'>✘✔✔✔</td></tr><tr><td><b>PPO · D +둘 다 · XGBoost · LightGBM</b></td><td class='c'>+30%<span class='ci'>[+26%, +34%]</span></td><td class='c'>+93%</td><td class='c'>+0.19<span class='ci'>[+0.07, +0.32]</span></td><td class='c'>+0.66</td><td class='c'>✘✔✘✔</td></tr><tr><td><b>Double DQN · D +둘 다 · GRU · LSTM</b></td><td class='c'>+31%<span class='ci'>[+27%, +35%]</span></td><td class='c'>+90%</td><td class='c'>+0.18<span class='ci'>[+0.05, +0.35]</span></td><td class='c'>+0.76</td><td class='c'>✘✔✔✔</td></tr><tr><td><b>PPO · D +둘 다 · GRU · 자동 감쇠 추세</b></td><td class='c'>+28%<span class='ci'>[+24%, +32%]</span></td><td class='c'>+92%</td><td class='c'>+0.16<span class='ci'>[+0.05, +0.28]</span></td><td class='c'>+0.59</td><td class='c'>✘✔✘✔</td></tr><tr><td><b>PPO · D +둘 다 · 자동 위험 규칙 · LightGBM</b></td><td class='c'>+29%<span class='ci'>[+24%, +33%]</span></td><td class='c'>+91%</td><td class='c'>+0.20<span class='ci'>[+0.06, +0.35]</span></td><td class='c'>+0.63</td><td class='c'>✘✔✘✔</td></tr><tr><td><b>PPO · A 현재만</b></td><td class='c'>+28%<span class='ci'>[+23%, +33%]</span></td><td class='c'>+92%</td><td class='c'>+0.15<span class='ci'>[-0.01, +0.36]</span></td><td class='c'>+0.52</td><td class='c'>✘✔✘✔</td></tr><tr><td><b>Double DQN · D +둘 다 · LightGBM · LSTM</b></td><td class='c'>+30%<span class='ci'>[+26%, +34%]</span></td><td class='c'>+89%</td><td class='c'>+0.14<span class='ci'>[-0.01, +0.32]</span></td><td class='c'>+0.67</td><td class='c'>✘✔✘✔</td></tr><tr><td><b>PPO · D +둘 다 · 자동 위험 규칙 · 현재값 유지</b></td><td class='c'>+28%<span class='ci'>[+23%, +32%]</span></td><td class='c'>+90%</td><td class='c'>+0.20<span class='ci'>[+0.08, +0.31]</span></td><td class='c'>+0.64</td><td class='c'>✘✔✘✔</td></tr><tr><td><b>PPO · D +둘 다 · GRU · LightGBM</b></td><td class='c'>+28%<span class='ci'>[+23%, +31%]</span></td><td class='c'>+90%</td><td class='c'>+0.18<span class='ci'>[+0.05, +0.35]</span></td><td class='c'>+0.60</td><td class='c'>✘✔✘✔</td></tr><tr><td><b>PPO · D +둘 다 · Logistic · 현재값 유지</b></td><td class='c'>+27%<span class='ci'>[+23%, +31%]</span></td><td class='c'>+89%</td><td class='c'>+0.19<span class='ci'>[+0.07, +0.39]</span></td><td class='c'>+0.57</td><td class='c'>✘✔✘✔</td></tr><tr><td><b>PPO · D +둘 다 · XGBoost · 자동 감쇠 추세</b></td><td class='c'>+26%<span class='ci'>[+21%, +31%]</span></td><td class='c'>+85%</td><td class='c'>+0.14<span class='ci'>[+0.05, +0.26]</span></td><td class='c'>+0.52</td><td class='c'>✘✔✘✔</td></tr><tr><td><b>PPO · C +위험 · LightGBM</b></td><td class='c'>+26%<span class='ci'>[+21%, +30%]</span></td><td class='c'>+83%</td><td class='c'>+0.19<span class='ci'>[-0.02, +0.49]</span></td><td class='c'>+0.50</td><td class='c'>✘✔✘✔</td></tr></table></div></div>
+<div class="card" id="heat"><div class="num">07 · 조합 지도</div><h2>어떤 예측기끼리 붙이면 좋은가 (D 구성)</h2>
+<p>칸 하나 = 위험 모델(세로) × 신호 모델(가로)을 둘 다 넣은 정책의 효용. 진할수록 좋다. 같은 색 범위(+47% ~ +62%)를 두 정책에 함께 썼다.</p>
+<div class="maps"><div><h3>Double DQN</h3><svg class="chart" viewBox="0 0 654 236" role="img"><text x="182" y="18" class="lab" text-anchor="middle">현재값 유지</text><text x="286" y="18" class="lab" text-anchor="middle">자동 감쇠 추세</text><text x="390" y="18" class="lab" text-anchor="middle">LightGBM</text><text x="494" y="18" class="lab" text-anchor="middle">GRU</text><text x="598" y="18" class="lab" text-anchor="middle">LSTM</text><text x="120" y="55" class="lab" text-anchor="end">자동 위험 규칙</text><g class="hov" data-tip="Double DQN · 위험 자동 위험 규칙 + 신호 현재값 유지
+효용 +58% · HO +31% · 핑퐁 +96%
+약전계 +0.30%p · RSRP 손실 +0.86 dB"><rect x="131" y="31" width="102" height="38" rx="4" fill="#3987e5"/><text x="182" y="55" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 자동 위험 규칙 + 신호 자동 감쇠 추세
+효용 +58% · HO +31% · 핑퐁 +97%
+약전계 +0.30%p · RSRP 손실 +0.82 dB"><rect x="235" y="31" width="102" height="38" rx="4" fill="#2a78d6"/><text x="286" y="55" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 자동 위험 규칙 + 신호 LightGBM
+효용 +58% · HO +30% · 핑퐁 +97%
+약전계 +0.28%p · RSRP 손실 +0.86 dB"><rect x="339" y="31" width="102" height="38" rx="4" fill="#3987e5"/><text x="390" y="55" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 자동 위험 규칙 + 신호 GRU
+효용 +59% · HO +34% · 핑퐁 +94%
+약전계 +0.34%p · RSRP 손실 +1.01 dB"><rect x="443" y="31" width="102" height="38" rx="4" fill="#2a78d6"/><text x="494" y="55" text-anchor="middle" class="cellv" fill="#fff">+59%</text></g><g class="hov" data-tip="Double DQN · 위험 자동 위험 규칙 + 신호 LSTM
+효용 +57% · HO +31% · 핑퐁 +93%
+약전계 +0.18%p · RSRP 손실 +0.80 dB"><rect x="547" y="31" width="102" height="38" rx="4" fill="#3987e5"/><text x="598" y="55" text-anchor="middle" class="cellv" fill="#fff">+57%</text></g><text x="120" y="95" class="lab" text-anchor="end">Logistic</text><g class="hov" data-tip="Double DQN · 위험 Logistic + 신호 현재값 유지
+효용 +57% · HO +30% · 핑퐁 +96%
+약전계 +0.28%p · RSRP 손실 +0.80 dB"><rect x="131" y="71" width="102" height="38" rx="4" fill="#3987e5"/><text x="182" y="95" text-anchor="middle" class="cellv" fill="#fff">+57%</text></g><g class="hov" data-tip="Double DQN · 위험 Logistic + 신호 자동 감쇠 추세
+효용 +58% · HO +31% · 핑퐁 +96%
+약전계 +0.35%p · RSRP 손실 +0.77 dB"><rect x="235" y="71" width="102" height="38" rx="4" fill="#3987e5"/><text x="286" y="95" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 Logistic + 신호 LightGBM
+효용 +59% · HO +31% · 핑퐁 +98%
+약전계 +0.33%p · RSRP 손실 +0.82 dB"><rect x="339" y="71" width="102" height="38" rx="4" fill="#2a78d6"/><text x="390" y="95" text-anchor="middle" class="cellv" fill="#fff">+59%</text></g><g class="hov" data-tip="Double DQN · 위험 Logistic + 신호 GRU
+효용 +58% · HO +32% · 핑퐁 +93%
+약전계 +0.30%p · RSRP 손실 +0.95 dB"><rect x="443" y="71" width="102" height="38" rx="4" fill="#3987e5"/><text x="494" y="95" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 Logistic + 신호 LSTM
+효용 +55% · HO +28% · 핑퐁 +92%
+약전계 +0.29%p · RSRP 손실 +0.69 dB"><rect x="547" y="71" width="102" height="38" rx="4" fill="#5598e7"/><text x="598" y="95" text-anchor="middle" class="cellv" fill="#0b0b0b">+55%</text></g><text x="120" y="135" class="lab" text-anchor="end">XGBoost</text><g class="hov" data-tip="Double DQN · 위험 XGBoost + 신호 현재값 유지
+효용 +58% · HO +31% · 핑퐁 +96%
+약전계 +0.35%p · RSRP 손실 +0.87 dB"><rect x="131" y="111" width="102" height="38" rx="4" fill="#2a78d6"/><text x="182" y="135" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 XGBoost + 신호 자동 감쇠 추세
+효용 +58% · HO +30% · 핑퐁 +97%
+약전계 +0.34%p · RSRP 손실 +0.81 dB"><rect x="235" y="111" width="102" height="38" rx="4" fill="#2a78d6"/><text x="286" y="135" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 XGBoost + 신호 LightGBM
+효용 +58% · HO +30% · 핑퐁 +97%
+약전계 +0.34%p · RSRP 손실 +0.81 dB"><rect x="339" y="111" width="102" height="38" rx="4" fill="#3987e5"/><text x="390" y="135" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 XGBoost + 신호 GRU
+효용 +61% · HO +34% · 핑퐁 +98%
+약전계 +0.39%p · RSRP 손실 +1.05 dB"><rect x="443" y="111" width="102" height="38" rx="4" fill="#256abf"/><text x="494" y="135" text-anchor="middle" class="cellv" fill="#fff">+61%</text></g><g class="hov" data-tip="Double DQN · 위험 XGBoost + 신호 LSTM
+효용 +58% · HO +33% · 핑퐁 +93%
+약전계 +0.38%p · RSRP 손실 +0.95 dB"><rect x="547" y="111" width="102" height="38" rx="4" fill="#3987e5"/><text x="598" y="135" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><text x="120" y="175" class="lab" text-anchor="end">LightGBM</text><g class="hov" data-tip="Double DQN · 위험 LightGBM + 신호 현재값 유지
+효용 +58% · HO +31% · 핑퐁 +97%
+약전계 +0.26%p · RSRP 손실 +0.81 dB"><rect x="131" y="151" width="102" height="38" rx="4" fill="#2a78d6"/><text x="182" y="175" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 LightGBM + 신호 자동 감쇠 추세
+효용 +59% · HO +31% · 핑퐁 +97%
+약전계 +0.40%p · RSRP 손실 +0.94 dB"><rect x="235" y="151" width="102" height="38" rx="4" fill="#2a78d6"/><text x="286" y="175" text-anchor="middle" class="cellv" fill="#fff">+59%</text></g><g class="hov" data-tip="Double DQN · 위험 LightGBM + 신호 LightGBM
+효용 +58% · HO +31% · 핑퐁 +97%
+약전계 +0.26%p · RSRP 손실 +0.90 dB"><rect x="339" y="151" width="102" height="38" rx="4" fill="#2a78d6"/><text x="390" y="175" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 LightGBM + 신호 GRU
+효용 +62% · HO +37% · 핑퐁 +98%
+약전계 +0.50%p · RSRP 손실 +1.28 dB"><rect x="443" y="151" width="102" height="38" rx="4" fill="#1c5cab"/><text x="494" y="175" text-anchor="middle" class="cellv" fill="#fff">+62%</text></g><g class="hov" data-tip="Double DQN · 위험 LightGBM + 신호 LSTM
+효용 +54% · HO +30% · 핑퐁 +89%
+약전계 +0.14%p · RSRP 손실 +0.67 dB"><rect x="547" y="151" width="102" height="38" rx="4" fill="#6da7ec"/><text x="598" y="175" text-anchor="middle" class="cellv" fill="#0b0b0b">+54%</text></g><text x="120" y="215" class="lab" text-anchor="end">GRU</text><g class="hov" data-tip="Double DQN · 위험 GRU + 신호 현재값 유지
+효용 +58% · HO +31% · 핑퐁 +97%
+약전계 +0.35%p · RSRP 손실 +0.84 dB"><rect x="131" y="191" width="102" height="38" rx="4" fill="#2a78d6"/><text x="182" y="215" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 GRU + 신호 자동 감쇠 추세
+효용 +58% · HO +30% · 핑퐁 +96%
+약전계 +0.29%p · RSRP 손실 +0.83 dB"><rect x="235" y="191" width="102" height="38" rx="4" fill="#3987e5"/><text x="286" y="215" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 GRU + 신호 LightGBM
+효용 +59% · HO +31% · 핑퐁 +97%
+약전계 +0.32%p · RSRP 손실 +0.83 dB"><rect x="339" y="191" width="102" height="38" rx="4" fill="#2a78d6"/><text x="390" y="215" text-anchor="middle" class="cellv" fill="#fff">+59%</text></g><g class="hov" data-tip="Double DQN · 위험 GRU + 신호 GRU
+효용 +58% · HO +32% · 핑퐁 +93%
+약전계 +0.37%p · RSRP 손실 +1.01 dB"><rect x="443" y="191" width="102" height="38" rx="4" fill="#3987e5"/><text x="494" y="215" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><g class="hov" data-tip="Double DQN · 위험 GRU + 신호 LSTM
+효용 +55% · HO +31% · 핑퐁 +90%
+약전계 +0.18%p · RSRP 손실 +0.76 dB"><rect x="547" y="191" width="102" height="38" rx="4" fill="#5598e7"/><text x="598" y="215" text-anchor="middle" class="cellv" fill="#0b0b0b">+55%</text></g></svg></div><div><h3>PPO</h3><svg class="chart" viewBox="0 0 654 236" role="img"><text x="182" y="18" class="lab" text-anchor="middle">현재값 유지</text><text x="286" y="18" class="lab" text-anchor="middle">자동 감쇠 추세</text><text x="390" y="18" class="lab" text-anchor="middle">LightGBM</text><text x="494" y="18" class="lab" text-anchor="middle">GRU</text><text x="598" y="18" class="lab" text-anchor="middle">LSTM</text><text x="120" y="55" class="lab" text-anchor="end">자동 위험 규칙</text><g class="hov" data-tip="PPO · 위험 자동 위험 규칙 + 신호 현재값 유지
+효용 +54% · HO +28% · 핑퐁 +90%
+약전계 +0.20%p · RSRP 손실 +0.64 dB"><rect x="131" y="31" width="102" height="38" rx="4" fill="#6da7ec"/><text x="182" y="55" text-anchor="middle" class="cellv" fill="#0b0b0b">+54%</text></g><g class="hov" data-tip="PPO · 위험 자동 위험 규칙 + 신호 자동 감쇠 추세
+효용 +53% · HO +29% · 핑퐁 +86%
+약전계 +0.22%p · RSRP 손실 +0.77 dB"><rect x="235" y="31" width="102" height="38" rx="4" fill="#86b6ef"/><text x="286" y="55" text-anchor="middle" class="cellv" fill="#0b0b0b">+53%</text></g><g class="hov" data-tip="PPO · 위험 자동 위험 규칙 + 신호 LightGBM
+효용 +55% · HO +29% · 핑퐁 +91%
+약전계 +0.20%p · RSRP 손실 +0.63 dB"><rect x="339" y="31" width="102" height="38" rx="4" fill="#6da7ec"/><text x="390" y="55" text-anchor="middle" class="cellv" fill="#0b0b0b">+55%</text></g><g class="hov" data-tip="PPO · 위험 자동 위험 규칙 + 신호 GRU
+효용 +47% · HO +28% · 핑퐁 +74%
+약전계 +0.75%p · RSRP 손실 +1.10 dB"><rect x="443" y="31" width="102" height="38" rx="4" fill="#cde2fb"/><text x="494" y="55" text-anchor="middle" class="cellv" fill="#0b0b0b">+47%</text></g><g class="hov" data-tip="PPO · 위험 자동 위험 규칙 + 신호 LSTM
+효용 +58% · HO +38% · 핑퐁 +86%
+약전계 +0.77%p · RSRP 손실 +1.73 dB"><rect x="547" y="31" width="102" height="38" rx="4" fill="#3987e5"/><text x="598" y="55" text-anchor="middle" class="cellv" fill="#fff">+58%</text></g><text x="120" y="95" class="lab" text-anchor="end">Logistic</text><g class="hov" data-tip="PPO · 위험 Logistic + 신호 현재값 유지
+효용 +53% · HO +27% · 핑퐁 +89%
+약전계 +0.19%p · RSRP 손실 +0.57 dB"><rect x="131" y="71" width="102" height="38" rx="4" fill="#6da7ec"/><text x="182" y="95" text-anchor="middle" class="cellv" fill="#0b0b0b">+53%</text></g><g class="hov" data-tip="PPO · 위험 Logistic + 신호 자동 감쇠 추세
+효용 +56% · HO +30% · 핑퐁 +92%
+약전계 +0.20%p · RSRP 손실 +0.78 dB"><rect x="235" y="71" width="102" height="38" rx="4" fill="#5598e7"/><text x="286" y="95" text-anchor="middle" class="cellv" fill="#fff">+56%</text></g><g class="hov" data-tip="PPO · 위험 Logistic + 신호 LightGBM
+효용 +54% · HO +29% · 핑퐁 +90%
+약전계 +0.22%p · RSRP 손실 +0.71 dB"><rect x="339" y="71" width="102" height="38" rx="4" fill="#6da7ec"/><text x="390" y="95" text-anchor="middle" class="cellv" fill="#0b0b0b">+54%</text></g><g class="hov" data-tip="PPO · 위험 Logistic + 신호 GRU
+효용 +52% · HO +34% · 핑퐁 +78%
+약전계 +0.80%p · RSRP 손실 +1.49 dB"><rect x="443" y="71" width="102" height="38" rx="4" fill="#86b6ef"/><text x="494" y="95" text-anchor="middle" class="cellv" fill="#0b0b0b">+52%</text></g><g class="hov" data-tip="PPO · 위험 Logistic + 신호 LSTM
+효용 +53% · HO +35% · 핑퐁 +79%
+약전계 +0.60%p · RSRP 손실 +1.52 dB"><rect x="547" y="71" width="102" height="38" rx="4" fill="#6da7ec"/><text x="598" y="95" text-anchor="middle" class="cellv" fill="#0b0b0b">+53%</text></g><text x="120" y="135" class="lab" text-anchor="end">XGBoost</text><g class="hov" data-tip="PPO · 위험 XGBoost + 신호 현재값 유지
+효용 +53% · HO +26% · 핑퐁 +90%
+약전계 +0.22%p · RSRP 손실 +0.51 dB"><rect x="131" y="111" width="102" height="38" rx="4" fill="#86b6ef"/><text x="182" y="135" text-anchor="middle" class="cellv" fill="#0b0b0b">+53%</text></g><g class="hov" data-tip="PPO · 위험 XGBoost + 신호 자동 감쇠 추세
+효용 +51% · HO +26% · 핑퐁 +85%
+약전계 +0.14%p · RSRP 손실 +0.52 dB"><rect x="235" y="111" width="102" height="38" rx="4" fill="#9ec5f4"/><text x="286" y="135" text-anchor="middle" class="cellv" fill="#0b0b0b">+51%</text></g><g class="hov" data-tip="PPO · 위험 XGBoost + 신호 LightGBM
+효용 +56% · HO +30% · 핑퐁 +93%
+약전계 +0.19%p · RSRP 손실 +0.66 dB"><rect x="339" y="111" width="102" height="38" rx="4" fill="#5598e7"/><text x="390" y="135" text-anchor="middle" class="cellv" fill="#fff">+56%</text></g><g class="hov" data-tip="PPO · 위험 XGBoost + 신호 GRU
+효용 +52% · HO +33% · 핑퐁 +78%
+약전계 +0.80%p · RSRP 손실 +1.49 dB"><rect x="443" y="111" width="102" height="38" rx="4" fill="#86b6ef"/><text x="494" y="135" text-anchor="middle" class="cellv" fill="#0b0b0b">+52%</text></g><g class="hov" data-tip="PPO · 위험 XGBoost + 신호 LSTM
+효용 +53% · HO +35% · 핑퐁 +80%
+약전계 +0.60%p · RSRP 손실 +1.51 dB"><rect x="547" y="111" width="102" height="38" rx="4" fill="#6da7ec"/><text x="598" y="135" text-anchor="middle" class="cellv" fill="#0b0b0b">+53%</text></g><text x="120" y="175" class="lab" text-anchor="end">LightGBM</text><g class="hov" data-tip="PPO · 위험 LightGBM + 신호 현재값 유지
+효용 +51% · HO +27% · 핑퐁 +86%
+약전계 +0.22%p · RSRP 손실 +0.51 dB"><rect x="131" y="151" width="102" height="38" rx="4" fill="#9ec5f4"/><text x="182" y="175" text-anchor="middle" class="cellv" fill="#0b0b0b">+51%</text></g><g class="hov" data-tip="PPO · 위험 LightGBM + 신호 자동 감쇠 추세
+효용 +54% · HO +29% · 핑퐁 +89%
+약전계 +0.22%p · RSRP 손실 +0.69 dB"><rect x="235" y="151" width="102" height="38" rx="4" fill="#6da7ec"/><text x="286" y="175" text-anchor="middle" class="cellv" fill="#0b0b0b">+54%</text></g><g class="hov" data-tip="PPO · 위험 LightGBM + 신호 LightGBM
+효용 +55% · HO +30% · 핑퐁 +92%
+약전계 +0.22%p · RSRP 손실 +0.65 dB"><rect x="339" y="151" width="102" height="38" rx="4" fill="#5598e7"/><text x="390" y="175" text-anchor="middle" class="cellv" fill="#0b0b0b">+55%</text></g><g class="hov" data-tip="PPO · 위험 LightGBM + 신호 GRU
+효용 +52% · HO +33% · 핑퐁 +78%
+약전계 +0.80%p · RSRP 손실 +1.49 dB"><rect x="443" y="151" width="102" height="38" rx="4" fill="#86b6ef"/><text x="494" y="175" text-anchor="middle" class="cellv" fill="#0b0b0b">+52%</text></g><g class="hov" data-tip="PPO · 위험 LightGBM + 신호 LSTM
+효용 +57% · HO +38% · 핑퐁 +84%
+약전계 +0.68%p · RSRP 손실 +1.71 dB"><rect x="547" y="151" width="102" height="38" rx="4" fill="#3987e5"/><text x="598" y="175" text-anchor="middle" class="cellv" fill="#fff">+57%</text></g><text x="120" y="215" class="lab" text-anchor="end">GRU</text><g class="hov" data-tip="PPO · 위험 GRU + 신호 현재값 유지
+효용 +54% · HO +28% · 핑퐁 +91%
+약전계 +0.21%p · RSRP 손실 +0.58 dB"><rect x="131" y="191" width="102" height="38" rx="4" fill="#6da7ec"/><text x="182" y="215" text-anchor="middle" class="cellv" fill="#0b0b0b">+54%</text></g><g class="hov" data-tip="PPO · 위험 GRU + 신호 자동 감쇠 추세
+효용 +55% · HO +28% · 핑퐁 +92%
+약전계 +0.16%p · RSRP 손실 +0.59 dB"><rect x="235" y="191" width="102" height="38" rx="4" fill="#5598e7"/><text x="286" y="215" text-anchor="middle" class="cellv" fill="#0b0b0b">+55%</text></g><g class="hov" data-tip="PPO · 위험 GRU + 신호 LightGBM
+효용 +53% · HO +28% · 핑퐁 +90%
+약전계 +0.18%p · RSRP 손실 +0.60 dB"><rect x="339" y="191" width="102" height="38" rx="4" fill="#6da7ec"/><text x="390" y="215" text-anchor="middle" class="cellv" fill="#0b0b0b">+53%</text></g><g class="hov" data-tip="PPO · 위험 GRU + 신호 GRU
+효용 +52% · HO +33% · 핑퐁 +78%
+약전계 +0.80%p · RSRP 손실 +1.49 dB"><rect x="443" y="191" width="102" height="38" rx="4" fill="#86b6ef"/><text x="494" y="215" text-anchor="middle" class="cellv" fill="#0b0b0b">+52%</text></g><g class="hov" data-tip="PPO · 위험 GRU + 신호 LSTM
+효용 +57% · HO +38% · 핑퐁 +85%
+약전계 +0.84%p · RSRP 손실 +1.74 dB"><rect x="547" y="191" width="102" height="38" rx="4" fill="#3987e5"/><text x="598" y="215" text-anchor="middle" class="cellv" fill="#fff">+57%</text></g></svg></div></div>
+<h3>켜고 끄기 평균 (효용)</h3>
+<div class="tbl"><table><tr><th>정책</th><th class="c">A 현재만</th><th class="c">B +신호 (5개 평균)</th><th class="c">C +위험 (5개 평균)</th><th class="c">D +둘 다 (25개 평균)</th></tr><tr><td><b>Double DQN</b></td><td class='c'>+58%</td><td class='c'>+59%</td><td class='c'>+58%</td><td class='c'>+58%</td></tr><tr><td><b>PPO</b></td><td class='c'>+54%</td><td class='c'>+45%</td><td class='c'>+50%</td><td class='c'>+54%</td></tr></table></div>
+<p class="small">검산: "B + 현재값 유지"는 정책이 받는 신호 예측이 항상 0이라 A와 같아야 한다. 결과 차이 Double DQN +0.5%p, PPO -4.4%p.
+같은 구성에서 시드 2개 사이 효용 차이의 중앙값이 Double DQN 1.1%p, PPO 6.9%p라서 두 차이 모두 흔들림 범위 안이다.
+입력 칸이 하나만 늘어도 신경망 시작값이 달라지기 때문이다. <b>PPO는 시드에 따라 결과가 크게 흔들리므로, PPO의 B·C 평균이 낮은 것도 우연일 수 있다</b>(주 실험의 시드 5개로 다시 확인).</p></div>
+<div class="card" id="why"><div class="num">08 · 원인 나누기</div><h2>결과 차이는 어디서 오나</h2>
+<p>72구성의 효용 차이를 다섯 가지 요인으로 나눠, 각 요인이 차이의 몇 %를 설명하는지 쟀다(요인별 평균 차이의 제곱합 비율). 막대가 길수록 결과를 크게 바꾸는 요인이다.</p>
+<svg class="chart" viewBox="0 0 640 194" role="img"><line x1="150.0" y1="6" x2="150.0" y2="172" class="grid"/><text x="150.0" y="188" class="axis" text-anchor="middle">0%</text><line x1="255.0" y1="6" x2="255.0" y2="172" class="grid"/><text x="255.0" y="188" class="axis" text-anchor="middle">8%</text><line x1="360.0" y1="6" x2="360.0" y2="172" class="grid"/><text x="360.0" y="188" class="axis" text-anchor="middle">17%</text><line x1="465.0" y1="6" x2="465.0" y2="172" class="grid"/><text x="465.0" y="188" class="axis" text-anchor="middle">25%</text><line x1="570.0" y1="6" x2="570.0" y2="172" class="grid"/><text x="570.0" y="188" class="axis" text-anchor="middle">34%</text><g class="hov" data-tip="정책 종류 (DQN/PPO): 효용 차이의 29% 설명"><rect x="0" y="4" width="640" height="30" fill="transparent"/><text x="140" y="23.0" class="lab" text-anchor="end">정책 종류 (DQN/PPO)</text><path d="M150,8 h361.2 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-361.2 z" class="bar hi"/><text x="521.2" y="23.0" class="val">29%</text></g><g class="hov" data-tip="켜고 끄기 (A/B/C/D): 효용 차이의 6% 설명"><rect x="0" y="36" width="640" height="30" fill="transparent"/><text x="140" y="55.0" class="lab" text-anchor="end">켜고 끄기 (A/B/C/D)</text><path d="M150,40 h73.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-73.0 z" class="bar"/><text x="233.0" y="55.0" class="val">6%</text></g><g class="hov" data-tip="시드 (우연): 효용 차이의 6% 설명"><rect x="0" y="68" width="640" height="30" fill="transparent"/><text x="140" y="87.0" class="lab" text-anchor="end">시드 (우연)</text><path d="M150,72 h67.6 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-67.6 z" class="bar"/><text x="227.6" y="87.0" class="val">6%</text></g><g class="hov" data-tip="위험 모델 종류: 효용 차이의 4% 설명"><rect x="0" y="100" width="640" height="30" fill="transparent"/><text x="140" y="119.0" class="lab" text-anchor="end">위험 모델 종류</text><path d="M150,104 h44.5 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-44.5 z" class="bar"/><text x="204.5" y="119.0" class="val">4%</text></g><g class="hov" data-tip="신호 모델 종류: 효용 차이의 1% 설명"><rect x="0" y="132" width="640" height="30" fill="transparent"/><text x="140" y="151.0" class="lab" text-anchor="end">신호 모델 종류</text><path d="M150,136 h13.5 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-13.5 z" class="bar"/><text x="173.5" y="151.0" class="val">1%</text></g></svg>
+<ul><li><b>정책 종류(DQN이냐 PPO냐)가 29%로 가장 크다.</b> 예측을 켜고 끄기(6%), 위험 모델 종류(4%), 신호 모델 종류(1%)는 시드 우연(6%)과 비슷하거나 작다. 즉 <b>어떤 예측기를 붙이느냐는 효용에 거의 영향이 없었다.</b></li>
+<li>다섯 막대를 더해도 100%가 안 되는 나머지(54%)는 요인끼리의 궁합과 분할(세션)마다의 차이다. 세션이 31개뿐이라 이 몫이 크다.</li>
+<li>다만 <b>신호 모델 종류는 "신호 손실"의 차이를 35% 설명</b>한다. 신호 예측은 효용을 올리기보다 정책이 절충선 위 어디에 설지(HO를 더 줄이고 신호를 더 잃을지)를 바꾼다.</li>
+<li><b>단독 순위가 조합에서도 유지되나</b> (순위 상관, +1이면 완전히 같음): Double DQN 1단계 -0.40 · Double DQN 2단계 -0.20 · PPO 1단계 -0.30 · PPO 2단계 +0.60. 낮으면 "단독 1등을 대표로 붙이는" 7절 방식이 꼭 최선은 아니라는 뜻이다.</li></ul></div>
+<div class="card" id="mean"><div class="num">09 · 의미</div><h2>그래서 무슨 뜻인가</h2>
+<div class="qa"><div class="q"><b>Q1. 미리 알 수 있나?</b><span>어느 정도는. 핑퐁 위험은 찍기의 2배, 10초 뒤 신호는 그대로 두기보다 9% 정확. 하지만 확실하게 짚을 수준은 아니다.</span></div>
+<div class="q"><b>Q2. 예측이 판단에 도움이 되나?</b><span>이번 첫 실행에서는 뚜렷하지 않다. 켜고 끄기 평균 차이가 작고, 차이 상당 부분이 시드(우연)와 정책 종류에서 온다.</span></div>
+<div class="q"><b>Q3. 새 데이터에서도 되나?</b><span>아직 확인 전. 잠가 둘 새 측정 세션이 아직 없다(목표: 차량·지하철·도보 각 2개 이상).</span></div></div>
+<ul><li><b>"핑퐁 줄이기"는 거의 풀린 문제</b>이고, <b>"신호를 지키며 이동 줄이기"가 진짜 문제</b>다. 성공 기준 1번(약전계 증가 없음)이 대부분의 구성을 떨어뜨렸다.</li>
+<li>그런데 그 약전계·신호 손실 숫자 자체가 <b>이웃 측정 편향 때문에 부풀려졌을 수 있다</b>. 그래서 지금 "AI가 실패했다"고 결론 내리기는 이르다. 재생 가정을 고친 뒤 다시 봐야 한다.</li>
+<li>자동 최적 규칙이 평가에서 허용치를 넘은 것처럼, <b>학습 세션에서 잘 맞춘 설정이 새 세션에서 무너질 수 있다</b>. 세션이 31개뿐이라 생기는 한계다.</li></ul></div>
+<div class="card" id="who"><div class="num">09-1 · 추가 (11/16)</div><h2>지금 모델이 스스로 찾는 것, 사람이 정해 둔 것</h2>
+<p>한 줄로: <b>"언제 옮길지·벌점을 얼마나 셀지"는 모델이 찾고, "언제 물어볼지·무엇이 좋은 결과인지"는 사람이 정해 두었다.</b></p>
+<h3>모델·자동 탐색이 찾는 것</h3>
+<div class="tbl"><table><tr><th>대상</th><th>찾는 값</th><th>방법</th></tr>
+<tr><td><b>정책</b> (DQN·PPO·표 Q)</td><td>후보가 생긴 순간 보류할지 옮길지</td><td>보상으로 학습</td></tr>
+<tr><td><b>벌점 크기</b></td><td>약전계·RSRP 손실·SINR 손실 벌점의 세기(λ)</td><td>학습 중 자동 조정(라그랑주)</td></tr>
+<tr><td><b>자동 최적 규칙</b></td><td>추가 히스테리시스·TTT·최근 떠난 셀 벌점(이동수단별), RSRQ 하한 사용 여부와 값</td><td>Optuna 200회</td></tr>
+<tr><td><b>표 Q</b></td><td>칸 개수·칸 경계·학습률·탐색률</td><td>Optuna</td></tr>
+<tr><td><b>자동 위험 규칙 · 자동 감쇠 추세</b></td><td>문턱·가중 / 기울기 창 길이·감쇠 k</td><td>Optuna</td></tr>
+<tr><td><b>SINR 추정기 · G2 보정값</b></td><td>RSRP·RSRQ·RSSI→SINR 관계 / 이웃 값 보정 dB</td><td>데이터로 학습·결정</td></tr>
+<tr><td><b>대표 예측기 · 최종 체크포인트</b></td><td>어떤 모델·어느 시점을 쓸지</td><td>검증 점수 규칙</td></tr></table></div>
+<h3>사람이 정해 둔 것</h3>
+<div class="tbl"><table><tr><th>항목</th><th>값</th><th>영향</th></tr>
+<tr><td><b>이동 후보 기준</b></td><td>같은 주파수 이웃이 <b>3 dB 이상</b> 셀 때만 정책에 물어봄</td><td><span class="no">가장 큼</span></td></tr>
+<tr><td>이동 대상</td><td>같은 주파수 최강 이웃 하나 (2위는 못 고름)</td><td>중간</td></tr>
+<tr><td>S2 다른 주파수 후보</td><td>추정 SINR이 3 dB 이상 높은 셀</td><td>중간</td></tr>
+<tr><td>보상 비율</td><td>HO −1 · 핑퐁 −4 · 강제 이동 −3</td><td>중간 (민감도 실험 2·8 예정)</td></tr>
+<tr><td>허용치</td><td>약전계 +0.2%p · RSRP 1 dB · SINR 1 dB</td><td>성공 판정 자체</td></tr>
+<tr><td>정의값·학습 설정</td><td>핑퐁 창 30초 · 약전계 −105 dBm · γ 0.97/초 · 예측 10초 · 후보 목록·신경망 크기·30에폭</td><td>작음</td></tr></table></div>
+<div class="callout"><b>가장 큰 제약은 "3 dB 후보 기준"이다.</b> 정책은 이웃이 3 dB 이상 셀 때만 질문을 받는다. 그래서 <b>3 dB보다 일찍 옮기는 판단은 배울 수 없고, 늦추기(보류)만 할 수 있다.</b>
+여기에 이웃 측정 편향(4~6 dB 낮게 보고)이 겹쳐 실제로는 7~9 dB 기준처럼 작동한다. 실제 망이 옮긴 순간 중 이 기준에 걸린 비율은 5%뿐이었다.
+그래서 이 기준을 풀어 모델이 직접 찾게 한 재실행을 아래에 붙였다.</div></div>
+<div class="card" id="free"><div class="num">09-2 · 재실행</div><h2>3 dB 기준까지 모델이 찾게 한 재실행</h2><p>실행 중이다. 끝나면 이 자리에 결과가 들어간다.</p></div><div class="card" id="next"><div class="num">10 · 다음 할 일</div><h2>다음 할 일 (제안)</h2>
+<ol class="steps">
+<li><b>보류 가정 보정 추가 (G4)</b><span class="when">이웃 값에 +4~6 dB 보정을 더한 가정으로 기준선·대표 조합을 다시 돌린다. 결론이 뒤집히는지가 핵심.</span></li>
+<li><b>주 실험 (A·B·C·D × 정책 2 × 시드 5)</b><span class="when">명령: <code>run_policies.py --mode main</code>. 전체 조합보다 시드가 많아 흔들림을 더 정확히 잰다.</span></li>
+<li><b>보조 실험 · S2</b><span class="when">대표 교체, G2·G3, 직접 읽기(E), 핑퐁 벌점 2·8 / 다른 주파수 결정(S2, 탐색적).</span></li>
+<li><b>새 세션 측정 → 잠금 → 최종 1회 검증</b><span class="when">앱 v1.4로 측정하면 이웃 목록 신선도가 좋아져 편향도 줄어들 수 있다.</span></li>
+</ol></div>
+<div class="card" id="how"><div class="num">부록</div><h2>실험 방법 요약</h2>
+<ul><li><b>데이터:</b> 31세션 · 12,085행 (차량·지하철·도보·집). 같은 날 측정한 세션은 같은 묶음으로, 5묶음 교차 평가.</li>
+<li><b>공정성:</b> 설정 선택은 평가 묶음을 빼고 그 안의 검증 묶음으로만. 정책에 들어가는 예측값은 그 세션을 보지 않은 모델이 낸 값. 모든 정책의 경험 예산(30에폭) 같음.</li>
+<li><b>보상:</b> HO −1 · 핑퐁 추가 −4 · 강제 이동 추가 −3. 약전계·신호 손실 벌점 크기는 학습 중 자동 조정(라그랑주). γ=0.97/초.</li>
+<li><b>코드:</b> <code>analysis/research_v2/</code> · 결과 원본 <code>analysis_output/research_v2/</code> (summary.json, policy/*.jsonl).</li></ul></div>
+<footer>NetworkTrackerApp · 핸드오버 AI 연구 2차 · 첫 실행 결과 · 2026-11-16 자동 생성 (build_report.py)</footer>
+
+</div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.querySelectorAll('.hov').forEach(g=>{
+ g.addEventListener('mousemove',ev=>{tip.textContent=g.dataset.tip;tip.style.opacity=1;
+  const x=Math.min(ev.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(ev.clientY+14)+'px';});
+ g.addEventListener('mouseleave',()=>tip.style.opacity=0);
+});
+</script></body></html>

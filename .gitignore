@@ -39,3 +39,8 @@ analysis_output/**/*.npy
 analysis_output/research_exports/
 analysis_output/work/
 viz_build/policy_research_preview.html
+
+# 2차 연구: 캐시·학습된 모델·실행 로그는 다시 만들 수 있어 올리지 않는다
+analysis_output/research_v2/cache/
+analysis_output/research_v2/pred/**/*.pkl
+analysis_output/research_v2/*_log*.txt

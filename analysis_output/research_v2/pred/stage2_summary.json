@@ -1,0 +1,367 @@
+{
+ "stage": 2,
+ "models": {
+  "persist": {
+   "folds": 5,
+   "val_mean": -6.035821852303048,
+   "mae_folds": [
+    6.223255813953489,
+    4.539648749334752,
+    6.647605432451751,
+    7.025508170585891,
+    5.743091095189355
+   ],
+   "horizons": {
+    "5": 4.893395610071257,
+    "10": 6.035821852303047,
+    "15": 6.617338008209501
+   },
+   "improve_vs_persist": 0.0,
+   "drop3_recall": 0.0,
+   "mae_volatile": 12.30365715786026,
+   "hp": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "auto_params": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "trend": {
+   "folds": 5,
+   "val_mean": -6.038615442065368,
+   "mae_folds": [
+    6.223267242887356,
+    4.539750877773441,
+    6.647559647608341,
+    7.037116531550447,
+    5.743111703768872
+   ],
+   "horizons": {
+    "5": 4.89618842120033,
+    "10": 6.038161200717692,
+    "15": 6.629973840537228
+   },
+   "improve_vs_persist": -0.00033467013458208237,
+   "drop3_recall": 0.0,
+   "mae_volatile": 12.30368555959099,
+   "hp": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "auto_params": [
+    {
+     "car": {
+      "w": 40,
+      "k": 2.1656861302685095e-05
+     },
+     "subway": {
+      "w": 25,
+      "k": 1.4655335285434102e-05
+     },
+     "walking": {
+      "w": 55,
+      "k": 2.0508997045135555e-05
+     },
+     "home": {
+      "w": 40,
+      "k": 1.4821368200346446e-05
+     }
+    },
+    {
+     "car": {
+      "w": 25,
+      "k": 1.4655335285434102e-05
+     },
+     "subway": {
+      "w": 40,
+      "k": 2.1656861302685095e-05
+     },
+     "walking": {
+      "w": 55,
+      "k": 0.003554358855723313
+     },
+     "home": {
+      "w": 60,
+      "k": 2.125613325256503e-05
+     }
+    },
+    {
+     "car": {
+      "w": 40,
+      "k": 2.1656861302685095e-05
+     },
+     "subway": {
+      "w": 5,
+      "k": 2.662532157071077e-05
+     },
+     "walking": {
+      "w": 55,
+      "k": 0.0034637836951452983
+     },
+     "home": {
+      "w": 40,
+      "k": 1.4821368200346446e-05
+     }
+    },
+    {
+     "car": {
+      "w": 15,
+      "k": 2.159637965219903e-05
+     },
+     "subway": {
+      "w": 5,
+      "k": 2.5477072437847645e-05
+     },
+     "walking": {
+      "w": 55,
+      "k": 0.0034637836951452983
+     },
+     "home": {
+      "w": 5,
+      "k": 0.1965823616800535
+     }
+    },
+    {
+     "car": {
+      "w": 5,
+      "k": 2.080389691428309e-05
+     },
+     "subway": {
+      "w": 40,
+      "k": 2.1656861302685095e-05
+     },
+     "walking": {
+      "w": 55,
+      "k": 0.0034637836951452983
+     },
+     "home": {
+      "w": 40,
+      "k": 1.4821368200346446e-05
+     }
+    }
+   ]
+  },
+  "lgbm": {
+   "folds": 5,
+   "val_mean": -5.386367052617692,
+   "mae_folds": [
+    5.557433861034925,
+    4.664593703601963,
+    5.939498148064378,
+    5.878215093131686,
+    5.143777906408718
+   ],
+   "horizons": {
+    "5": 4.6930897290897295,
+    "10": 5.436703742448334,
+    "15": 5.91818775116316
+   },
+   "improve_vs_persist": 0.09072892642277633,
+   "drop3_recall": 0.44857575916234776,
+   "mae_volatile": 9.581106194498972,
+   "hp": [
+    {
+     "num_leaves": 15,
+     "min_child_samples": 50,
+     "learning_rate": 0.03
+    },
+    {
+     "num_leaves": 15,
+     "min_child_samples": 20,
+     "learning_rate": 0.03
+    },
+    {
+     "num_leaves": 15,
+     "min_child_samples": 50,
+     "learning_rate": 0.1
+    },
+    {
+     "num_leaves": 15,
+     "min_child_samples": 50,
+     "learning_rate": 0.03
+    },
+    {
+     "num_leaves": 31,
+     "min_child_samples": 20,
+     "learning_rate": 0.03
+    }
+   ],
+   "auto_params": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "gru": {
+   "folds": 5,
+   "val_mean": -5.473944364833714,
+   "mae_folds": [
+    5.459628800751319,
+    4.7597288099603805,
+    5.8861307365616105,
+    5.968318320859792,
+    5.234942058412055
+   ],
+   "horizons": {
+    "5": 4.696685244148218,
+    "10": 5.461749745309032,
+    "15": 5.787441306716724
+   },
+   "improve_vs_persist": 0.08554668081180994,
+   "drop3_recall": 0.4540981422709377,
+   "mae_volatile": 9.296134517076592,
+   "hp": [
+    {
+     "hidden": 64,
+     "lr": 0.003
+    },
+    {
+     "hidden": 64,
+     "lr": 0.003
+    },
+    {
+     "hidden": 64,
+     "lr": 0.003
+    },
+    {
+     "hidden": 64,
+     "lr": 0.001
+    },
+    {
+     "hidden": 32,
+     "lr": 0.001
+    }
+   ],
+   "auto_params": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "lstm": {
+   "folds": 5,
+   "val_mean": -5.453796714212753,
+   "mae_folds": [
+    5.503053326101959,
+    4.586867010566848,
+    5.8256077945280325,
+    6.061535185919358,
+    5.117330112962573
+   ],
+   "horizons": {
+    "5": 4.642704111554233,
+    "10": 5.418878686015754,
+    "15": 5.788009548564337
+   },
+   "improve_vs_persist": 0.09502976787983326,
+   "drop3_recall": 0.4361873095776899,
+   "mae_volatile": 9.42390769366867,
+   "hp": [
+    {
+     "hidden": 64,
+     "lr": 0.003
+    },
+    {
+     "hidden": 64,
+     "lr": 0.001
+    },
+    {
+     "hidden": 32,
+     "lr": 0.001
+    },
+    {
+     "hidden": 32,
+     "lr": 0.003
+    },
+    {
+     "hidden": 64,
+     "lr": 0.003
+    }
+   ],
+   "auto_params": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "representatives": {
+  "0": {
+   "rank": [
+    "gru",
+    "lgbm",
+    "lstm",
+    "persist",
+    "trend"
+   ],
+   "representative": "gru",
+   "second": "lgbm",
+   "learned_beats_baseline": true
+  },
+  "1": {
+   "rank": [
+    "lgbm",
+    "lstm",
+    "gru",
+    "trend",
+    "persist"
+   ],
+   "representative": "lgbm",
+   "second": "lstm",
+   "learned_beats_baseline": true
+  },
+  "2": {
+   "rank": [
+    "lgbm",
+    "gru",
+    "lstm",
+    "persist",
+    "trend"
+   ],
+   "representative": "lgbm",
+   "second": "gru",
+   "learned_beats_baseline": true
+  },
+  "3": {
+   "rank": [
+    "lstm",
+    "gru",
+    "lgbm",
+    "persist",
+    "trend"
+   ],
+   "representative": "lstm",
+   "second": "gru",
+   "learned_beats_baseline": true
+  },
+  "4": {
+   "rank": [
+    "gru",
+    "lstm",
+    "lgbm",
+    "persist",
+    "trend"
+   ],
+   "representative": "gru",
+   "second": "lstm",
+   "learned_beats_baseline": true
+  }
+ }
+}
