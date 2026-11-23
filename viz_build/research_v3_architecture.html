@@ -681,7 +681,7 @@ footer a{color:var(--ink-3)}
       <li>세 모델 원리: 점수 추정(DQN) · 확률 직접 학습(PPO) · 둘을 섞고 탐험 보너스(SAC) -> 원리가 다른 세 방식 비교</li>
     </ul>
     <h3>비교 대상 (AI가 이겨야 할 상대)</h3>
-    <span class="pill base">실제 망 기록 그대로</span><span class="pill base">기본 A3: 3 dB</span><span class="pill base">값 맞춘 규칙: 히스테리시스·대기 시간을 데이터로 고름</span>
+    <span class="pill base">실제 망 기록 그대로</span><span class="pill base">기본 A3: 3 dB</span><span class="pill base">조정 A3: 몇 dB 더 세야 옮길지·몇 초 기다릴지를 데이터로 정함</span>
   </div>
 
   <!-- 11-1 -->
@@ -852,7 +852,7 @@ footer a{color:var(--ink-3)}
     <ol class="flow">
       <li><b>신호 지키기 (먼저 통과해야 함)</b><span>① 약한 신호 시간 증가 없음 ② 평균 신호 1 dB 넘게 나빠지지 않음 -> 실제 망 기록 대비</span></li>
       <li><b>이동 줄이기</b><span>③ 핸드오버 −30% 이상 ④ 핑퐁 −80% 이상</span></li>
-      <li><b>AI가 필요한가</b><span>값 맞춘 규칙(A3 히스테리시스·대기 시간)보다 확실히 나은가. 못 이기면 "잘 맞춘 규칙으로 충분하다"를 결론으로 그대로 보고</span></li>
+      <li><b>AI가 필요한가</b><span>조정 A3(옮기는 조건을 데이터로 정한 A3)보다 확실히 나은가. 못 이기면 "잘 맞춘 규칙으로 충분하다"를 결론으로 그대로 보고</span></li>
       <li><b>보정값에 흔들리지 않나</b><span>+2 · +4 · +5 dB에서도 같은 결론인가</span></li>
     </ol>
     <div class="note info"><b>2차 결과 참고.</b> 2차에서는 72개 구성 중 ①~④를 모두 통과한 게 0개였음. 그때는 보정이 없어서 "기다림"이 약 3 dB 불리했던 점을 감안해야 함.</div>

@@ -470,7 +470,7 @@ def build(D):
     hold = D["hold"]
 
     # ---- 1 한 장 요약
-    rows = [("기본 A3 (3 dB 넘으면 바로 옮김)", a3, "var(--s2)", "규칙"), ("값 맞춘 A3 (손잡이 3개를 데이터로 맞춤)", rule, "var(--s2)", "규칙"),
+    rows = [("기본 A3 (3 dB 넘으면 바로 옮김)", a3, "var(--s2)", "규칙"), ("조정 A3 (옮기는 조건을 데이터로 정함)", rule, "var(--s2)", "규칙"),
             ("항상 기다리기 (절대 안 옮김)", hold, "var(--gray)", "규칙")]
     for p in ("dqn", "sac", "ppo"):
         if ("A", p) in M:
@@ -481,7 +481,7 @@ def build(D):
         f'<td class="c">{" ".join(ok(x) for x in crit(v))}</td>'
         f'<td class="c">{(f"{v.get("pass_share", 1.0 if all(crit(v)) else 0.0) * 5:.0f}/5" if "pass_share" in v else ok(all(crit(v))))}</td></tr>'
         for n, v, _, _ in rows)
-    t1 = ('<div class="tbl"><table><tr><th>방법</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호 시간</th>'
+    t1 = ('<p class="read"><b>약한 신호</b> = 신호가 −105 dBm 이하로 떨어져 있던 시간이 전체 시간 중 몇 %p 늘었나 (끊기기 쉬운 시간이 늘었는지) · <b>신호 손실</b> = 옮기지 않고 기다리는 동안 우리가 있는 셀 신호가 실제 망이 쓰던 셀보다 평균 몇 dB 약했나 (기다린 대가)</p>' + '<div class="tbl"><table><tr><th>방법</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호 시간</th>'
           '<th class="num">평균 신호 손실</th><th class="c">기준 ①②③④</th><th class="c">통과</th></tr>'
           '<tr class="grp"><td>기준</td><td class="num">30% 이상 감소</td><td class="num">80% 이상 감소</td><td class="num">+0.2%p 이하</td><td class="num">1 dB 이하</td><td></td><td></td></tr>'
           + tr + '</table></div>'
@@ -489,7 +489,7 @@ def build(D):
     best_ai = M.get(("A", "dqn"))
     concl = f'''<ul class="big">
       <li><b>처음으로 4기준을 모두 통과함</b> (2차: 72개 구성 중 0개) -> 가장 큰 이유는 이웃 값 +3 dB 보정. "기다림"이 더 이상 손해로 계산되지 않음</li>
-      <li><b>AI와 값 맞춘 A3의 효율은 비슷함</b> -> 규칙은 이동을 더 줄였지만 시험 데이터에서 신호 기준을 조금 넘김. AI(DQN·SAC)는 신호를 덜 잃으면서 기준 안에 안정적으로 들어옴</li>
+      <li><b>AI와 조정 A3의 효율은 비슷함</b> -> 규칙은 이동을 더 줄였지만 시험 데이터에서 신호 기준을 조금 넘김. AI(DQN·SAC)는 신호를 덜 잃으면서 기준 안에 안정적으로 들어옴</li>
       <li><b>1·2단계 예측을 넣어도 거의 차이 없음</b> -> 구성 A~D 차이가 반복할 때 흔들리는 폭과 비슷함 (7절)</li>
       <li><b>2단계는 경우를 나누면 차이가 보임</b> -> 핸드오버 없는 경우 A에서 예측이 더 잘 맞음, 나눠서 학습한 방법이 조금 더 나음 (4절)</li>
     </ul>'''
@@ -550,7 +550,7 @@ def build(D):
     <ul>
       <li><b>시뮬레이션</b>: 측정 기록을 1행씩 다시 돌리며 "옮길래?" 순간마다 판단 모델이 옮김/기다림을 고름 -> 기다리면 원래 셀 값은 이웃 목록에서 읽고 +3 dB 보정 (구조도 4절)</li>
       <li><b>데이터 나누기</b>: 날짜 기준 5묶음 -> 학습 3 · 설정 고르기 1 · 시험 1을 5번 돌아가며. 표의 숫자는 5번의 시험 결과를 합친 것 = 31개 기록 전체</li>
-      <li><b>비교 대상</b>: 실제 망 기록(0점) · 기본 A3 · 값 맞춘 A3 · 항상 기다리기 (6절)</li>
+      <li><b>비교 대상</b>: 실제 망 기록(0점) · 기본 A3 · 조정 A3 · 항상 기다리기 (6절)</li>
       <li><b>구조도와 달라진 점</b>: 판단 모델에는 60초 시계열 입력을 직접 넣지 않음 (학습 시간 7~9배) -> 지금 상태 요약값 + 1·2단계 예측값만 받음. 다음 실험으로 넘김</li>
     </ul>'''
     P.append(card("02", "무엇을 어떻게 실험했나", "구조도(3차) 그대로 1·2·3단계를 돌림. 숫자는 모두 31개 기록 전체를 시험한 결과", body))
@@ -652,22 +652,22 @@ def build(D):
     ptab = "".join(f'<tr><td>{ACTN[a]}</td><td class="num">{rng("extra", a)} dB</td><td class="num">{rng("ttt", a)}초</td><td class="num">{rng("recent", a)} dB</td></tr>' for a in ("car", "subway", "walking"))
     body = f'''<div class="grid3">
       <div class="box" style="--c:var(--s2)"><div class="k">기본 A3</div><b>이웃이 3 dB 이상 세면 바로 옮김</b><p>손대지 않는 표준 규칙. 3 dB 넘자마자 옮겨서 스스로 핑퐁을 만들기도 함</p></div>
-      <div class="box" style="--c:var(--s2)"><div class="k">값 맞춘 A3</div><b>A3에 손잡이 3개를 달고 데이터로 맞춤</b><p>이동수단별로 자동 탐색 200회. AI와 같은 기준(신호 지키면서 HO + 4×핑퐁 최소)으로 고름</p></div>
+      <div class="box" style="--c:var(--s2)"><div class="k">조정 A3</div><b>기본 A3에 옮기는 조건 3개를 더하고, 조건 값은 학습 데이터에서 정함</b><p>이동수단별로 값을 200번 바꿔 보며 고름. AI와 같은 기준(신호 지키면서 HO + 4×핑퐁 최소)으로 고름</p></div>
       <div class="box" style="--c:var(--gray)"><div class="k">항상 기다리기</div><b>후보가 생겨도 절대 안 옮김</b><p>원래 셀이 사라질 때만 강제로 옮김. "그냥 막기만 하면?"을 보는 비교 대상</p></div>
     </div>
-    <h3>값 맞춘 A3가 찾은 값 (5회차 범위)</h3>
+    <h3>조정 A3가 정한 조건 값 (5회차 범위)</h3>
     <div class="tbl"><table><tr><th>이동수단</th><th class="num">추가 dB (3 dB 위에 더)</th><th class="num">대기 시간</th><th class="num">최근 떠난 셀이면 추가 dB</th></tr>{ptab}</table></div>
     <ul>
-      <li><b>"방금 떠난 셀로는 7~10 dB 더 세야 돌아감"</b>이 핑퐁을 없앤 핵심 손잡이</li>
+      <li><b>"방금 떠난 셀로는 7~10 dB 더 세야 돌아감"</b>이 핑퐁을 없앤 핵심 조건</li>
       <li>지하철은 기준을 높이고(3~6 dB 더), 차량은 기준은 그대로 두고 몇 초 기다림</li>
       <li>결과: 핸드오버 {red(rule["ho_red"])}, 핑퐁 {red(rule["pp_red"])} -> 이동은 가장 많이 줄였지만 신호 손실 {rule["rsrp_loss"]:.2f} dB로 기준(1 dB)을 시험 데이터에서 살짝 넘김</li>
       <li>항상 기다리기: 핸드오버 {red(hold["ho_red"])} · 핑퐁 {red(hold["pp_red"])}이지만 손실 {hold["rsrp_loss"]:.2f} dB · 약한 신호 {f1(hold["weak_delta_pp"])}%p -> 기준 실패. AI는 질문 3번 중 1번꼴로 옮김(DQN 33%·SAC 31%·PPO 18%) -> 그냥 막는 게 아니라 <b>언제 옮겨야 신호를 안 잃는지</b>를 배움</li>
     </ul>'''
-    P.append(card("06", "비교 대상: 기본 A3 · 값 맞춘 A3 · 항상 기다리기", "AI가 이겨야 할 가장 센 상대는 값 맞춘 A3. 무조건 버티기는 신호를 너무 잃어서 실패", body))
+    P.append(card("06", "비교 대상: 기본 A3 · 조정 A3 · 항상 기다리기", "AI가 이겨야 할 가장 센 상대는 조정 A3. 무조건 버티기는 신호를 너무 잃어서 실패", body))
 
     # ---- 7 주 실험
     pts = [(0, 0, "실제 망", "var(--gray)", "sq"), (a3["rsrp_loss"], a3["ho_red"], "기본 A3", "var(--s2)", "sq"),
-           (rule["rsrp_loss"], rule["ho_red"], "값 맞춘 A3", "var(--s2)", "di"), (hold["rsrp_loss"], hold["ho_red"], "항상 기다리기", "var(--gray)", "di")]
+           (rule["rsrp_loss"], rule["ho_red"], "조정 A3", "var(--s2)", "di"), (hold["rsrp_loss"], hold["ho_red"], "항상 기다리기", "var(--gray)", "di")]
     for (cfgn, p), v in sorted(M.items()):
         pts.append((v["rsrp_loss"], v["ho_red"], f"{POLN[p]}" if cfgn == "A" else "", POLC[p], "ci"))
     trs = ""
@@ -690,11 +690,11 @@ def build(D):
         effsvg.append(f"<tr><td><b>{name}</b></td>" + "".join(f'<td class="num">{v:+.1f}%p</td>' for v in vals) + "</tr>")
     spread = max(M[(c, p)]["ho_red_max"] - M[(c, p)]["ho_red_min"] for (c, p) in M) * 100
     body = f'''<div class="figure">{svg_scatter(pts)}</div>
-    {legend([("실제 망 · 항상 기다리기", "var(--gray)"), ("규칙 (기본 A3 · 값 맞춘 A3)", "var(--s2)"), ("Double DQN", POLC["dqn"]), ("PPO", POLC["ppo"]), ("SAC", POLC["sac"])])}
+    {legend([("실제 망 · 항상 기다리기", "var(--gray)"), ("규칙 (기본 A3 · 조정 A3)", "var(--s2)"), ("Double DQN", POLC["dqn"]), ("PPO", POLC["ppo"]), ("SAC", POLC["sac"])])}
     <p class="read">점 하나 = 방법 하나 (AI는 구성 A~D 각각, 반복 5회 평균) · 초록 칸 안이 손실·핸드오버 기준 통과 · 왼쪽 위로 갈수록 좋음 · 점에 마우스를 올리면 숫자</p>
     <ul>
       <li>AI 점은 모두 통과 구역 안. DQN·SAC는 왼쪽(신호 손실 적음), PPO는 위(이동 더 줄임, 신호 더 잃음)</li>
-      <li>값 맞춘 A3는 더 위에 있지만 손실 1 dB 선을 살짝 넘음. 항상 기다리기는 오른쪽 밖</li>
+      <li>조정 A3는 더 위에 있지만 손실 1 dB 선을 살짝 넘음. 항상 기다리기는 오른쪽 밖</li>
     </ul>
     <h3>예측을 넣으면 얼마나 달라지나 (구성 A 대비 핸드오버 감소 차이)</h3>
     <div class="tbl"><table><tr><th>모델</th><th class="num">B +10초 뒤 신호</th><th class="num">C +핑퐁 확률</th><th class="num">D +둘 다</th></tr>{"".join(effsvg)}</table></div>
@@ -702,6 +702,7 @@ def build(D):
     <ul><li>차이가 ±2%p 안 -> 반복할 때 흔들리는 폭과 비슷함 -> <b>예측이 판단에 도움이 됐다고 말할 수 없음</b></li>
       <li>이유 추정: 판단에 필요한 정보(지금 차이, 머문 시간, 최근 떠난 셀인지)를 판단 모델이 이미 받고 있음. 1·2단계 예측이 그 이상을 거의 못 더함</li></ul>
     <h3>전체 표</h3>
+    <p class="read"><b>약한 신호</b> = 신호가 −105 dBm 이하로 떨어져 있던 시간이 전체 시간 중 몇 %p 늘었나 (끊기기 쉬운 시간이 늘었는지) · <b>신호 손실</b> = 옮기지 않고 기다리는 동안 우리가 있는 셀 신호가 실제 망이 쓰던 셀보다 평균 몇 dB 약했나 (기다린 대가)</p>
     <div class="tbl"><table><tr><th>구성</th><th>모델</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호</th><th class="num">신호 손실</th><th class="num">핸드오버 감소 범위</th><th class="c">통과</th></tr>{trs}</table></div>
     <p class="read">구성 B·C·D에 넣은 1·2단계 모델은 회차마다 설정 고르기 묶음 1위 (모든 조합 결과는 10절)</p>'''
     P.append(card("07", "3단계 주 실험: AI가 옮길지 말지를 잘 정하나", "모든 AI가 4기준 통과. DQN·SAC는 신호를 아끼고 PPO는 이동을 더 줄임. 예측을 넣고 빼도 차이 없음", body, color="var(--e3)"))
@@ -714,7 +715,7 @@ def build(D):
                 f'<td class="num">{v.get("forced", 0):,.0f}</td><td class="num">{(v["net"] if lab != "실제 망 기록" else 0):,.0f}</td><td class="num"><b>{v["pp"]:,.0f}</b></td><td>{esc(note)}</td></tr>')
     tb = hrow("실제 망 기록", hb["network"], "기록에 찍힌 셀 변경 그대로")
     tb += hrow("기본 A3", hb["a3"])
-    tb += hrow("값 맞춘 A3", hb["rule"])
+    tb += hrow("조정 A3", hb["rule"])
     for p_ in ("dqn", "sac", "ppo"):
         if p_ in hb:
             tb += hrow(POLN[p_], hb[p_], "반복 5회 평균")
@@ -728,7 +729,7 @@ def build(D):
     <p class="read">핑퐁 −98% = 실제 망 {hb["network"]["pp"]:.0f}건 -> DQN {hb["dqn"]["pp"]:.0f}건 · 핸드오버 −35% = {hb["network"]["ho"]:,.0f}건 -> {hb["dqn"]["ho"]:,.0f}건</p>
     <ul>
       <li><b>AI 핸드오버의 약 1/3은 강제 이동</b>: 기다리다가 원래 셀이 안 보이게 되면 어쩔 수 없이 옮긴 것. AI가 "직접 고른" 이동은 {hb["dqn"]["policy"]:,.0f}건</li>
-      <li>값 맞춘 A3는 직접 옮김이 {hb["rule"]["policy"]:,.0f}건뿐이고 강제 이동이 {hb["rule"]["forced"]:,.0f}건 -> 거의 버티다가 밀려서 옮기는 방식 -> 그래서 신호를 더 잃음</li>
+      <li>조정 A3는 직접 옮김이 {hb["rule"]["policy"]:,.0f}건뿐이고 강제 이동이 {hb["rule"]["forced"]:,.0f}건 -> 거의 버티다가 밀려서 옮기는 방식 -> 그래서 신호를 더 잃음</li>
     </ul>
     <h3>핑퐁이 이렇게 많이 줄어드는 이유</h3>
     <div class="total">
@@ -738,7 +739,7 @@ def build(D):
     </div>
     <ul>
       <li>시뮬레이션은 이웃이 3 dB 이상 셀 때만 "옮길래?"를 물음 -> 실제 망 핑퐁의 {pp["lt3"] * 100:.0f}%는 판단 모델이 질문조차 안 받는 상황 -> 원래 셀에 그대로 있으니 핑퐁이 안 생김</li>
-      <li>나머지도 대부분 몇 초 만에 되돌아온 것 -> 잠깐 기다리기만 하면 사라짐. AI와 값 맞춘 A3는 이걸 배움 (기본 A3는 못 함)</li>
+      <li>나머지도 대부분 몇 초 만에 되돌아온 것 -> 잠깐 기다리기만 하면 사라짐. AI와 조정 A3는 이걸 배움 (기본 A3는 못 함)</li>
       <li><b>한계</b>: 실제로는 핸드오버를 망이 결정하고, 우리가 못 보는 이유(기지국 부하 등)로 옮겼을 수 있음. 시뮬레이션은 "안 옮기고 버틸 수 있다"고 가정함 -> 98%는 "이 기록 안에서 불필요해 보이는 핑퐁의 비율"로 읽어야 함</li>
     </ul>'''
     P.append(card("08", "핸드오버·핑퐁 숫자가 정확히 뭘 센 건가", "핑퐁 −98% = 31개 기록에서 실제 망 353건이 시뮬레이션 안에서 8건으로 줄었다는 뜻. 대부분 몇 초 만에 되돌아온 핑퐁이라 기다리기만 해도 사라짐", body))
@@ -828,7 +829,7 @@ def build(D):
                     cr.append(f'<tr><td>{lab}</td><td>{POLN[p]}</td><td class="num">{red(v["ho_red"])}</td><td class="num">{red(v["pp_red"])}</td><td class="num">{f1(v["rsrp_loss"])} dB</td><td class="c">{ok(all(crit(v)))}</td></tr>')
             r_ = bb.get(("S1", "rule"))
             if r_:
-                cr.append(f'<tr><td>{lab}</td><td>값 맞춘 A3</td><td class="num">{red(r_["ho_red"])}</td><td class="num">{red(r_["pp_red"])}</td><td class="num">{f1(r_["rsrp_loss"])} dB</td><td class="c">{ok(all(crit(r_)))}</td></tr>')
+                cr.append(f'<tr><td>{lab}</td><td>조정 A3</td><td class="num">{red(r_["ho_red"])}</td><td class="num">{red(r_["pp_red"])}</td><td class="num">{f1(r_["rsrp_loss"])} dB</td><td class="c">{ok(all(crit(r_)))}</td></tr>')
         ab += ('<h3>보정값을 바꾸면 (구성 A)</h3><div class="tbl"><table><tr><th>보정값</th><th>방법</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">신호 손실</th><th class="c">통과</th></tr>'
                + "".join(cr) + '</table></div><p class="read">보정값 0·5 dB는 반복 1회 · 결론이 보정값에 따라 달라지는지 보는 용도</p>')
     else:
@@ -840,7 +841,7 @@ def build(D):
             rs.append(f'<tr><td>{esc(CFGN[cfgn])}</td><td>{POLN[p]}</td><td class="num">{red(v["ho_red"])}</td><td class="num">{red(v["pp_red"])}</td><td class="num">{f1(v["sinr_loss"])} dB</td><td class="num">{f1(v["weak_delta_pp"])}%p</td></tr>')
         r2 = B.get(("S2", "rule"))
         if r2:
-            rs.append(f'<tr><td>값 맞춘 A3 (S2)</td><td>규칙</td><td class="num">{red(r2["ho_red"])}</td><td class="num">{red(r2["pp_red"])}</td><td class="num">{f1(r2["sinr_loss"])} dB</td><td class="num">{f1(r2["weak_delta_pp"])}%p</td></tr>')
+            rs.append(f'<tr><td>조정 A3 (S2)</td><td>규칙</td><td class="num">{red(r2["ho_red"])}</td><td class="num">{red(r2["pp_red"])}</td><td class="num">{f1(r2["sinr_loss"])} dB</td><td class="num">{f1(r2["weak_delta_pp"])}%p</td></tr>')
         ab += ('<h3>S2: 다른 주파수로 옮기는 것까지 고르게 하면 (참고용)</h3><div class="tbl"><table><tr><th>구성</th><th>모델</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">SINR 손실</th><th class="num">약한 신호</th></tr>'
                + "".join(rs) + '</table></div><p class="read">다른 주파수 이웃 값은 보정 못 함(쓸 수 있는 핸드오버 6건) · 반복 1회 · 참고용</p>')
     else:
@@ -851,13 +852,13 @@ def build(D):
     AC = D["act"]
     rr = ""
     for a in ("car", "subway", "walking", "home"):
-        for who, lab in (("rule", "값 맞춘 A3"), ("dqn", "Double DQN"), ("sac", "SAC"), ("ppo", "PPO")):
+        for who, lab in (("rule", "조정 A3"), ("dqn", "Double DQN"), ("sac", "SAC"), ("ppo", "PPO")):
             v = AC.get((who, a))
             if not v:
                 continue
             rr += (f'<tr><td>{ACTN[a]}</td><td>{lab}</td><td class="num">{v["ho_net"]:.0f}</td><td class="num">{red(v["ho_red"])}</td><td class="num">{red(v["pp_red"]) if v["pp_red"] == v["pp_red"] else "−"}</td>'
                    f'<td class="num">{f1(v["weak_delta_pp"])}%p</td><td class="num">{f1(v["rsrp_loss"])} dB</td></tr>')
-    body = f'''<div class="tbl"><table><tr><th>이동수단</th><th>방법</th><th class="num">실제 망 핸드오버</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호</th><th class="num">신호 손실</th></tr>{rr}</table></div>
+    body = f'''<p class="read"><b>약한 신호</b> = 신호가 −105 dBm 이하로 떨어져 있던 시간이 전체 시간 중 몇 %p 늘었나 (끊기기 쉬운 시간이 늘었는지) · <b>신호 손실</b> = 옮기지 않고 기다리는 동안 우리가 있는 셀 신호가 실제 망이 쓰던 셀보다 평균 몇 dB 약했나 (기다린 대가)</p><div class="tbl"><table><tr><th>이동수단</th><th>방법</th><th class="num">실제 망 핸드오버</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호</th><th class="num">신호 손실</th></tr>{rr}</table></div>
     <p class="read">AI는 구성 A, 반복 5회 합침 · 도보·정지는 판단 순간이 적어서 참고만</p>'''
     P.append(card("12", "이동수단별 결과", "차량·지하철 모두 같은 경향. 도보·정지는 기록이 적어 참고용", body))
 
