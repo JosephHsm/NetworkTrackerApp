@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3차 연구 구조도</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#eef1f5;
+  --ink:#111519; --ink-2:#4b5462; --ink-3:#7d8794;
+  --line:#dbe0e7; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --e3:#9a55d6; --warn:#b7791f; --gray:#9aa3ae;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.16);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0d1015; --surface:#161b22; --surface-2:#1c222b;
+  --ink:#eef1f5; --ink-2:#a9b2be; --ink-3:#78828f;
+  --line:#2a323d; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --e3:#b276e6; --warn:#d69e2e; --gray:#5d6773;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -14px rgba(0,0,0,.7);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1015; --surface:#161b22; --surface-2:#1c222b;
+  --ink:#eef1f5; --ink-2:#a9b2be; --ink-3:#78828f;
+  --line:#2a323d; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --e3:#b276e6; --warn:#d69e2e; --gray:#5d6773;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR",system-ui,"Malgun Gothic",sans-serif;line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 16px 90px}
+.back{font-size:13px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin-top:18px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.25;font-weight:600;letter-spacing:-.02em;margin:10px 0 0}
+h2{font-size:22px;font-weight:600;margin:2px 0 4px;letter-spacing:-.01em;line-height:1.35}
+h3{font-size:16px;font-weight:600;margin:22px 0 4px}
+.dek{color:var(--ink-2);max-width:72ch;margin:12px 0 0}
+.part{margin-top:46px;display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.part b{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--ink-3)}
+.part span{font-size:20px;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:24px 26px;margin-top:20px}
+.card p,.card li{color:var(--ink-2);font-size:14.5px}
+.num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);letter-spacing:.08em}
+.lead{font-size:16.5px;color:var(--ink)!important;font-weight:500;margin:8px 0 0;padding:10px 14px;background:var(--surface-2);border-radius:8px}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:3px 0}
+b,strong{color:var(--ink);font-weight:600}
+a{color:var(--s1)}
+code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.box{background:var(--surface-2);border-radius:10px;padding:14px 16px;border-top:3px solid var(--c,var(--line))}
+.box .k{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+.box b{display:block;font-size:15px;margin-top:2px}
+.box p,.box li{font-size:13.5px;margin:4px 0 0}
+.total{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+.total div{flex:1 1 160px;background:var(--surface);padding:12px 14px}
+.total .k{font-size:12px;color:var(--ink-3)}
+.total .v{font-size:26px;font-weight:600;line-height:1.3}
+.total .s{font-size:12px;color:var(--ink-3)}
+.figure{margin-top:14px}
+.figure svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll svg{min-width:720px}
+.cap{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;background:var(--c)}
+.legend i.ln{height:0;width:22px;border-radius:0;border-top:2px solid var(--c);background:none;vertical-align:middle}
+.legend i.ln.d{border-top-style:dashed}
+.tbl{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink-3);font-weight:500;white-space:nowrap;background:var(--surface-2)}
+td.c,th.c{text-align:center}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.grp td{background:var(--surface-2);font-size:13px}
+tr.hl td{background:color-mix(in srgb,var(--s1) 8%,transparent)}
+.stage{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:20px 22px;margin-top:20px;background:var(--surface);box-shadow:var(--shadow)}
+.stage h2 .tag{display:inline-block;font-size:12px;font-family:"IBM Plex Mono",monospace;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 7px;margin-right:8px;vertical-align:3px}
+.q{font-size:18px;font-weight:600;color:var(--ink);margin:10px 0 0;padding:12px 16px;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:8px 16px;margin-top:14px;font-size:14px}
+.kv dt{color:var(--ink-3);font-weight:500}
+.kv dd{margin:0;color:var(--ink-2)}
+.ex{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--surface-2);border-radius:8px;padding:10px 14px;margin-top:10px;color:var(--ink);line-height:1.8}
+.ex .ar{color:var(--ink-3)}
+.note{background:var(--surface-2);border-left:3px solid var(--warn);border-radius:6px;padding:10px 14px;margin-top:12px;font-size:13.5px;color:var(--ink-2)}
+.note.ok{border-left-color:var(--s3)}
+.note.info{border-left-color:var(--s1)}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);margin:3px 3px 0 0;white-space:nowrap}
+.pill.base{border-style:dashed}
+.pill.new{border-color:var(--s3);color:var(--ink)}
+.flow{list-style:none;padding:0;margin:14px 0 0;counter-reset:f}
+.flow li{position:relative;padding:8px 0 12px 46px;margin:0}
+.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--surface);font:600 13px/30px "IBM Plex Mono",monospace;text-align:center}
+.flow li::after{content:"";position:absolute;left:14px;top:40px;bottom:-4px;border-left:2px dotted var(--line)}
+.flow li:last-child::after{display:none}
+.flow b{display:block;font-size:15px}
+.flow span{font-size:14px;color:var(--ink-2)}
+.why{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.why:last-child{border-bottom:0}
+.why .v{font-size:12.5px;font-weight:600;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.why .no{background:color-mix(in srgb,var(--ink-3) 18%,transparent);color:var(--ink-2)}
+.why .yes{background:color-mix(in srgb,var(--s3) 20%,transparent);color:var(--ink)}
+.why small{grid-column:1/-1;color:var(--ink-3);font-size:12.5px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+nav.toc a{font-size:12.5px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--ink-2)}
+nav.toc a:hover{border-color:var(--s1);color:var(--s1)}
+nav.toc em{font-style:normal;font-size:11px;color:var(--ink-3);align-self:center;margin:0 2px 0 8px;font-family:"IBM Plex Mono",monospace}
+svg text{font-family:"IBM Plex Sans KR",system-ui,sans-serif}
+.t-ink{fill:var(--ink)} .t-2{fill:var(--ink-2)} .t-3{fill:var(--ink-3)}
+footer{margin-top:34px;font-size:12.5px;color:var(--ink-3)}
+footer a{color:var(--ink-3)}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}.card,.stage{padding:18px 16px}}
+@media print{body{background:#fff}.card,.stage{box-shadow:none;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 결과 모아보기</a>
+  <div class="eyebrow">핸드오버 AI 연구 · 3차 설계 · 2026-11-23 · 실행 전</div>
+  <h1>3차 연구 구조도</h1>
+  <p class="dek">2차 결과와 교수님 피드백을 다시 검토함 -> 데이터 문제(이웃 셀 값이 약 3 dB 낮게 찍힘)를 찾고 근거 확인 -> 그걸 고친 뒤 실험을 다시 짬.
+    이 페이지 순서대로 읽으면 "왜 바꾸는지 -> 무엇을 알게 됐는지 -> 어떻게 실험하는지"가 이어지게 정리했음.</p>
+
+  <nav class="toc">
+    <em>A</em><a href="#s1">1 한 장 요약</a><a href="#s2">2 교수님 피드백</a><a href="#s3">3 2차의 문제점</a>
+    <em>B</em><a href="#s4">4 시뮬레이션 원리</a><a href="#s5">5 이웃 값 문제</a><a href="#s6">6 찾아낸 과정</a>
+    <em>C</em><a href="#s7">7 전체 구조</a><a href="#s8">8 0단계</a><a href="#s9">9 1단계</a><a href="#s10">10 2단계</a><a href="#s11">11 3단계</a><a href="#s11a">11-1 공통 입력</a><a href="#s11b">11-2 모델별 상세</a><a href="#s11c">11-3 보상 설계</a>
+    <em>D</em><a href="#s12">12 실험 표</a><a href="#s13">13 성공 기준</a><a href="#s14">14 데이터 나누기</a><a href="#s15">15 진행 순서</a><a href="#s16">16 용어</a>
+  </nav>
+
+  <!-- ===================== A ===================== -->
+  <div class="part"><b>PART A</b><span>왜 다시 설계하나</span></div>
+
+  <!-- 1 -->
+  <div class="card" id="s1" style="border-top:3px solid var(--s1)">
+    <div class="num">01</div>
+    <h2>한 장 요약</h2>
+    <p class="lead">폰이 셀을 쓸데없이 자주 바꾸는 것(핸드오버·핑퐁)을 줄이되, 신호는 나빠지지 않게 하는 "옮길지 말지 판단"을 AI로 만들기</p>
+    <div class="grid3">
+      <div class="box" style="--c:var(--s2)"><div class="k">1단계</div><b>핑퐁 예측</b><p>지금 이 셀로 옮기면 30초 안에 되돌아올까?</p></div>
+      <div class="box" style="--c:var(--s1)"><div class="k">2단계</div><b>10초 뒤 신호 예측</b><p>10초 뒤 내 셀과 후보 셀들의 신호는 몇 dB일까?</p></div>
+      <div class="box" style="--c:var(--e3)"><div class="k">3단계</div><b>판단 모델</b><p>1·2단계 답을 보고 지금 옮길지, 기다릴지 고르기</p></div>
+    </div>
+    <h3>성공 기준 (실제 망 기록과 비교)</h3>
+    <div class="total">
+      <div><div class="k">① 약한 신호 시간</div><div class="v">± 0</div><div class="s">늘면 안 됨 (−105 dBm 이하)</div></div>
+      <div><div class="k">② 평균 신호 세기</div><div class="v">≤ 1 dB</div><div class="s">이상 나빠지면 안 됨</div></div>
+      <div><div class="k">③ 핸드오버 횟수</div><div class="v">−30%</div><div class="s">이상 줄이기</div></div>
+      <div><div class="k">④ 핑퐁 횟수</div><div class="v">−80%</div><div class="s">이상 줄이기</div></div>
+    </div>
+    <p style="margin-top:10px">①② 먼저 통과해야 ③④를 봄 -> 이동을 다 막아 버리면 ③④는 그냥 좋아지기 때문.</p>
+    <h3>2차와 가장 크게 달라진 점</h3>
+    <ul>
+      <li><b>이웃 셀 값 +3 dB 보정</b>: 같은 셀이 이웃 셀로 찍힐 때 약 3 dB 낮게 나오는 걸 찾아서 고침 (5절)</li>
+      <li><b>2단계가 내 셀뿐 아니라 후보 셀들까지 예측</b>: 원래 의도("나와 주변이 10초 뒤 어떻게 될까")대로 바꿈 (10절)</li>
+      <li><b>핸드오버가 낀 경우와 안 낀 경우를 나눠서</b> 학습·평가 (10절)</li>
+      <li><b>설명 방식</b>: 단계마다 질문 -> 입력 -> 정답 -> 숫자 예시 순서로 씀, 제가 만든 이름 안 씀</li>
+    </ul>
+  </div>
+
+  <!-- 2 -->
+  <div class="card" id="s2">
+    <div class="num">02</div>
+    <h2>교수님 피드백과 반영 방법</h2>
+    <div class="tbl"><table>
+      <tr><th>피드백</th><th>3차에서 이렇게 반영함</th><th>위치</th></tr>
+      <tr><td>무엇을 입력해 무엇을 맞히는지(정답 정의) 불명확</td><td>단계마다 <b>질문 한 줄 · 입력 · 정답 · 숫자 예시</b>를 같은 틀로 씀</td><td>9·10·11절</td></tr>
+      <tr><td>10초 안에 핸드오버가 일어나는 경우와 아닌 경우를 같은 기준으로 비교해도 되는지</td><td>안 됨을 데이터로 확인함 (2차의 개선 9%가 전부 핸드오버 구간에서 나옴) -> 결과는 <b>항상 두 경우로 나눠서</b> 보고</td><td>3·10절</td></tr>
+      <tr><td>'자동 감쇠 추세' 등 용어 설명 부족</td><td>제가 만든 이름은 모두 뺌. 남는 용어는 16절에 쉬운 말로 정리</td><td>3·16절</td></tr>
+      <tr><td>핸드오버 발생 여부로 경우를 나눠 학습해야 한다</td><td>2단계에서 <b>나눠 학습한 모델과 한꺼번에 학습한 모델을 직접 비교</b>함</td><td>10절</td></tr>
+    </table></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card" id="s3">
+    <div class="num">03</div>
+    <h2>2차 연구에서 잘못됐던 점 4가지</h2>
+    <p class="lead">결론: 2단계 "10초 뒤 신호 예측"의 좋은 결과는 핸드오버 구간에서 생긴 측정값 차이 때문이었음</p>
+
+    <h3>① 2단계 성능 9% 개선은 전부 핸드오버가 낀 경우에서 나옴</h3>
+    <p>2차 결과를 "10초 안에 실제로 핸드오버가 있었나"로 나눠서 다시 계산함. 새로 학습한 건 없고 저장된 예측값만 다시 나눔.</p>
+    <div class="figure">
+      <svg viewBox="0 0 640 250" role="img" aria-label="10초 뒤 신호 예측 평균 오차. 핸드오버 없음: 지금 값 그대로 4.90 dB, LightGBM 4.90 dB. 핸드오버 있음: 지금 값 그대로 9.44 dB, LightGBM 6.99 dB">
+        <!-- axis -->
+        <g stroke="var(--line)" stroke-width="1">
+          <line x1="70" y1="200" x2="620" y2="200"/>
+          <line x1="70" y1="150" x2="620" y2="150" stroke-dasharray="2 4"/>
+          <line x1="70" y1="100" x2="620" y2="100" stroke-dasharray="2 4"/>
+          <line x1="70" y1="50" x2="620" y2="50" stroke-dasharray="2 4"/>
+        </g>
+        <g class="t-3" font-size="11" text-anchor="end">
+          <text x="62" y="204">0</text><text x="62" y="154">2.5</text><text x="62" y="104">5</text><text x="62" y="54">7.5</text>
+          <text x="20" y="28" text-anchor="start">평균 오차 (dB, 낮을수록 좋음)</text>
+        </g>
+        <!-- scale: 1 dB = 20px ; base 200 -->
+        <g>
+          <rect x="130" y="102" width="70" height="98" rx="4" fill="var(--gray)"><title>핸드오버 없음 · 지금 값 그대로: 4.90 dB</title></rect>
+          <rect x="204" y="102" width="70" height="98" rx="4" fill="var(--s1)"><title>핸드오버 없음 · LightGBM: 4.90 dB</title></rect>
+          <rect x="400" y="11" width="70" height="189" rx="4" fill="var(--gray)"><title>핸드오버 있음 · 지금 값 그대로: 9.44 dB</title></rect>
+          <rect x="474" y="60" width="70" height="140" rx="4" fill="var(--s1)"><title>핸드오버 있음 · LightGBM: 6.99 dB</title></rect>
+        </g>
+        <g class="t-ink" font-size="12.5" font-weight="600" text-anchor="middle">
+          <text x="165" y="96">4.90</text><text x="239" y="96">4.90</text>
+          <text x="435" y="26" fill="var(--surface)" style="fill:var(--surface)">9.44</text><text x="509" y="54">6.99</text>
+        </g>
+        <g class="t-2" font-size="13" text-anchor="middle">
+          <text x="202" y="222">핸드오버 없음 (74%)</text><text x="472" y="222">핸드오버 있음 (26%)</text>
+        </g>
+        <g class="t-3" font-size="11.5" text-anchor="middle">
+          <text x="202" y="240">차이 0% -> 학습해도 소용 없음</text><text x="472" y="240">차이 26% -> 개선이 전부 여기서 나옴</text>
+        </g>
+      </svg>
+      <div class="legend"><span><i style="--c:var(--gray)"></i>지금 값 그대로 (예측 안 함)</span><span><i style="--c:var(--s1)"></i>LightGBM (학습 모델, GRU·LSTM도 거의 같음)</span></div>
+      <p class="cap">2차 2단계 시험 결과 9,676개를 다시 나눔. 핸드오버 있음 = 예측 시점부터 10초 안에 실제 망이 셀을 바꾼 경우.</p>
+    </div>
+    <ul>
+      <li>핸드오버 없는 구간: 학습 모델이나 "지금 값 그대로"나 똑같음 -> <b>10초 뒤 신호를 더 잘 맞히지 못했음</b></li>
+      <li>핸드오버 구간: 원래 셀이 10초 동안 평균 <b>−7.3 dB</b> 떨어짐 -> 모델은 "곧 옮길 것 같으면 떨어진다"를 배운 것</li>
+      <li>그런데 −7.3 dB 중 약 3 dB는 실제 하락이 아니라 측정값 차이였음 (④ 참고)</li>
+    </ul>
+
+    <h3>② 2단계는 내 셀만 예측했음</h3>
+    <ul>
+      <li>원래 의도: "10초 뒤 나와 주변 셀이 어떻게 될까" -> 옮길지 말지 정하려면 <b>후보 셀이 계속 셀지</b>가 필요함</li>
+      <li>실제 2차: 내 셀 값만 예측 -> 판단 모델이 반쪽 정보만 받음</li>
+    </ul>
+
+    <h3>③ 1단계는 학습한 상황과 쓰는 상황이 달랐음</h3>
+    <ul>
+      <li>학습: 실제 망이 셀을 바꾼 순간 1,949건</li>
+      <li>사용: 시뮬레이션에서 "이웃이 3 dB 이상 셀 때" 판단 모델이 물어볼 때</li>
+      <li>둘이 겹친 건 <b>5.7%</b>뿐 -> 실제 망은 폰 기록상 이웃이 더 약해 보일 때 대부분 옮겼음 (원인은 ④)</li>
+    </ul>
+
+    <h3>④ 이웃 셀 값이 약 3 dB 낮게 찍힘 (①~③의 공통 원인)</h3>
+    <ul>
+      <li>같은 셀이라도 폰이 "서빙 셀"로 보고할 때가 "이웃 셀"로 보고할 때보다 약 3 dB 높음 (셀 정보가 신선한 경우 기준)</li>
+      <li>시뮬레이션에서 "기다리기"를 고르면 원래 셀 값을 이웃 목록에서 읽음 -> 약 3 dB 손해 -> 기다리는 판단이 실제보다 나빠 보였음</li>
+      <li>자세한 근거는 5절</li>
+    </ul>
+
+    <div class="note info"><b>2차 용어 정리: "자동 감쇠 추세"가 뭐였나</b><br>
+      "최근 신호가 떨어지고 있었으면 앞으로도 떨어지겠지"라고 보고 최근 기울기를 10초 이어 그리는 예측. 기울기를 몇 %만 믿을지(0~100%)를 데이터로 정함.<br>
+      예) 20초 동안 −90 -> −94 dBm이면 1초에 −0.2 dB -> 10초 뒤 −2 dB로 예측(100% 믿을 때)<br>
+      결과: 데이터가 고른 값이 <b>거의 0%</b> -> "지금 값 그대로"와 같아짐 -> 신호에 일정한 방향이 없다는 뜻이라 3차에서는 뺌</div>
+  </div>
+
+  <!-- ===================== B ===================== -->
+  <div class="part"><b>PART B</b><span>이번에 공부하고 확인한 것</span></div>
+
+  <!-- 4 -->
+  <div class="card" id="s4">
+    <div class="num">04</div>
+    <h2>시뮬레이션은 어떻게 돌아가나</h2>
+    <p class="lead">실제 기지국은 못 바꾸니까, 측정해 온 기록(CSV)을 1행씩 다시 돌리면서 "그때 다르게 판단했다면?"을 계산함</p>
+    <ol class="flow">
+      <li><b>매 행에서 보는 것</b><span>그 시각 폰이 기록한 서빙 셀 값 + 이웃 셀 목록 (셀마다 RSRP). 1~5초 간격.</span></li>
+      <li><b>"옮길래?"를 묻는 순간</b><span>같은 주파수 이웃 중 가장 센 셀이 지금 셀보다 3 dB 이상 셀 때 -> 판단 모델이 <b>옮김 / 기다림</b> 중 하나 고름</span></li>
+      <li><b>옮김을 고르면</b><span>그 셀로 옮긴 걸로 침 -> 핸드오버 1건. 30초 안에 원래 셀로 돌아가면 핑퐁 1건.</span></li>
+      <li><b>기다림을 고르면</b><span>실제 폰은 이미 옮겼을 수도 있음 -> "원래 셀에 남았다면 신호가 얼마였을까"를 이웃 목록에 남아 있는 원래 셀 값으로 채움.
+        <b>3차에서는 여기에 +3 dB 보정을 더함.</b> 원래 셀이 목록에서 사라지면 실제 망이 간 셀로 강제로 옮김 (따로 셈).</span></li>
+      <li><b>점수 매기기</b><span>기록 끝까지 돌린 뒤 핸드오버 수 · 핑퐁 수 · 약한 신호 시간 · 신호 손실을 세서 실제 망 기록과 비교</span></li>
+    </ol>
+    <h3>"원래 셀 값을 이웃 목록에서 읽는다"는 게 무슨 뜻인가</h3>
+    <p>측정 기록에는 <b>실제로 일어난 일</b>만 있음. 실제 폰이 12:00:02에 셀 A에서 B로 옮겼다면 CSV는 이렇게 남음.</p>
+    <div class="tbl"><table>
+      <tr><th>시각</th><th>서빙 셀 (붙어 있는 셀)</th><th>이웃 셀 목록 (주변에서 같이 잰 셀)</th></tr>
+      <tr><td>12:00:00</td><td><b>A</b> −98</td><td>B −97 · C −105</td></tr>
+      <tr><td>12:00:02</td><td><b>B</b> −92</td><td><b>A −103</b> · C −106</td></tr>
+      <tr><td>12:00:04</td><td><b>B</b> −91</td><td><b>A −104</b> · C −107</td></tr>
+    </table></div>
+    <ul>
+      <li>시뮬레이션은 12:00:02에 "안 옮기고 A에 남았다면?"을 계산해야 함</li>
+      <li>그런데 실제 폰은 이미 B로 옮겨서, 12:00:02부터 A는 <b>서빙 칸에 없음</b></li>
+      <li>폰은 옮긴 뒤에도 주변 셀을 계속 재기 때문에 A 값이 <b>이웃 셀 목록 칸</b>에 −103, −104로 남아 있음</li>
+      <li>그래서 시뮬레이션은 "A에 남았다면 신호는 −103, −104였을 것"이라고 이 이웃 칸 값을 가져다 씀 -> 이게 "원래 셀 값을 이웃 목록에서 읽는다"는 뜻</li>
+    </ul>
+    <div class="note"><b>왜 문제가 됐나.</b>
+      A는 12:00:00에 서빙일 때 −98이었는데 2초 뒤 이웃 칸에서는 −103. 이 5 dB 중 약 3 dB는 실제로 약해진 게 아니라 이웃 칸에 찍히면 원래 낮게 나오는 측정 차이(5절)
+      -> 시뮬레이션이 "A에 남으면 −103으로 나빠진다"고 실제보다 비관적으로 계산 -> "기다림"이 늘 손해처럼 보였음.<br>
+      <b>3차에서는</b> 이웃 칸에서 읽은 값에 +3 dB를 더해 −100, −101로 계산함. A가 이웃 목록에서도 사라지면 A에 남은 값을 알 수 없으니 실제 망이 간 셀로 강제로 옮긴 걸로 침.</div>
+    <h3>예시: 판단 모델이 "기다림"을 고른 경우의 계산</h3>
+    <div class="figure scroll">
+      <svg viewBox="0 0 900 250" role="img" aria-label="시뮬레이션 예시 타임라인">
+        <line x1="40" y1="70" x2="870" y2="70" stroke="var(--line)" stroke-width="2"/>
+        <g font-size="12" class="t-3" text-anchor="middle">
+          <text x="110" y="52">12:00:00</text><text x="320" y="52">12:00:02</text><text x="540" y="52">12:00:04</text><text x="770" y="52">12:00:06</text>
+        </g>
+        <g fill="var(--ink)"><circle cx="110" cy="70" r="5"/><circle cx="320" cy="70" r="5"/><circle cx="540" cy="70" r="5"/><circle cx="770" cy="70" r="5"/></g>
+        <g font-size="12.5">
+          <rect x="40" y="90" width="150" height="70" rx="8" fill="var(--surface-2)"/>
+          <text x="52" y="112" class="t-ink" font-weight="600">기록</text>
+          <text x="52" y="132" class="t-2">서빙 A −98</text><text x="52" y="150" class="t-2">이웃 B −97 (+3 = −94)</text>
+
+          <rect x="240" y="90" width="160" height="70" rx="8" fill="color-mix(in srgb,var(--e3) 14%,var(--surface))" stroke="var(--e3)"/>
+          <text x="252" y="112" class="t-ink" font-weight="600">"옮길래?" -> 기다림</text>
+          <text x="252" y="132" class="t-2">B가 A보다 4 dB 셈</text><text x="252" y="150" class="t-2">(보정 후 기준 3 dB 넘음)</text>
+
+          <rect x="455" y="90" width="175" height="70" rx="8" fill="var(--surface-2)"/>
+          <text x="467" y="112" class="t-ink" font-weight="600">기록: 실제 망은 B로 옮김</text>
+          <text x="467" y="132" class="t-2">서빙 B −92</text><text x="467" y="150" class="t-2">이웃 A −103 (+3 = −100)</text>
+
+          <rect x="680" y="90" width="190" height="70" rx="8" fill="var(--surface-2)"/>
+          <text x="692" y="112" class="t-ink" font-weight="600">시뮬레이션 결과</text>
+          <text x="692" y="132" class="t-2">우리는 A에 남음: −100으로 계산</text><text x="692" y="150" class="t-2">신호 손실 = −92 − (−100) = 8 dB</text>
+        </g>
+        <g font-size="12" class="t-3">
+          <text x="40" y="190">· 보정 전(2차)이었다면 A를 −103으로 계산 -> 손실 11 dB -> 기다리기가 3 dB만큼 더 나빠 보였음</text>
+          <text x="40" y="212">· 옮김을 골랐다면: 핸드오버 1건, 이후 B 값 사용. 30초 안에 A로 돌아가면 핑퐁 1건.</text>
+          <text x="40" y="234">· 숫자는 설명용 예시</text>
+        </g>
+      </svg>
+    </div>
+    <div class="note"><b>시뮬레이션의 한계.</b> 판단이 바꾸는 건 "지금 어느 셀에 있나"뿐이고, 실제 망이 다르게 반응하는 건 반영 못 함. 그리고 "기다림" 이후 값은 이웃 목록에서 읽기 때문에 이웃 값이 정확해야 결과를 믿을 수 있음 -> 그래서 5절이 중요함.</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card" id="s5">
+    <div class="num">05</div>
+    <h2>이웃 셀 값 문제: 현상 · 원인 확인 · 문헌 근거</h2>
+    <p class="lead">같은 셀이 "이웃"으로 찍힐 때 "서빙"일 때보다 약 3 dB 낮음 -> 핸드오버 순간 두 셀 값이 엇갈림</p>
+
+    <h3>원본 데이터로 보기</h3>
+    <p>CSV를 엑셀로 열었을 때 행 번호. <b>서빙일 때 값</b> = <code>rsrp_dbm</code> 칸, <b>이웃일 때 값</b> = <code>neighbors_json</code> 칸에서 pci·earfcn이 같은 항목의 rsrp. (S) 서빙으로 찍힘, (N) 이웃으로 찍힘.</p>
+    <div class="grid2">
+      <div class="box" style="--c:var(--s1)"><div class="k">예시 1 · 핑퐁 · network_log_20260927_205144_car.csv · 주파수 100</div>
+        <div class="tbl"><table>
+          <tr><th>행</th><th>서빙</th><th class="r">셀 404</th><th class="r">셀 217</th></tr>
+          <tr><td>188</td><td>404</td><td class="r"><b>−73 (S)</b></td><td class="r">−81 (N)</td></tr>
+          <tr><td>189</td><td>217로 옮김</td><td class="r">−76 (N)</td><td class="r"><b>−73 (S)</b></td></tr>
+          <tr><td>190</td><td>404로 돌아옴</td><td class="r"><b>−72 (S)</b></td><td class="r">−81 (N)</td></tr>
+        </table></div>
+        <p>217이 8 dB 약한데 옮김 -> 옮기자 217 −81 -> −73, 404 −73 -> −76 -> 2초 뒤 돌아오자 다시 원래대로. 4초 사이에 서빙인 쪽이 높게 찍힘.</p></div>
+      <div class="box" style="--c:var(--s1)"><div class="k">예시 2 · 핑퐁 · network_log_20261025_165305_car.csv · 주파수 3050</div>
+        <div class="tbl"><table>
+          <tr><th>행</th><th>서빙</th><th class="r">셀 9</th><th class="r">셀 13</th></tr>
+          <tr><td>221</td><td>9</td><td class="r"><b>−93 (S)</b></td><td class="r">−94 (N)</td></tr>
+          <tr><td>222</td><td>13으로 옮김</td><td class="r">−97 (N)</td><td class="r"><b>−93 (S)</b></td></tr>
+          <tr><td>223</td><td>9로 돌아옴</td><td class="r"><b>−93 (S)</b></td><td class="r">−95 (N)</td></tr>
+        </table></div>
+        <p>셀 9: 서빙일 때 −93, 이웃일 때 −97. 셀 13: 서빙일 때 −93, 이웃일 때 −94·−95.</p></div>
+      <div class="box" style="--c:var(--s1)"><div class="k">예시 3 · 일반 핸드오버 · network_log_20261001_133919_car.csv · 주파수 100</div>
+        <div class="tbl"><table>
+          <tr><th>행</th><th>서빙</th><th class="r">셀 295 (원래)</th><th class="r">셀 53 (새)</th></tr>
+          <tr><td>428</td><td>295</td><td class="r"><b>−72 (S)</b></td><td class="r">−78 (N)</td></tr>
+          <tr><td>429</td><td>53으로 옮김</td><td class="r">−77 (N)</td><td class="r"><b>−70 (S)</b></td></tr>
+        </table></div>
+        <p>새 셀이 6 dB 약한데 옮김 -> 옮긴 뒤 원래 셀 −5 dB, 새 셀 +8 dB.</p></div>
+      <div class="box" style="--c:var(--gray)"><div class="k">예시 4 · 안 튀는 경우 · network_log_20260924_140453_subway.csv · 주파수 3050</div>
+        <div class="tbl"><table>
+          <tr><th>행</th><th>서빙</th><th class="r">셀 458 (원래)</th><th class="r">셀 460 (새)</th></tr>
+          <tr><td>556</td><td>458</td><td class="r"><b>−87 (S)</b></td><td class="r">−91 (N)</td></tr>
+          <tr><td>557</td><td>460으로 옮김</td><td class="r">−85 (N)</td><td class="r"><b>−89 (S)</b></td></tr>
+        </table></div>
+        <p>역할이 바뀌어도 거의 그대로. 모든 핸드오버가 깔끔하게 튀는 건 아님 -> 그래서 한두 건이 아니라 전체 중앙값으로 판단함.</p></div>
+    </div>
+
+    <h3>전체로 보면: 핸드오버 앞뒤로 두 셀 값이 엇갈림</h3>
+    <div class="figure">
+      <svg viewBox="0 0 640 300" role="img" aria-label="셀 정보가 1초 이내로 신선한 핸드오버 192건. 원래 셀은 핸드오버 전 0 dB, 후 −3 dB. 새 셀은 전 −1, −2 dB, 후 +1, 0 dB.">
+        <!-- y: 0 dB at 100, 1 dB = 30px ; +1 -> 70 ; -3 -> 190 -->
+        <g stroke="var(--line)">
+          <line x1="80" y1="70" x2="610" y2="70" stroke-dasharray="2 4"/>
+          <line x1="80" y1="100" x2="610" y2="100" stroke-dasharray="2 4"/>
+          <line x1="80" y1="160" x2="610" y2="160" stroke-dasharray="2 4"/>
+          <line x1="80" y1="220" x2="610" y2="220"/>
+        </g>
+        <line x1="345" y1="40" x2="345" y2="220" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="345" y="34" text-anchor="middle" font-size="12" class="t-2" font-weight="600">핸드오버</text>
+        <g class="t-3" font-size="11" text-anchor="end">
+          <text x="72" y="74">+1</text><text x="72" y="104">0 dB</text><text x="72" y="164">−2</text><text x="72" y="224">−4</text>
+        </g>
+        <g class="t-3" font-size="11.5" text-anchor="middle">
+          <text x="120" y="240">2행 전</text><text x="230" y="240">1행 전</text><text x="460" y="240">1행 후</text><text x="570" y="240">2행 후</text>
+        </g>
+        <text x="80" y="268" font-size="11.5" class="t-3">세로: 직전 행의 원래 셀(서빙) 값 기준 차이, 중앙값 · 행 간격 1~2초</text>
+        <g fill="none" stroke-width="2.5" stroke-linecap="round">
+          <path d="M120 100 L230 100" stroke="var(--s1)"/>
+          <path d="M230 100 L460 190 L570 190" stroke="var(--s1)" stroke-dasharray="7 5"/>
+          <path d="M120 130 L230 160 L460 70" stroke="var(--s2)" stroke-dasharray="7 5"/>
+          <path d="M460 70 L570 100" stroke="var(--s2)"/>
+        </g>
+        <g stroke="var(--surface)" stroke-width="2">
+          <circle cx="120" cy="100" r="5" fill="var(--s1)"><title>원래 셀 · 2행 전 (서빙): 0 dB</title></circle>
+          <circle cx="230" cy="100" r="5" fill="var(--s1)"><title>원래 셀 · 1행 전 (서빙): 0 dB</title></circle>
+          <circle cx="460" cy="190" r="5" fill="var(--s1)"><title>원래 셀 · 1행 후 (이웃): −3 dB</title></circle>
+          <circle cx="570" cy="190" r="5" fill="var(--s1)"><title>원래 셀 · 2행 후 (이웃): −3 dB</title></circle>
+          <circle cx="120" cy="130" r="5" fill="var(--s2)"><title>새 셀 · 2행 전 (이웃): −1 dB</title></circle>
+          <circle cx="230" cy="160" r="5" fill="var(--s2)"><title>새 셀 · 1행 전 (이웃): −2 dB</title></circle>
+          <circle cx="460" cy="70" r="5" fill="var(--s2)"><title>새 셀 · 1행 후 (서빙): +1 dB</title></circle>
+          <circle cx="570" cy="100" r="5" fill="var(--s2)"><title>새 셀 · 2행 후 (서빙): 0 dB</title></circle>
+        </g>
+        <g font-size="12.5" font-weight="600">
+          <text x="112" y="88" class="t-ink">원래 셀</text>
+          <text x="112" y="152" class="t-ink">새 셀</text>
+          <text x="582" y="194" class="t-2" font-weight="400">−3 dB 뚝</text>
+          <text x="470" y="62" class="t-2" font-weight="400">+3 dB 쑥</text>
+        </g>
+      </svg>
+      <div class="legend"><span><i class="ln" style="--c:var(--s1)"></i>원래 셀</span><span><i class="ln" style="--c:var(--s2)"></i>새 셀</span><span><i class="ln" style="--c:var(--ink-3)"></i>실선 = 서빙으로 찍힐 때</span><span><i class="ln d" style="--c:var(--ink-3)"></i>점선 = 이웃으로 찍힐 때</span></div>
+      <p class="cap">같은 주파수 핸드오버 중 바로 앞뒤 행 간격 2.5초 이하이고 셀 정보가 1초 이내로 신선한 192건. 모든 이동수단 합산.</p>
+    </div>
+    <ul>
+      <li>핸드오버 직전: 새 셀이 원래 셀보다 2 dB <b>약하게</b> 찍힘 -> 그런데도 망은 새 셀로 옮김</li>
+      <li>핸드오버 직후: 원래 셀은 3 dB 내려가고 새 셀은 3 dB 올라감 -> 역할만 바뀌었는데 값이 맞바뀜</li>
+      <li>이웃으로 찍힌 쪽(점선)에 3 dB를 더하면: 직전에 새 셀이 원래 셀보다 1 dB 셈 -> 망이 옮길 만한 상황이었다는 뜻이 됨</li>
+    </ul>
+
+    <h3>셀 정보가 오래될수록 차이가 커 보임 -> 신선한 것만으로 크기를 정함</h3>
+    <p>앱이 받는 셀 목록은 몇 초 전에 측정된 것일 수 있음 (<code>cell_info_age_ms</code> 칸). 오래된 목록이면 그동안 실제로 변한 신호까지 차이에 섞임.</p>
+    <div class="tbl"><table>
+      <tr><th>셀 정보 나이 (앞뒤 행 중 큰 쪽)</th><th class="r">핸드오버 수</th><th class="r">원래 셀 (서빙->이웃)</th><th class="r">새 셀 (이웃->서빙)</th><th class="r">역할 차이</th><th class="r">대조: 핸드오버 없음</th></tr>
+      <tr class="hl"><td><b>1초 미만</b></td><td class="r">192</td><td class="r">−3 dB</td><td class="r">+3 dB</td><td class="r"><b>3.5 dB</b> (95% 구간 3~4)</td><td class="r">0 dB</td></tr>
+      <tr><td>1~3초</td><td class="r">127</td><td class="r">−4 dB</td><td class="r">+4 dB</td><td class="r">4.0 dB</td><td class="r">0 dB</td></tr>
+      <tr><td>3초 이상</td><td class="r">154</td><td class="r">−6 dB</td><td class="r">+5 dB</td><td class="r">6.0 dB</td><td class="r">0 dB</td></tr>
+    </table></div>
+    <p class="cap">값은 중앙값. 역할 차이 = (새 셀 변화 − 원래 셀 변화) ÷ 2. 대조 = 핸드오버 없는 같은 간격에서 같은 셀 값 변화.</p>
+    <ul>
+      <li>처음에 "4 dB"로 봤던 건 오래된 셀 정보가 섞인 값이었음 -> 원본 행을 직접 보다가 발견</li>
+      <li>신선한 경우에도 3~4 dB 차이가 남음 -> 현상 자체는 진짜</li>
+    </ul>
+
+    <h3>원인 후보를 하나씩 확인함</h3>
+    <div>
+      <div class="why"><span>정말 1~2초 사이에 원래 셀이 약해진 것 아닌가?</span><span class="v no">아님</span>
+        <small>그렇다면 새 셀이 동시에 +3 dB 오를 이유가 없음. 핸드오버 없는 같은 간격에서는 서빙->서빙 0 dB, 이웃->이웃 0 dB.</small></div>
+      <div class="why"><span>이웃 값이 갱신 안 되고 멈춰 있어서?</span><span class="v no">일부만</span>
+        <small>오래된 셀 정보는 차이를 키움(위 표). 하지만 1초 미만으로 신선해도 3.5 dB가 남음.</small></div>
+      <div class="why"><span>앱이 서빙 값과 이웃 값을 서로 다른 데서 가져와서?</span><span class="v no">아님</span>
+        <small>앱 코드 확인: 둘 다 같은 시각의 셀 목록 하나(<code>getAllCellInfo</code>)에서 꺼냄. 등록된 셀이면 서빙, 나머지는 이웃.</small></div>
+      <div class="why"><span>이동수단(차량·지하철)에 따라 다른가?</span><span class="v no">비슷함</span>
+        <small>차량·지하철 모두 같은 방향, 비슷한 크기.</small></div>
+      <div class="why"><span>폰이 망에 보내는 값과 앱이 받는 이웃 값이 다르다</span><span class="v yes">가장 그럴듯함</span>
+        <small>망은 폰이 보낸 측정 보고를 보고 옮김. 앱 기준으로 새 셀이 더 약할 때 옮겼으니 망이 받은 값은 달랐다고 봐야 함. 아래 문헌과도 맞음.</small></div>
+    </div>
+
+    <h3>인터넷 자료로 확인한 것</h3>
+    <div class="grid2">
+      <div class="box" style="--c:var(--s3)"><div class="k">표준 (3GPP TS 36.133 9.1.2.2절)</div><b>같은 주파수 두 셀의 RSRP 상대 오차는 ±2 dB 이내</b>
+        <p>나쁜 조건에서도 ±3 dB. RSRP 정의도 서빙·이웃 구분 없이 같음 -> 역할에 따라 3~4 dB가 한 방향으로 나는 건 표준 측정 오차로 보기 어려움.</p></div>
+      <div class="box" style="--c:var(--s3)"><div class="k">망의 핸드오버 규칙 (A3)</div><b>이웃이 서빙보다 일정량 세지면 폰이 보고 -> 망이 옮김</b>
+        <p>우리 기록은 이웃이 더 약할 때 옮김 -> 망이 받은 값과 앱이 본 값이 다르다는 근거.</p></div>
+      <div class="box" style="--c:var(--warn)"><div class="k">안드로이드 개발 자료</div><b>이웃 셀 정보는 제조사·모뎀마다 다르고 믿기 어려움</b>
+        <p>구글 이슈 트래커: 불완전한 경우가 많아 의존하면 안 됨. 개발자 포럼: 퀄컴 모뎀에서 이웃 목록이 고정·미갱신 사례. CellMapper: 갱신이 느려 RSRP가 부정확할 수 있음.</p></div>
+      <div class="box" style="--c:var(--warn)"><div class="k">논문</div><b>폰 기종 차이가 RSRP 분산의 약 10% (NTIA, 2024)</b>
+        <p>9개 기종 비교. 이웃 셀 RSRP가 서빙보다 덜 안정적이라는 공개 데이터셋 논문도 있음(요약만 확인).</p></div>
+    </div>
+    <div class="note"><b>못 찾은 것 · 한계.</b> "이웃일 때 3~4 dB 낮다"는 수치를 직접 보고한 자료는 없었음. 역할이 바뀔 때 값이 왜 계단처럼 튀는지 메커니즘도 미확인. 폰 1대 결과임.
+      확실히 하려면 루팅 폰 + 모뎀 로그 도구(MobileInsight·QXDM)로 망에 보낸 값과 앱 값을 바로 비교하거나, 다른 기종으로 같은 경로를 측정해야 함.</div>
+
+    <h3>그래서 이렇게 함</h3>
+    <ul>
+      <li>이웃 목록에서 읽은 같은 주파수 셀 값에 <b>+3 dB</b> 더함 (서빙 값은 그대로). 신선한 경우의 중앙값(3 dB)에 맞춘 값</li>
+      <li>보정값을 <b>0 · +2 · +3 · +4 · +5 dB</b>로 바꿔도 결론이 같은지 함께 보고 (0 = 2차 방식)</li>
+      <li>다른 주파수 셀은 따로 확인 필요 -> 주파수 간 핸드오버 93건으로 같은 분석을 해 보고 정함 (보조 실험 S2)</li>
+    </ul>
+    <h3>보정하면 달라지는 것</h3>
+    <div class="total">
+      <div><div class="k">"옮길래?"를 묻는 순간</div><div class="v">222 -> 911</div><div class="s">번 (2차 정책은 사실상 222번만 질문받았음)</div></div>
+      <div><div class="k">1단계 학습 순간과 겹치는 비율</div><div class="v">5.7% -> 21%</div><div class="s">실제 핸드오버 중 "후보 순간"과 같은 경우</div></div>
+      <div><div class="k">2단계 핸드오버 구간 하락</div><div class="v">−7.3 dB</div><div class="s">중 약 3 dB는 측정값 차이 -> 보정으로 제거</div></div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card" id="s6">
+    <div class="num">06</div>
+    <h2>이번 설계까지 온 과정</h2>
+    <ol class="flow">
+      <li><b>교수님 피드백: "핸드오버 있는 경우와 없는 경우를 같은 기준으로 봐도 되나?"</b><span>-> 2차 2단계 예측값을 두 경우로 나눠서 다시 계산해 봄</span></li>
+      <li><b>개선 9%가 전부 핸드오버 구간에서 나옴</b><span>-> 핸드오버 없는 구간은 "지금 값 그대로"와 같음. 왜 핸드오버 구간만?</span></li>
+      <li><b>핸드오버 뒤 정답은 이웃 목록에서 읽고 있었음</b><span>-> 이웃 값이 원래 낮게 찍히는 것 아닐까? (2차 0단계에서 −6 dB를 본 적 있음)</span></li>
+      <li><b>핸드오버 앞뒤 비교 -> 원래 셀은 내려가고 새 셀은 올라감 (엇갈림)</b><span>-> 실제 하락·동결·앱 코드·이동수단 차이를 하나씩 확인해서 배제. 처음엔 약 4 dB로 봄</span></li>
+      <li><b>인터넷 자료로 확인</b><span>-> 표준 허용 오차(±2 dB)보다 큼, 안드로이드 이웃 정보는 믿기 어렵다는 보고 다수. 처음 추정("서빙은 안테나 여럿으로 오래 측정")은 근거가 없어 철회.</span></li>
+      <li><b>원본 CSV 행을 직접 보다가 셀 정보 나이 문제 발견</b><span>-> 오래된 셀 정보가 섞여 차이가 커 보였음. 1초 미만으로 신선한 192건만 보니 3.5 dB(95% 구간 3~4)</span></li>
+      <li><b>+3 dB 보정 결정 -> 1단계 겹침 5.7%->21%, 질문 순간 222->911</b><span>-> 1·2단계를 "판단 모델이 실제로 묻는 순간"에 맞춰 다시 설계 (PART C)</span></li>
+    </ol>
+  </div>
+
+  <!-- ===================== C ===================== -->
+  <div class="part"><b>PART C</b><span>3차 설계: 모델 구조</span></div>
+
+  <!-- 7 -->
+  <div class="card" id="s7">
+    <div class="num">07</div>
+    <h2>전체 구조</h2>
+    <p class="lead">0단계가 데이터를 고치고 -> 1·2단계가 각각 예측값을 만들고 -> 3단계가 그걸 보고 옮길지 고름</p>
+    <div class="figure scroll">
+      <svg viewBox="0 0 940 420" role="img" aria-label="전체 구조: 측정 기록 -> 0단계 데이터 준비 -> 1단계 핑퐁 예측과 2단계 10초 뒤 신호 예측 -> 3단계 판단 모델 -> 시뮬레이션 평가">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs>
+        <g font-size="12.5">
+          <!-- input -->
+          <rect x="10" y="150" width="130" height="110" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="24" y="176" class="t-3" font-size="11" font-family="IBM Plex Mono">INPUT</text>
+          <text x="24" y="198" class="t-ink" font-weight="600" font-size="14">측정 기록</text>
+          <text x="24" y="220" class="t-2">31개 · 차량·지하철</text><text x="24" y="238" class="t-2">·도보 · 1~5초 간격</text>
+          <!-- stage0 -->
+          <rect x="175" y="130" width="160" height="150" rx="10" fill="var(--surface)" stroke="var(--gray)" stroke-width="2"/>
+          <text x="189" y="156" class="t-3" font-size="11" font-family="IBM Plex Mono">0단계</text>
+          <text x="189" y="178" class="t-ink" font-weight="600" font-size="14">데이터 준비</text>
+          <text x="189" y="202" class="t-2">· 이웃 값 +3 dB 보정</text><text x="189" y="222" class="t-2">· "옮길래?" 순간 찾기</text>
+          <text x="189" y="242" class="t-2">· 날짜별 5묶음 나누기</text><text x="189" y="262" class="t-2">· 시뮬레이션 준비</text>
+          <!-- stage1 -->
+          <rect x="380" y="40" width="210" height="130" rx="10" fill="var(--surface)" stroke="var(--s2)" stroke-width="2"/>
+          <text x="394" y="66" class="t-3" font-size="11" font-family="IBM Plex Mono">1단계 · 분류</text>
+          <text x="394" y="88" class="t-ink" font-weight="600" font-size="14">핑퐁 예측</text>
+          <text x="394" y="110" class="t-2">옮기면 30초 안에 돌아올 확률</text>
+          <text x="394" y="134" class="t-3" font-size="11.5">Logistic · XGBoost</text><text x="394" y="152" class="t-3" font-size="11.5">LightGBM · GRU</text>
+          <!-- stage2 -->
+          <rect x="380" y="240" width="210" height="130" rx="10" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+          <text x="394" y="266" class="t-3" font-size="11" font-family="IBM Plex Mono">2단계 · 회귀</text>
+          <text x="394" y="288" class="t-ink" font-weight="600" font-size="14">10초 뒤 신호 예측</text>
+          <text x="394" y="310" class="t-2">내 셀 · 후보 셀들 10초 뒤 RSRP</text>
+          <text x="394" y="334" class="t-3" font-size="11.5">LightGBM · GRU · LSTM</text><text x="394" y="352" class="t-3" font-size="11.5">핸드오버 경우 나눠 학습 비교</text>
+          <!-- stage3 -->
+          <rect x="635" y="130" width="160" height="150" rx="10" fill="var(--surface)" stroke="var(--e3)" stroke-width="2"/>
+          <text x="649" y="156" class="t-3" font-size="11" font-family="IBM Plex Mono">3단계 · 강화학습</text>
+          <text x="649" y="178" class="t-ink" font-weight="600" font-size="14">판단 모델</text>
+          <text x="649" y="202" class="t-2">후보가 생길 때마다</text><text x="649" y="222" class="t-2">옮김 / 기다림</text>
+          <text x="649" y="248" class="t-3" font-size="11.5">Double DQN · PPO</text><text x="649" y="266" class="t-3" font-size="11.5">SAC</text>
+          <!-- eval -->
+          <rect x="830" y="150" width="100" height="110" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text x="842" y="176" class="t-3" font-size="11" font-family="IBM Plex Mono">평가</text>
+          <text x="842" y="198" class="t-ink" font-weight="600" font-size="14">시뮬레이션</text>
+          <text x="842" y="220" class="t-2">HO · 핑퐁</text><text x="842" y="238" class="t-2">약한 신호</text>
+        </g>
+        <g stroke="var(--ink-3)" stroke-width="1.6" fill="none" marker-end="url(#ah)">
+          <path d="M140 205 L172 205"/>
+          <path d="M335 175 C360 175 355 105 377 105"/>
+          <path d="M335 235 C360 235 355 305 377 305"/>
+          <path d="M590 105 C615 105 610 175 632 175"/>
+          <path d="M590 305 C615 305 610 235 632 235"/>
+          <path d="M795 205 L827 205"/>
+        </g>
+        <path d="M335 205 L632 205" stroke="var(--ink-3)" stroke-width="1.6" fill="none" marker-end="url(#ah)" stroke-dasharray="1 0"/>
+        <g font-size="11.5" class="t-3" text-anchor="middle">
+          <text x="610" y="140">넣고 빼기</text><text x="610" y="275">넣고 빼기</text>
+          <text x="480" y="198">지금 상태 (항상 들어감)</text>
+        </g>
+        <text x="20" y="405" font-size="12" class="t-3">1·2단계 값은 판단 모델에 넣었다 뺐다 할 수 있음 -> 예측이 정말 도움이 됐는지 비교 가능 (12절)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card" id="s8" style="border-left:5px solid var(--gray)">
+    <div class="num">08</div>
+    <h2>0단계 · 데이터 준비</h2>
+    <dl class="kv">
+      <dt>이웃 값 보정</dt><dd>같은 주파수 이웃 값 +3 dB (5절). 0·+2·+4·+5 dB로도 돌려서 결론이 같은지 확인</dd>
+      <dt>"옮길래?" 순간</dt><dd>같은 주파수에서 가장 센 이웃이 (보정 후) 지금 셀보다 3 dB 이상 셀 때 -> 911번</dd>
+      <dt>주 실험</dt><dd>같은 주파수 안에서 옮김 / 기다림. 다른 주파수 이동은 실제 망을 그대로 따름</dd>
+      <dt>보조 실험 S2</dt><dd>다른 주파수 셀로 옮기는 것도 판단 모델이 고름. 주파수 간 핸드오버가 93건뿐이라 결과는 "참고용"으로 표시</dd>
+      <dt>보조 지표 SINR</dt><dd>신호 품질(잡음 대비 신호). 서빙 셀은 폰이 측정함. 이웃 셀은 폰이 안 줘서 RSRP·RSRQ로 추정함 -> 주 판정에는 안 쓰고 같이 보여 주기 + SINR 벌점을 넣은 보조 실험</dd>
+      <dt>데이터 나누기</dt><dd>14절</dd>
+    </dl>
+  </div>
+
+  <!-- 9 -->
+  <div class="stage" id="s9" style="--c:var(--s2)">
+    <h2><span class="tag">1단계 · 분류</span>핑퐁 예측</h2>
+    <div class="q">질문: 지금 이 후보 셀로 옮기면, 30초 안에 원래 셀로 돌아올까?</div>
+    <dl class="kv">
+      <dt>입력</dt><dd>최근 60초 동안 내 셀·후보 셀 RSRP(보정값)와 그 차이 · 지금 셀에 머문 시간 · 최근 30초 핸드오버 횟수 · 후보가 최근에 떠났던 셀인지</dd>
+      <dt>정답</dt><dd>실제 망이 옮겼을 때 30초 안에 원래 셀로 돌아왔으면 1, 아니면 0 (1,949건 중 약 18%가 1)</dd>
+      <dt>출력</dt><dd>핑퐁 확률 0~1 -> 3단계에 넘김</dd>
+    </dl>
+    <div class="ex">후보가 4 dB 셈 · 지금 셀 8초째 · 후보는 20초 전에 떠난 셀 <span class="ar">-></span> 실제로 12초 뒤 돌아옴 <span class="ar">-></span> 정답 1</div>
+    <h3>비교 모델</h3>
+    <span class="pill base">간단 규칙 (기준): 최근 떠난 셀로 돌아가는 이동이면 위험</span>
+    <span class="pill">Logistic</span><span class="pill">XGBoost</span><span class="pill">LightGBM</span><span class="pill">GRU</span>
+    <ul>
+      <li>Logistic: 가장 단순한 모델, "직선 하나로도 되나" 확인</li>
+      <li>XGBoost·LightGBM: 트리 여러 개를 합친 모델(부스팅 트리) 두 가지</li>
+      <li>GRU: 60초 기록을 순서대로 읽는 모델 (2차에서 가장 좋았음)</li>
+    </ul>
+    <h3>평가</h3>
+    <ul>
+      <li>핑퐁 10건 중 몇 건 잡았나 + 그때 정상 이동을 몇 건 잘못 막았나 (점수: PR-AUC)</li>
+      <li>전체와 "옮길래? 순간과 같은 경우(21%)"를 따로 봄</li>
+    </ul>
+    <div class="note"><b>2차와 달라진 점.</b> 보정값으로 입력을 만들어서 학습 순간과 쓰는 순간이 5.7% -> 21% 겹침. <b>한계:</b> 정답은 실제 망이 옮긴 경우에만 생김 -> 판단 모델이 만든 가상의 상황에서도 통하는지는 3단계 비교로만 확인 가능.</div>
+  </div>
+
+  <!-- 10 -->
+  <div class="stage" id="s10" style="--c:var(--s1)">
+    <h2><span class="tag">2단계 · 회귀</span>10초 뒤 신호 예측</h2>
+    <div class="q">질문: 안 옮기고 10초 기다리면, 그때 내 셀과 후보 셀들의 신호는 각각 몇 dB일까?</div>
+    <dl class="kv">
+      <dt>언제</dt><dd>"옮길래?" 순간에만 (911번) -> 판단 모델이 이 값을 쓰는 순간과 똑같이 맞춤</dd>
+      <dt>후보 셀</dt><dd>같은 주파수에서 센 순서로 최대 3개 (보조 실험 S2에서는 다른 주파수 최강 셀 1개 추가)</dd>
+      <dt>입력</dt><dd>최근 60초 동안 내 셀과 그 후보 셀의 RSRP(보정값) · 둘의 차이 · 공통 상태 (1단계와 같은 정보)</dd>
+      <dt>정답</dt><dd>10초 뒤 <b>내 셀 RSRP 변화</b>와 <b>후보 셀 RSRP 변화</b> (dB, 보정값). 10초 뒤 목록에서 사라진 셀은 빼고 뺀 비율을 보고</dd>
+      <dt>출력</dt><dd>후보마다 같은 모델을 한 번씩 돌림 -> 3단계에는 내 셀 예측값 + 후보별 예측값 + "10초 뒤 후보 − 나" 차이를 넘김</dd>
+    </dl>
+    <div class="ex">지금: 내 셀 −98 · 후보 B −94 (B가 4 dB 셈)<br>
+      <span class="ar">-></span> 10초 뒤 실제: 내 셀 −101 · B −94<br>
+      <span class="ar">-></span> 정답: 내 셀 −3 dB · B 0 dB <span class="ar">-></span> "기다려도 B가 7 dB 셈 = 옮기는 게 맞음"</div>
+
+    <h3>핸드오버가 낀 경우는 어떻게 나누나</h3>
+    <p>"옮길래?" 순간 이후 10초 안에 실제 망이 셀을 바꿨는지에 따라 두 경우로 나뉨. 경우마다 정답 값을 어디서 읽는지가 다름.</p>
+    <div class="tbl"><table>
+      <tr><th></th><th class="r">개수</th><th>10초 뒤 내 셀 값</th><th>10초 뒤 후보 셀 값</th></tr>
+      <tr><td><b>경우 A</b> · 실제 망이 안 옮김</td><td class="r">473</td><td>서빙으로 찍힘 (그대로)</td><td>이웃으로 찍힘 (+3 dB 보정)</td></tr>
+      <tr><td><b>경우 B</b> · 실제 망이 옮김</td><td class="r">438</td><td>이웃으로 찍힘 (+3 dB 보정)</td><td>서빙으로 찍힘 (그대로)</td></tr>
+    </table></div>
+    <div class="figure scroll">
+      <svg viewBox="0 0 900 240" role="img" aria-label="2단계 학습 방법 비교: 방법 1 한꺼번에 학습, 방법 2 경우 A와 B를 따로 학습하고 핸드오버 확률로 섞기">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)"/></marker></defs>
+        <g font-size="12.5">
+          <text x="20" y="28" class="t-ink" font-weight="600" font-size="14">방법 1 · 한꺼번에 학습</text>
+          <rect x="20" y="44" width="160" height="50" rx="8" fill="var(--surface-2)"/><text x="34" y="74" class="t-2">A + B 전부 (911)</text>
+          <rect x="230" y="44" width="160" height="50" rx="8" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/><text x="244" y="74" class="t-ink">모델 1개</text>
+          <rect x="440" y="44" width="160" height="50" rx="8" fill="var(--surface-2)"/><text x="454" y="74" class="t-2">10초 뒤 예측</text>
+
+          <text x="20" y="128" class="t-ink" font-weight="600" font-size="14">방법 2 · 나눠서 학습 (교수님 제안)</text>
+          <rect x="20" y="144" width="160" height="36" rx="8" fill="var(--surface-2)"/><text x="34" y="167" class="t-2">경우 A만 (473)</text>
+          <rect x="20" y="190" width="160" height="36" rx="8" fill="var(--surface-2)"/><text x="34" y="213" class="t-2">경우 B만 (438)</text>
+          <rect x="230" y="144" width="160" height="36" rx="8" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/><text x="244" y="167" class="t-ink">A용 모델</text>
+          <rect x="230" y="190" width="160" height="36" rx="8" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/><text x="244" y="213" class="t-ink">B용 모델</text>
+          <rect x="440" y="144" width="200" height="82" rx="8" fill="color-mix(in srgb,var(--s1) 10%,var(--surface))" stroke="var(--s1)"/>
+          <text x="454" y="168" class="t-ink" font-weight="600">확률로 섞기</text>
+          <text x="454" y="190" class="t-2">(1−p) × A 예측 + p × B 예측</text>
+          <text x="454" y="212" class="t-3" font-size="11.5">p = 10초 안 핸드오버 확률 (따로 학습)</text>
+          <rect x="690" y="164" width="160" height="42" rx="8" fill="var(--surface-2)"/><text x="704" y="190" class="t-2">10초 뒤 예측</text>
+        </g>
+        <g stroke="var(--ink-3)" stroke-width="1.6" fill="none" marker-end="url(#ah2)">
+          <path d="M180 69 L227 69"/><path d="M390 69 L437 69"/>
+          <path d="M180 162 L227 162"/><path d="M180 208 L227 208"/>
+          <path d="M390 162 L437 170"/><path d="M390 208 L437 200"/><path d="M640 185 L687 185"/>
+        </g>
+      </svg>
+    </div>
+    <ul>
+      <li><b>왜 섞나</b>: 예측하는 순간에는 10초 안에 핸드오버가 날지 모름 -> "A용인지 B용인지" 고를 수 없음 -> 핸드오버가 날 확률(p)로 두 예측을 섞으면 미래 정보 없이 나눠 학습한 효과를 쓸 수 있음</li>
+      <li><b>평가는 항상 A와 B 따로</b> + 합친 값. 방법 1과 2 중 어느 쪽이 나은지가 교수님 질문에 대한 답</li>
+    </ul>
+
+    <h3>비교 모델</h3>
+    <span class="pill base">지금 값 그대로 (기준)</span><span class="pill">LightGBM</span><span class="pill">GRU</span><span class="pill">LSTM</span>
+    <ul>
+      <li><b>지금 값 그대로</b>: "10초 뒤에도 지금과 같다(변화 0)"고 찍는 것. 아무것도 학습하지 않은 예측 -> 학습 모델은 이걸 이겨야 의미가 있음</li>
+      <li>LightGBM: 부스팅 트리 모델 · GRU·LSTM: 60초 기록을 시간 순서대로 읽는 신경망 두 가지</li>
+    </ul>
+    <h3>평가</h3>
+    <ul>
+      <li>평균 오차 (dB, 내 셀·후보 셀 각각)</li>
+      <li><b>10초 뒤 누가 더 셀지 맞힌 비율</b> (판단에 직접 필요한 것이라 가장 직관적인 지표)</li>
+      <li>내 셀이 3 dB 이상 떨어지는 경우를 미리 맞힌 비율</li>
+      <li>모두 경우 A / 경우 B / 이동수단별로 따로</li>
+    </ul>
+  </div>
+
+  <!-- 11 -->
+  <div class="stage" id="s11" style="--c:var(--e3)">
+    <h2><span class="tag">3단계 · 강화학습</span>판단 모델</h2>
+    <div class="q">질문: 후보 셀이 생길 때마다, 지금 옮길까 기다릴까?</div>
+    <dl class="kv">
+      <dt>입력</dt><dd>지금 상태 (항상) + 1단계 핑퐁 확률 (넣고 빼기) + 2단계 10초 뒤 예측 (넣고 빼기)</dd>
+      <dt>출력</dt><dd>옮김 / 기다림 (보조 실험 S2: 다른 주파수 셀로 옮김 추가)</dd>
+      <dt>배우는 방식</dt><dd>시뮬레이션에서 고른 결과로 점수를 받고, 점수 합이 커지게 반복해서 배움</dd>
+    </dl>
+    <h3>점수 규칙</h3>
+    <div class="tbl"><table>
+      <tr><th>일어난 일</th><th>점수</th><th>이유</th></tr>
+      <tr><td>핸드오버 1건</td><td>−1</td><td>줄이고 싶은 것</td></tr>
+      <tr><td>핑퐁 1건</td><td>추가 −4</td><td>가장 줄이고 싶은 것</td></tr>
+      <tr><td>강제 이동 1건 (원래 셀이 사라짐)</td><td>추가 −3</td><td>너무 오래 버티다 놓친 것</td></tr>
+      <tr><td>약한 신호 시간 · 신호 손실 (초 단위)</td><td>허용선 넘으면 벌점이 자동으로 커짐</td><td>①② 기준을 지키게 함. 벌점 크기를 사람이 고르지 않음</td></tr>
+    </table></div>
+    <p class="cap">자세한 계산 방법과 예시는 11-3절.</p>
+    <h3>비교 모델</h3>
+    <span class="pill">Double DQN</span><span class="pill">PPO</span><span class="pill new">SAC (새로 추가)</span>
+    <ul>
+      <li><b>Double DQN</b>: 상황마다 "옮김"과 "기다림"의 앞으로의 점수를 각각 추정해서 큰 쪽을 고름</li>
+      <li><b>PPO</b>: "옮길 확률"을 직접 배우고, 한 번에 너무 크게 바뀌지 않게 조금씩 고침</li>
+      <li><b>SAC</b>: 확률을 배우면서(PPO처럼) 지난 경험도 다시 씀(DQN처럼). "덜 해 본 선택도 해 보게" 하는 보너스가 있어서 한쪽 선택만 굳어 버리는 걸 막음. 원래는 연속값(예: 핸들 각도)용이라 옮김/기다림처럼 선택지가 몇 개뿐인 경우용 버전을 씀</li>
+      <li>세 모델 원리: 점수 추정(DQN) · 확률 직접 학습(PPO) · 둘을 섞고 탐험 보너스(SAC) -> 원리가 다른 세 방식 비교</li>
+    </ul>
+    <h3>비교 대상 (AI가 이겨야 할 상대)</h3>
+    <span class="pill base">실제 망 기록 그대로</span><span class="pill base">기본 A3: 3 dB</span><span class="pill base">값 맞춘 규칙: 히스테리시스·대기 시간을 데이터로 고름</span>
+  </div>
+
+  <!-- 11-1 -->
+  <div class="card" id="s11a">
+    <div class="num">11-1 · 모델 상세</div>
+    <h2>모든 모델이 보는 입력 (공통)</h2>
+    <p class="lead">모델마다 보는 정보가 다르면 결과 차이가 모델 때문인지 정보 때문인지 모름 -> 정보는 똑같이, 모양만 모델에 맞게</p>
+    <div class="tbl"><table>
+      <tr><th>묶음</th><th>들어가는 값</th></tr>
+      <tr><td><b>지금 상태</b></td><td>내 셀 RSRP · RSRQ · RSSI · SINR (서빙이면 측정값, 기다리는 중이면 이웃 목록 값 +3 dB · SINR은 추정) · 후보 셀 RSRP · RSRQ · <b>후보 − 나 차이</b> · 두 번째 후보와의 차이 · 같은 주파수 이웃 수 · 지금 주파수 대역</td></tr>
+      <tr><td><b>다른 주파수</b></td><td>대역별로 가장 센 셀이 있는지 · 그 셀의 RSRP · RSRQ · 추정 SINR</td></tr>
+      <tr><td><b>최근 60초 요약</b></td><td>내 셀 · 후보 셀 · 둘의 차이 각각: 평균 · 최솟값 · 변동폭 · 기울기 · 처음과 끝 차이 · 측정 개수</td></tr>
+      <tr><td><b>이동 이력</b></td><td>지금 셀에 머문 시간 · 최근 30초 핸드오버 수 · 후보가 최근 떠난 셀인지 · 떠난 지 몇 초</td></tr>
+      <tr><td><b>기타</b></td><td>측정값이 몇 초 전 것인지 · 이동 속도 · 이동수단 (차량 · 지하철 · 도보)</td></tr>
+      <tr><td><b>넣지 않는 것</b></td><td>미래 값 · 위치 좌표 (경로 암기 방지) · 5G 표시 · 다운로드 측정값</td></tr>
+    </table></div>
+    <div class="grid2">
+      <div class="box" style="--c:var(--s3)"><div class="k">요약 입력: Logistic · XGBoost · LightGBM</div><b>위 값을 숫자 약 60개짜리 묶음 하나로 만듦</b><p>판단 순간 1번 = 엑셀 한 행(열 약 60개). 60초 기록은 평균·기울기 같은 요약값으로만 들어가고, 시간 순서 자체는 안 들어감</p></div>
+      <div class="box" style="--c:var(--s3)"><div class="k">시계열 입력: GRU · LSTM · 강화학습 신경망</div><b>최근 60초 측정을 시간순으로 최대 24개</b><p>측정 1개마다 10개 값 (내 셀·후보 값, 차이, 경과 시간 등) + 비어 있는 칸 표시. 지금 상태 값은 따로 붙임</p></div>
+    </div>
+  </div>
+
+  <!-- 11-2 -->
+  <div class="card" id="s11b">
+    <div class="num">11-2 · 모델 상세</div>
+    <h2>모델별 입력 · 출력 · 학습 기준 · 고르는 기준</h2>
+    <p class="lead">설정 후보는 모델마다 4~8개로 미리 정하고, "설정 고르기" 묶음 점수로만 고름 (시험 묶음은 안 씀)</p>
+
+    <h3>설정 후보(하이퍼파라미터)가 뭔가</h3>
+    <div class="grid2">
+      <div class="box" style="--c:var(--s3)"><div class="k">모델이 배우는 값</div><b>학습하면서 데이터를 보고 스스로 정함</b><p>예) 트리가 찾는 "후보 − 나가 3 dB보다 크면 오른쪽" 같은 기준, 신경망의 가중치</p></div>
+      <div class="box" style="--c:var(--warn)"><div class="k">사람이 정하는 값 = 설정 (하이퍼파라미터)</div><b>학습을 어떻게 할지 정하는 값, 학습 전에 정해야 함</b><p>예) 트리를 몇 층까지 쌓을지, 한 번에 얼마나 크게 고칠지(학습률). 뭘 고르냐에 따라 같은 모델도 성능이 달라짐</p></div>
+    </div>
+    <ul>
+      <li>정답을 미리 알 수 없음 -> <b>후보 몇 개를 정해 두고 전부 학습 -> "설정 고르기" 묶음 점수가 가장 좋은 것 하나를 씀</b> -> 이 후보 목록이 "설정 후보"</li>
+      <li>후보를 모델당 4~8개로 적게 둔 이유: 기록이 31개뿐이라 후보가 많으면 설정 고르기 묶음에 우연히 맞는 값이 뽑힘 · 모델끼리 공평하게 (한 모델만 후보 100개 주면 그 모델이 유리) · 강화학습은 후보 1개 학습도 오래 걸림</li>
+    </ul>
+    <div class="ex">예) XGBoost: 트리 깊이 {3, 5} × 학습률 {0.03, 0.1} × 리프 최소 가중치 {5, 20} = 2 × 2 × 2 = <b>8가지 조합</b><br>
+      <span class="ar">-></span> 8개를 각각 학습 <span class="ar">-></span> 설정 고르기 묶음에서 PR-AUC 비교 <span class="ar">-></span> 1위 조합으로 시험 묶음 평가</div>
+    <div class="tbl"><table>
+      <tr><th>모델</th><th>설정</th><th>후보</th><th>뜻</th><th class="r">조합 수</th></tr>
+      <tr class="grp"><td colspan="5"><b style="color:var(--s2)">1단계 · 핑퐁 예측</b></td></tr>
+      <tr><td><b>간단 규칙</b> (기준)</td><td>문턱 값 3개</td><td>자동 탐색</td><td>"최근 떠난 셀인가 · 후보 − 나 몇 dB 이상 · 머문 시간 몇 초 이하"의 기준선</td><td class="r">-</td></tr>
+      <tr><td><b>Logistic</b></td><td>규제 강도 C</td><td>0.01 · 0.1 · 1 · 10</td><td>모델이 너무 복잡해지지 않게 누르는 정도. 작을수록 세게 누름</td><td class="r">4</td></tr>
+      <tr><td rowspan="3"><b>XGBoost</b></td><td>트리 깊이</td><td>3 · 5</td><td>트리 하나가 질문을 몇 번까지 이어서 할지. 깊을수록 복잡한 패턴을 잡지만 외우기 쉬움</td><td class="r" rowspan="3">8</td></tr>
+      <tr><td>학습률</td><td>0.03 · 0.1</td><td>트리를 하나 더할 때 이전 결과를 얼마나 크게 고칠지</td></tr>
+      <tr><td>리프 최소 가중치</td><td>5 · 20</td><td>마지막 칸(리프)에 데이터가 최소 얼마나 있어야 나눌지. 클수록 소수 사례에 덜 휘둘림</td></tr>
+      <tr><td rowspan="3"><b>LightGBM</b></td><td>리프 수</td><td>15 · 31</td><td>트리 하나가 데이터를 최대 몇 칸으로 나눌지</td><td class="r" rowspan="3">8</td></tr>
+      <tr><td>리프 최소 표본</td><td>20 · 50</td><td>한 칸에 최소 몇 개가 있어야 하는지</td></tr>
+      <tr><td>학습률</td><td>0.03 · 0.1</td><td>XGBoost와 같음</td></tr>
+      <tr><td rowspan="2"><b>GRU</b></td><td>신경망 크기</td><td>32 · 64</td><td>60초 기록을 읽으며 기억해 두는 칸 수. 클수록 복잡한 흐름을 잡지만 데이터가 많이 필요</td><td class="r" rowspan="2">4</td></tr>
+      <tr><td>학습률</td><td>0.001 · 0.003</td><td>한 번 틀렸을 때 가중치를 얼마나 크게 고칠지</td></tr>
+      <tr class="grp"><td colspan="5"><b style="color:var(--s1)">2단계 · 10초 뒤 신호 예측</b></td></tr>
+      <tr><td><b>지금 값 그대로</b> (기준)</td><td>없음</td><td>-</td><td>학습하지 않음</td><td class="r">-</td></tr>
+      <tr><td><b>LightGBM</b></td><td colspan="3">1단계 LightGBM과 같은 후보 (리프 수 · 리프 최소 표본 · 학습률). 출력 2개(내 셀·후보)는 모델을 따로 하나씩</td><td class="r">8</td></tr>
+      <tr><td><b>GRU · LSTM</b></td><td colspan="3">1단계 GRU와 같은 후보 (신경망 크기 32·64 · 학습률 0.001·0.003)</td><td class="r">각 4</td></tr>
+      <tr><td><b>핸드오버 확률 p</b></td><td colspan="3">LightGBM과 같은 후보</td><td class="r">8</td></tr>
+      <tr class="grp"><td colspan="5"><b style="color:var(--e3)">3단계 · 판단 모델</b></td></tr>
+      <tr><td rowspan="2"><b>Double DQN</b></td><td>신경망 크기</td><td>64 · 128</td><td>상황을 보고 점수를 계산하는 신경망의 칸 수</td><td class="r" rowspan="2">4</td></tr>
+      <tr><td>학습률</td><td>0.0003 · 0.001</td><td>점수 추정을 한 번에 얼마나 크게 고칠지</td></tr>
+      <tr><td rowspan="2"><b>PPO</b></td><td>신경망 크기</td><td>64 · 128</td><td>같음</td><td class="r" rowspan="2">4</td></tr>
+      <tr><td>학습률</td><td>0.0001 · 0.0003</td><td>PPO는 확률을 조금씩 고치는 방식이라 더 작은 값</td></tr>
+      <tr><td rowspan="2"><b>SAC</b></td><td>신경망 크기</td><td>64 · 128</td><td>같음</td><td class="r" rowspan="2">4</td></tr>
+      <tr><td>학습률</td><td>0.0003 · 0.001</td><td>DQN과 같은 범위 (지난 경험을 다시 쓰는 방식이 같아서)</td></tr>
+    </table></div>
+    <p class="cap">강화학습에서 후보 없이 고정하는 값: 미래 반영 0.97/초 · 30바퀴 · 경험 저장 최대 5만 개(DQN·SAC) · PPO 한 번 변화 제한 20%. 벌점 크기 λ는 설정 후보가 아니라 학습 중 자동 조절(11-3절).
+      설정 후보는 모델이 서로 다르면 공평하게 비교하기 위해 학습 시작 전에 정하고, 결과를 본 뒤에는 바꾸지 않음.</p>
+
+    <h3 style="color:var(--s2)">1단계 · 핑퐁 예측</h3>
+    <div class="tbl"><table>
+      <tr><th>모델</th><th>입력</th><th>출력</th><th>학습 기준 (손실)</th><th>설정 후보 (위 표 참고)</th></tr>
+      <tr><td><b>간단 규칙</b> (기준)</td><td>최근 떠난 셀인지 · 후보 − 나 차이 · 머문 시간</td><td>핑퐁 확률</td><td>문턱 값을 데이터로 맞춤</td><td>자동 탐색</td></tr>
+      <tr><td><b>Logistic</b></td><td>요약 입력</td><td>핑퐁 확률</td><td rowspan="4">로그 손실: 틀린 답을 확신할수록 벌점이 크게 커짐. 핑퐁이 18%로 드물어서 핑퐁 쪽에 가중치</td><td>규제 강도</td></tr>
+      <tr><td><b>XGBoost</b></td><td>요약 입력</td><td>핑퐁 확률</td><td>트리 깊이 3·5 × 학습률 2 × 리프 최소 가중치 2 = 8</td></tr>
+      <tr><td><b>LightGBM</b></td><td>요약 입력</td><td>핑퐁 확률</td><td>리프 수 15·31 × 리프 최소 표본 2 × 학습률 2 = 8</td></tr>
+      <tr><td><b>GRU</b></td><td>시계열 입력 + 지금 상태</td><td>핑퐁 확률</td><td>크기 32·64 × 학습률 2 = 4</td></tr>
+    </table></div>
+    <p class="cap">대표 고르기: 설정 고르기 묶음에서 PR-AUC 1위 -> 3단계에 넘김. 2위는 "대표를 바꿔도 결론이 같나" 확인용.</p>
+
+    <h3 style="color:var(--s1)">2단계 · 10초 뒤 신호 예측</h3>
+    <div class="tbl"><table>
+      <tr><th>모델</th><th>입력</th><th>출력</th><th>학습 기준 (손실)</th><th>설정 후보 (위 표 참고)</th></tr>
+      <tr><td><b>지금 값 그대로</b> (기준)</td><td>없음</td><td>내 셀 변화 0 · 후보 변화 0</td><td>학습 안 함</td><td>-</td></tr>
+      <tr><td><b>LightGBM</b></td><td>요약 입력 (내 셀 + 후보 1개)</td><td>내 셀 변화 · 후보 변화 (dB)</td><td rowspan="3">Huber 손실: 오차가 작으면 제곱, 크면 절댓값으로 벌점 -> 가끔 튀는 측정값 몇 개에 학습이 끌려가지 않게</td><td>8 (출력마다 모델 1개)</td></tr>
+      <tr><td><b>GRU</b></td><td>시계열 입력 (내 셀 + 후보 1개)</td><td>내 셀 변화 · 후보 변화</td><td>4</td></tr>
+      <tr><td><b>LSTM</b></td><td>시계열 입력 (내 셀 + 후보 1개)</td><td>내 셀 변화 · 후보 변화</td><td>4</td></tr>
+      <tr><td><b>핸드오버 확률 p</b> (방법 2용)</td><td>요약 입력</td><td>10초 안에 실제 망이 옮길 확률</td><td>로그 손실</td><td>LightGBM 8</td></tr>
+    </table></div>
+    <p class="cap">후보가 여러 개면 같은 모델을 후보마다 한 번씩 돌림. 대표 고르기: 설정 고르기 묶음에서 평균 오차 1위.</p>
+
+    <h3 style="color:var(--e3)">3단계 · 판단 모델</h3>
+    <div class="tbl"><table>
+      <tr><th>모델</th><th>입력</th><th>출력 -> 판단</th><th>배우는 방식</th><th>설정 후보</th></tr>
+      <tr><td><b>Double DQN</b></td><td rowspan="3">지금 상태 + 시계열 입력 (+ 1단계 확률) (+ 2단계 예측)</td><td>옮김 점수 · 기다림 점수 -> <b>큰 쪽</b></td><td>지난 경험을 최대 5만 개 쌓아 두고 꺼내 쓰며 점수 추정을 맞춤. 점수를 부풀리지 않게 사본 신경망으로 한 번 더 확인</td><td>크기 64·128 × 학습률 2 = 4</td></tr>
+      <tr><td><b>PPO</b></td><td>옮길 확률 -> <b>0.5 넘으면 옮김</b> (학습 중엔 확률대로 뽑음)</td><td>최근 경험으로만 고침. 한 번에 확률이 20% 넘게 바뀌지 않게 제한</td><td>4</td></tr>
+      <tr><td><b>SAC</b> (선택지가 몇 개뿐인 경우용 버전)</td><td>옮길 확률 + 행동별 점수 -> <b>확률 높은 쪽</b></td><td>지난 경험을 다시 씀 (DQN처럼) + "덜 해 본 쪽도 해 보게" 하는 보너스를 자동 조절</td><td>4</td></tr>
+    </table></div>
+    <ul>
+      <li><b>학습 예산 같게</b>: 세 모델 모두 학습 기록 30바퀴 (1바퀴 = 학습 묶음 기록을 처음부터 끝까지 한 번 재생)</li>
+      <li><b>처음엔 많이 시도</b>: 초반엔 무작위 선택을 많이 하고 점점 줄임 -> 옮김·기다림 둘 다 경험하게</li>
+      <li><b>최종 모델 고르기</b>: 바퀴마다 설정 고르기 묶음에서 시험 -> ①② 기준을 지킨 것 중 "핸드오버 + 4 × 핑퐁"이 가장 많이 준 시점</li>
+    </ul>
+  </div>
+
+  <!-- 11-3 -->
+  <div class="card" id="s11c" style="border-left:5px solid var(--e3)">
+    <div class="num">11-3 · 모델 상세</div>
+    <h2>판단 기준과 보상(점수) 설계</h2>
+    <p class="lead">판단 1번의 점수 = 그 판단부터 다음 판단까지 일어난 일의 합 -> 점수 합이 커지는 쪽으로 배움</p>
+    <div class="grid2">
+      <div class="box" style="--c:var(--e3)"><div class="k">언제 판단하나</div><b>"옮길래?" 순간마다</b><p>보정 후 같은 주파수 이웃이 지금 셀보다 3 dB 이상 셀 때. 그 외 시간엔 지금 셀 유지. 원래 셀이 사라지면 강제로 옮김.</p></div>
+      <div class="box" style="--c:var(--e3)"><div class="k">미래를 얼마나 보나</div><b>1초마다 0.97배 -> 23초 뒤 일은 절반만 반영</b><p>핑퐁 판정 창(30초)과 비슷한 길이. 바로 앞 일만 보지도, 너무 먼 일까지 보지도 않게.</p></div>
+    </div>
+    <h3>점수 항목</h3>
+    <div class="tbl"><table>
+      <tr><th>종류</th><th>항목</th><th>점수</th><th>세는 방법</th></tr>
+      <tr><td rowspan="3"><b>고정 벌점</b><br><span style="font-size:12px;color:var(--ink-3)">줄이고 싶은 것</span></td><td>핸드오버</td><td>−1</td><td>건당</td></tr>
+      <tr><td>핑퐁 (30초 안 되돌아옴)</td><td>추가 −4</td><td>건당 (핑퐁 1건 = −5)</td></tr>
+      <tr><td>강제 이동 (원래 셀이 사라짐)</td><td>추가 −3</td><td>건당</td></tr>
+      <tr><td rowspan="3"><b>자동 조절 벌점</b><br><span style="font-size:12px;color:var(--ink-3)">지켜야 할 선</span></td><td>약한 신호 (−105 dBm 이하)</td><td>−λ₁ × 초</td><td>시간 비례</td></tr>
+      <tr><td>신호 손실</td><td>−λ₂ × dB × 초</td><td>실제 망 기록의 서빙 값보다 우리가 있는 셀이 약한 만큼</td></tr>
+      <tr><td>SINR 손실 (보조 실험)</td><td>−λ₃ × dB × 초</td><td>신호 손실과 같은 방식</td></tr>
+    </table></div>
+    <ul>
+      <li><b>λ(벌점 크기)는 사람이 안 정함</b>: 0에서 시작 -> 매 바퀴 끝에 설정 고르기 묶음에서 허용선과 비교 -> 넘었으면 올리고, 지켰으면 내림 (0 아래로는 안 감)</li>
+      <li><b>허용선</b>: 약한 신호 시간 +0.2%p · 평균 신호 손실 1 dB · SINR 손실 1 dB (13절 성공 기준과 같은 선)</li>
+      <li><b>행이 아니라 초 단위로 셈</b>: 측정 간격이 1~5초로 섞여 있어서, 행마다 세면 촘촘히 기록된 구간이 벌점을 더 받음</li>
+    </ul>
+    <h3>계산 예시: 후보 B가 5 dB 센 순간</h3>
+    <div class="grid2">
+      <div class="box" style="--c:var(--s2)"><div class="k">옮김을 골랐는데 12초 뒤 A로 되돌아옴</div>
+        <p>지금 핸드오버 −1<br>12초 뒤 되돌아온 핸드오버 −1, 핑퐁 −4 -> 0.97¹² ≈ 0.69배 -> −3.5<br><b>합계 약 −4.5</b></p></div>
+      <div class="box" style="--c:var(--s1)"><div class="k">기다림을 골랐고 10초간 3 dB 손실 (λ₂ = 0.1일 때)</div>
+        <p>약한 신호 없음 -> 0<br>신호 손실 3 dB × 10초, 할인 반영 -> 약 −2.6<br><b>합계 약 −2.6 -> 이 경우엔 기다림이 나음</b></p></div>
+    </div>
+    <p class="cap">숫자는 설명용. λ가 커지면(신호를 잃는 일이 잦으면) 기다림의 벌점이 커져서 옮기는 쪽을 배우게 됨.</p>
+  </div>
+
+  <!-- ===================== D ===================== -->
+  <div class="part"><b>PART D</b><span>실험 진행과 판정</span></div>
+
+  <!-- 12 -->
+  <div class="card" id="s12">
+    <div class="num">12</div>
+    <h2>실험 표: 예측이 도움이 됐나</h2>
+    <p class="lead">같은 판단 모델에 예측값을 넣었다 뺐다 하며 비교 -> 차이가 곧 예측의 효과</p>
+    <div class="tbl"><table>
+      <tr><th>구성</th><th>판단 모델 입력</th><th class="c">Double DQN</th><th class="c">PPO</th><th class="c">SAC</th><th>읽는 법</th></tr>
+      <tr><td><b>A</b></td><td>지금 상태만</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td>출발점</td></tr>
+      <tr><td><b>B</b></td><td>+ 2단계 10초 뒤 예측</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td>B − A = 신호 예측 효과</td></tr>
+      <tr><td><b>C</b></td><td>+ 1단계 핑퐁 확률</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td>C − A = 핑퐁 예측 효과</td></tr>
+      <tr class="hl"><td><b>D</b></td><td>+ 둘 다</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td>D가 B·C보다 낫지 않으면 두 정보가 겹침</td></tr>
+    </table></div>
+    <p class="cap">각 칸: 데이터 5묶음 돌아가며 × 반복 5회. 세 강화학습 모델에서 같은 경향이 나와야 "모델과 상관없는 효과"로 봄.</p>
+    <h3>보조 실험</h3>
+    <div class="grid2">
+      <div class="box" style="--c:var(--gray)"><b>보정값 바꿔 보기</b><p>0 · +2 · +3 · +4 · +5 dB에서 결론이 같은지 확인. 0 dB = 2차 방식</p></div>
+      <div class="box" style="--c:var(--s1)"><b>2단계 나눠 학습 vs 한꺼번에</b><p>방법 1과 2로 각각 만든 예측을 판단 모델에 넣었을 때 결과 차이</p></div>
+      <div class="box" style="--c:var(--e3)"><b>S2: 다른 주파수 이동</b><p>다른 주파수 셀도 고를 수 있게 함. 주파수 간 보정값부터 따로 확인. 참고용 결과</p></div>
+      <div class="box" style="--c:var(--s3)"><b>SINR 벌점 추가</b><p>신호 품질 손실에도 벌점. 이웃 SINR은 추정값이라 참고용</p></div>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="card" id="s13">
+    <div class="num">13</div>
+    <h2>성공 기준과 판정 순서</h2>
+    <ol class="flow">
+      <li><b>신호 지키기 (먼저 통과해야 함)</b><span>① 약한 신호 시간 증가 없음 ② 평균 신호 1 dB 넘게 나빠지지 않음 -> 실제 망 기록 대비</span></li>
+      <li><b>이동 줄이기</b><span>③ 핸드오버 −30% 이상 ④ 핑퐁 −80% 이상</span></li>
+      <li><b>AI가 필요한가</b><span>값 맞춘 규칙(A3 히스테리시스·대기 시간)보다 확실히 나은가. 못 이기면 "잘 맞춘 규칙으로 충분하다"를 결론으로 그대로 보고</span></li>
+      <li><b>보정값에 흔들리지 않나</b><span>+2 · +4 · +5 dB에서도 같은 결론인가</span></li>
+    </ol>
+    <div class="note info"><b>2차 결과 참고.</b> 2차에서는 72개 구성 중 ①~④를 모두 통과한 게 0개였음. 그때는 보정이 없어서 "기다림"이 약 3 dB 불리했던 점을 감안해야 함.</div>
+  </div>
+
+  <!-- 14 -->
+  <div class="card" id="s14">
+    <div class="num">14</div>
+    <h2>데이터 나누기</h2>
+    <ul>
+      <li>측정 기록 31개를 <b>날짜 기준 5묶음</b>으로 나눔. 같은 날 측정한 기록은 같은 묶음 -> 같은 경로를 외워서 맞히는 것 방지</li>
+      <li>한 번 돌릴 때: <b>학습 3묶음 · 설정 고르기 1묶음 · 시험 1묶음</b> -> 5번 돌아가며 모든 묶음이 한 번씩 시험이 됨</li>
+      <li>1·2단계 예측값도 그 기록을 학습에 쓰지 않은 모델이 만든 값만 3단계에 넣음</li>
+    </ul>
+    <div class="grid2">
+      <div class="box" style="--c:var(--s1)"><div class="k">지금 가능</div><b>5묶음 돌아가며 시험</b><p>설정은 학습·설정 고르기 묶음에서만 정함. 시험 묶음은 고르는 데 안 씀</p></div>
+      <div class="box" style="--c:var(--warn)"><div class="k">발표 이후</div><b>마지막 확인용 새 측정</b><p>11/16 이후 측정 기록이 아직 0개 -> 차량·지하철 각 2회 이상 새로 측정 -> 모든 설정을 고정한 뒤 딱 한 번 시험</p></div>
+    </div>
+  </div>
+
+  <!-- 15 -->
+  <div class="card" id="s15">
+    <div class="num">15</div>
+    <h2>진행 순서</h2>
+    <ol class="flow">
+      <li><b>0단계: 보정 적용 · 점검</b><span>+3 dB 보정 후 엇갈림이 평평해지는지, "옮길래?" 순간 수 다시 확인. 주파수 간 핸드오버 93건도 같은 분석</span></li>
+      <li><b>1단계 학습·비교</b><span>Logistic · XGBoost · LightGBM · GRU + 간단 규칙</span></li>
+      <li><b>2단계 학습·비교</b><span>LightGBM · GRU · LSTM + 지금 값 그대로. 방법 1(한꺼번에) vs 방법 2(나눠서)</span></li>
+      <li><b>비교 대상 규칙 값 맞추기</b><span>A3 히스테리시스·대기 시간을 데이터로 고름</span></li>
+      <li><b>3단계 주 실험</b><span>구성 A~D × Double DQN·PPO·SAC</span></li>
+      <li><b>보조 실험</b><span>보정값 바꿔 보기 · 2단계 방법 비교 · S2 · SINR</span></li>
+      <li><b>발표 이후: 새 측정으로 마지막 1회 확인</b><span>설정 모두 고정한 뒤</span></li>
+    </ol>
+  </div>
+
+  <!-- 16 -->
+  <div class="card" id="s16">
+    <div class="num">16</div>
+    <h2>용어 (쉬운 말)</h2>
+    <div class="tbl"><table>
+      <tr><th>용어</th><th>뜻</th></tr>
+      <tr><td><b>셀</b></td><td>기지국 안테나 한 방향이 담당하는 구역. 폰은 항상 셀 하나에 붙어 있음</td></tr>
+      <tr><td><b>서빙 셀 / 이웃 셀</b></td><td>지금 붙어 있는 셀 / 폰이 주변에서 같이 측정하는 다른 셀들</td></tr>
+      <tr><td><b>후보 셀</b></td><td>이웃 셀 중 지금 셀보다 3 dB 이상 세서 옮길 만한 셀</td></tr>
+      <tr><td><b>RSRP</b></td><td>셀 신호 세기 (dBm). −80은 강함, −105 이하는 약함. 3 dB 차이 = 약 2배</td></tr>
+      <tr><td><b>핸드오버 (HO)</b></td><td>폰이 붙는 셀을 바꾸는 것</td></tr>
+      <tr><td><b>핑퐁</b></td><td>옮겼다가 30초 안에 원래 셀로 돌아오는 것</td></tr>
+      <tr><td><b>A3 규칙</b></td><td>"이웃이 지금 셀보다 일정 dB 이상 세면 옮김"이라는 기본 규칙</td></tr>
+      <tr><td><b>히스테리시스 / 대기 시간(TTT)</b></td><td>몇 dB 더 세야 옮길지 / 그 상태가 몇 초 이어져야 옮길지</td></tr>
+      <tr><td><b>EARFCN · PCI</b></td><td>셀의 주파수 번호 · 셀 번호. 둘을 합쳐서 셀을 구분함</td></tr>
+      <tr><td><b>SINR</b></td><td>잡음·간섭 대비 신호 크기. 세기(RSRP)와 별개로 품질을 보여 줌</td></tr>
+      <tr><td><b>평균 오차 (MAE)</b></td><td>예측과 실제 차이의 평균 (dB). 낮을수록 좋음</td></tr>
+      <tr><td><b>PR-AUC</b></td><td>드문 사건(핑퐁)을 얼마나 잘 골라내는지 점수 (0~1, 높을수록 좋음)</td></tr>
+      <tr><td><b>Logistic · XGBoost · LightGBM</b></td><td>요약 입력으로 예측하는 모델. Logistic은 가장 단순한 선형 모델, 나머지 둘은 트리 여러 개를 차례로 더해 가며 오차를 줄이는 부스팅 트리 모델</td></tr>
+      <tr><td><b>GRU · LSTM</b></td><td>시간 순서대로 기록을 읽는 신경망</td></tr>
+      <tr><td><b>강화학습</b></td><td>시도 -> 점수 -> 고치기를 반복하며 판단을 배우는 방식 (Double DQN · PPO)</td></tr>
+      <tr><td><b>세션 / 묶음</b></td><td>측정 기록 1개 / 날짜 기준으로 묶은 기록 모음</td></tr>
+    </table></div>
+  </div>
+
+  <footer>
+    참고 자료:
+    <a href="https://www.arib.or.jp/english/html/overview/doc/STD-T104v1_40/5_Appendix/Rel10/36/36133-a81.pdf">3GPP TS 36.133 (9.1.2.2 RSRP 상대 정확도)</a> ·
+    <a href="https://tech-academy.amarisoft.com/NR_SA_HO.html">Amarisoft 핸드오버 설명</a> ·
+    <a href="https://www.sharetechnote.com/html/Handbook_LTE_MultiCell_Measurement_LTE.html">ShareTechnote LTE 측정</a> ·
+    <a href="https://issuetracker.google.com/issues/190423022">Google Issue Tracker</a> ·
+    <a href="https://groups.google.com/g/android-platform/c/a8L_bO-q5GQ">android-platform 포럼</a> ·
+    <a href="https://docs.cellmapper.net/mw/index.php?diff=73092">CellMapper</a> ·
+    <a href="https://its.ntia.gov/publications/details?pub=4604">NTIA 2024</a> ·
+    <a href="https://www.researchgate.net/publication/349280802_On_the_Stability_of_RSRP_and_Variability_of_Other_KPIs_in_LTE_Downlink_-_An_Open_Dataset">RSRP 안정성 데이터셋 논문</a><br>
+    이전 자료: <a href="research_architecture.html">2차 구조도</a> · <a href="research_v2_results.html">2차 결과 보고서</a>
+  </footer>
+</div>
+</body>
+</html>

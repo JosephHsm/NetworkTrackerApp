@@ -44,3 +44,11 @@ viz_build/policy_research_preview.html
 analysis_output/research_v2/cache/
 analysis_output/research_v2/pred/**/*.pkl
 analysis_output/research_v2/*_log*.txt
+
+# 3차 연구: 캐시·학습된 모델·실행 로그·임시 스크립트는 다시 만들 수 있어 올리지 않는다
+analysis_output/research_v3/*/cache/
+analysis_output/research_v3/*/pred/**/*.pkl
+analysis_output/research_v3/*.log
+analysis_output/research_v3/*/*_log*.txt
+analysis_output/research_v3/_tmp/
+viz_build/.vs/
