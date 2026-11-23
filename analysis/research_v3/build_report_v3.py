@@ -132,11 +132,15 @@ def by_activity():
             a = C.activity(n)
             E.add(acc[(r["baseline"], a)][0], t)
             E.add(acc[(r["baseline"], a)][1], r["network_test"][n])
+    nseed = collections.Counter()
+    for p_ in ("dqn", "ppo", "sac"):
+        nseed[p_] = len({r["seed"] for r in rows if r["policy"] == p_}) or 1
     out = {}
     for key, (T, B) in acc.items():
         v = E.versus(T, B)
-        v["decisions"] = T["decisions"]
-        v["ho_net"] = B["ho"]
+        n_ = nseed.get(key[0], 1) or 1
+        v["decisions"] = T["decisions"] / n_
+        v["ho_net"] = B["ho"] / n_          # 반복 5회를 합쳤으므로 1회 기준으로
         out[key] = v
     return out
 
@@ -491,6 +495,7 @@ def build(D):
       <li><b>처음으로 4기준을 모두 통과함</b> (2차: 72개 구성 중 0개) -> 가장 큰 이유는 이웃 값 +3 dB 보정. "기다림"이 더 이상 손해로 계산되지 않음</li>
       <li><b>AI와 조정 A3의 효율은 비슷함</b> -> 규칙은 이동을 더 줄였지만 시험 데이터에서 신호 기준을 조금 넘김. AI(DQN·SAC)는 신호를 덜 잃으면서 기준 안에 안정적으로 들어옴</li>
       <li><b>1·2단계 예측을 넣어도 거의 차이 없음</b> -> 구성 A~D 차이가 반복할 때 흔들리는 폭과 비슷함 (7절)</li>
+      <li><b>결론은 보정값에 영향을 받음</b> -> 보정 0 dB(2차 방식)면 AI도 핸드오버 30% 기준을 못 넘고, +5 dB면 조정 A3도 통과해서 AI보다 이동을 더 줄임 (11절). 보정값을 정확히 아는 게 중요</li>
       <li><b>2단계는 경우를 나누면 차이가 보임</b> -> 핸드오버 없는 경우 A에서 예측이 더 잘 맞음, 나눠서 학습한 방법이 조금 더 나음 (4절)</li>
     </ul>'''
     P.append(card("01", "한 장 요약", "AI(DQN·SAC)가 핸드오버 −35%, 핑퐁 −98%를 줄이면서 신호 기준을 지킴. 다만 잘 맞춘 규칙과 효율은 비슷하고, 미래 예측은 판단에 거의 도움이 안 됨",
