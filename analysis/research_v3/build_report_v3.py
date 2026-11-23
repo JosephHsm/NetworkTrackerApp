@@ -485,7 +485,7 @@ def build(D):
         f'<td class="c">{" ".join(ok(x) for x in crit(v))}</td>'
         f'<td class="c">{(f"{v.get("pass_share", 1.0 if all(crit(v)) else 0.0) * 5:.0f}/5" if "pass_share" in v else ok(all(crit(v))))}</td></tr>'
         for n, v, _, _ in rows)
-    t1 = ('<p class="read"><b>약한 신호</b> = 신호가 −105 dBm 이하로 떨어져 있던 시간이 전체 시간 중 몇 %p 늘었나 (끊기기 쉬운 시간이 늘었는지) · <b>신호 손실</b> = 옮기지 않고 기다리는 동안 우리가 있는 셀 신호가 실제 망이 쓰던 셀보다 평균 몇 dB 약했나 (기다린 대가)</p>' + '<div class="tbl"><table><tr><th>방법</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호 시간</th>'
+    t1 = ('<p class="read"><b>약한 신호</b> = 신호가 −105 dBm 이하였던 시간이 전체 시간 중 몇 %p 늘었나 (끊기기 쉬운 시간이 늘었는지, 실제 망은 1.26%) · <b>신호 손실</b> = 옮기지 않고 기다리는 동안 우리가 있는 셀 신호가 실제 망이 쓰던 셀보다 평균 몇 dB 약했나 (기다린 대가)</p>' + '<div class="tbl"><table><tr><th>방법</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호 시간</th>'
           '<th class="num">평균 신호 손실</th><th class="c">기준 ①②③④</th><th class="c">통과</th></tr>'
           '<tr class="grp"><td>기준</td><td class="num">30% 이상 감소</td><td class="num">80% 이상 감소</td><td class="num">+0.2%p 이하</td><td class="num">1 dB 이하</td><td></td><td></td></tr>'
           + tr + '</table></div>'
@@ -515,7 +515,7 @@ def build(D):
          f'실제 망 {hbx["network"]["pp"]:.0f}번 -> DQN {hbx["dqn"]["pp"]:.0f}번 = 1 − {hbx["dqn"]["pp"]:.0f}/{hbx["network"]["pp"]:.0f} = {1 - hbx["dqn"]["pp"] / hbx["network"]["pp"]:.0%} 감소'),
         (f"약한 신호 {f1(W)}%p", "신호가 −105 dBm 이하였던 시간 비율이 실제 망보다 몇 %p 늘었나",
          "(AI가 있는 셀이 −105 이하인 시간 − 실제 서빙 셀이 −105 이하인 시간) ÷ 전체 시간 × 100",
-         f'전체 {D["hours"]:.1f}시간 중 약한 신호 시간이 {W / 100 * D["hours"] * 60:.1f}분 늘었다는 뜻 (+면 나빠짐, 기준 +0.2%p 이하)'),
+         f'비교한 {net["hours"]:.1f}시간 중 약한 신호 시간이 {W / 100 * net["hours"] * 60:.1f}분 늘었다는 뜻 (실제 망은 이 시간의 {100 * net["weak_share"]:.2f}% = {net["weak_share"] * net["hours"] * 60:.1f}분이 약한 신호였음. +면 나빠짐, 기준 +0.2%p 이하)'),
         (f"신호 손실 {f1(Lx)} dB", "AI가 있는 셀 신호가 실제 서빙 셀보다 평균 몇 dB 약한가",
          "시간 평균(실제 서빙 셀 RSRP − AI가 있는 셀 RSRP)",
          f'예) 실제 망 −90, AI가 기다리는 원래 셀 −93이면 그 순간 손실 3 dB -> 전체 시간 평균이 {Lx:.2f} dB (+면 AI가 약함, 기준 1 dB 이하)'),
@@ -707,7 +707,7 @@ def build(D):
     <ul><li>차이가 ±2%p 안 -> 반복할 때 흔들리는 폭과 비슷함 -> <b>예측이 판단에 도움이 됐다고 말할 수 없음</b></li>
       <li>이유 추정: 판단에 필요한 정보(지금 차이, 머문 시간, 최근 떠난 셀인지)를 판단 모델이 이미 받고 있음. 1·2단계 예측이 그 이상을 거의 못 더함</li></ul>
     <h3>전체 표</h3>
-    <p class="read"><b>약한 신호</b> = 신호가 −105 dBm 이하로 떨어져 있던 시간이 전체 시간 중 몇 %p 늘었나 (끊기기 쉬운 시간이 늘었는지) · <b>신호 손실</b> = 옮기지 않고 기다리는 동안 우리가 있는 셀 신호가 실제 망이 쓰던 셀보다 평균 몇 dB 약했나 (기다린 대가)</p>
+    <p class="read"><b>약한 신호</b> = 신호가 −105 dBm 이하였던 시간이 전체 시간 중 몇 %p 늘었나 (끊기기 쉬운 시간이 늘었는지, 실제 망은 1.26%) · <b>신호 손실</b> = 옮기지 않고 기다리는 동안 우리가 있는 셀 신호가 실제 망이 쓰던 셀보다 평균 몇 dB 약했나 (기다린 대가)</p>
     <div class="tbl"><table><tr><th>구성</th><th>모델</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호</th><th class="num">신호 손실</th><th class="num">핸드오버 감소 범위</th><th class="c">통과</th></tr>{trs}</table></div>
     <p class="read">구성 B·C·D에 넣은 1·2단계 모델은 회차마다 설정 고르기 묶음 1위 (모든 조합 결과는 10절)</p>'''
     P.append(card("07", "3단계 주 실험: AI가 옮길지 말지를 잘 정하나", "모든 AI가 4기준 통과. DQN·SAC는 신호를 아끼고 PPO는 이동을 더 줄임. 예측을 넣고 빼도 차이 없음", body, color="var(--e3)"))
@@ -863,7 +863,7 @@ def build(D):
                 continue
             rr += (f'<tr><td>{ACTN[a]}</td><td>{lab}</td><td class="num">{v["ho_net"]:.0f}</td><td class="num">{red(v["ho_red"])}</td><td class="num">{red(v["pp_red"]) if v["pp_red"] == v["pp_red"] else "−"}</td>'
                    f'<td class="num">{f1(v["weak_delta_pp"])}%p</td><td class="num">{f1(v["rsrp_loss"])} dB</td></tr>')
-    body = f'''<p class="read"><b>약한 신호</b> = 신호가 −105 dBm 이하로 떨어져 있던 시간이 전체 시간 중 몇 %p 늘었나 (끊기기 쉬운 시간이 늘었는지) · <b>신호 손실</b> = 옮기지 않고 기다리는 동안 우리가 있는 셀 신호가 실제 망이 쓰던 셀보다 평균 몇 dB 약했나 (기다린 대가)</p><div class="tbl"><table><tr><th>이동수단</th><th>방법</th><th class="num">실제 망 핸드오버</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호</th><th class="num">신호 손실</th></tr>{rr}</table></div>
+    body = f'''<p class="read"><b>약한 신호</b> = 신호가 −105 dBm 이하였던 시간이 전체 시간 중 몇 %p 늘었나 (끊기기 쉬운 시간이 늘었는지, 실제 망은 1.26%) · <b>신호 손실</b> = 옮기지 않고 기다리는 동안 우리가 있는 셀 신호가 실제 망이 쓰던 셀보다 평균 몇 dB 약했나 (기다린 대가)</p><div class="tbl"><table><tr><th>이동수단</th><th>방법</th><th class="num">실제 망 핸드오버</th><th class="num">핸드오버</th><th class="num">핑퐁</th><th class="num">약한 신호</th><th class="num">신호 손실</th></tr>{rr}</table></div>
     <p class="read">AI는 구성 A, 반복 5회 합침 · 도보·정지는 판단 순간이 적어서 참고만</p>'''
     P.append(card("12", "이동수단별 결과", "차량·지하철 모두 같은 경향. 도보·정지는 기록이 적어 참고용", body))
 
