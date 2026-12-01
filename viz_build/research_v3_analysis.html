@@ -1,4 +1,6 @@
-<title>핸드오버 뒤 RSRP 하락의 정체</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3차 연구 분석 · 핸드오버 뒤 RSRP 하락과 모델 판단 (12/01)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -95,6 +97,14 @@ table.st th { color: var(--ink-2); font-weight: 500; font-size: .8rem; }
 .track { background: var(--grid); border-radius: 0 4px 4px 0; }
 table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 640px) { .hb { grid-template-columns: 130px 1fr 56px; } }
+.ib { display: inline-block; width: 70px; height: 10px; background: var(--grid); border-radius: 0 3px 3px 0; vertical-align: middle; margin-right: 6px; }
+.ib span { display: block; height: 100%; border-radius: 0 3px 3px 0; }
+.sb { display: grid; grid-template-columns: 190px 1fr; gap: 10px; align-items: center; margin: 8px 0; font-size: .86rem; }
+.sb .k small { display: block; color: var(--ink-2); font-size: .76rem; }
+.sb .bar { display: flex; height: 26px; gap: 2px; }
+.sb .bar span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: .75rem; font-family: var(--f-num); overflow: hidden; }
+.sb .bar span:first-child { border-radius: 4px 0 0 4px; } .sb .bar span:last-child { border-radius: 0 4px 4px 0; }
+@media (max-width: 640px) { .sb { grid-template-columns: 1fr; } }
 </style>
 
 <div class="wrap">
@@ -115,13 +125,14 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
 
   <nav class="toc" aria-label="목차">
     <a href="#p1">1부. 떨어져 보이는 현상 (그림 1~4)</a>
-    <a href="#p2">2부. 앱 v1.4로 다시 확인 (그림 5)</a>
+    <a href="#p2">2부. 앱 v1.4로 다시 확인 (그림 5, 5-1)</a>
     <a href="#p3">3부. 앱 값 vs 모뎀 값 (그림 6)</a>
     <a href="#p4">4부. 기지국 히스테리시스 (그림 7~8)</a>
     <a href="#p5">5부. 모델은 왜 그렇게 판단했나 (그림 9~13)</a>
     <a href="#p6">6부. 피드백 반영 현황</a>
     <a href="#p7">7부. 남은 이슈와 진행 순서</a>
     <a href="#p8">8부. 다시 돌린 결과 (미국 데이터 포함)</a>
+    <a href="#p9">9부. 조합별 결과 · 줄인 핸드오버는 불필요했나</a>
   </nav>
 
   <h2 class="part" id="p1">1부. 핸드오버 뒤 RSRP가 떨어져 보이는 현상<small>11/30 작성분. 12/01 v1.4 확인 결과는 2부에 덧붙임</small></h2>
@@ -170,6 +181,7 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
       <li>2초 안쪽이면 30%만 떨어져 보임. 8~10초면 63%</li>
       <li>원래 셀 변화 = 옮긴 직후 이웃 목록의 원래 셀 값(+2 dB 보정) − 직전 서빙 값</li>
       <li>10초 넘는 건 수집이 끊긴 구간이 섞여 있어 경향이 흐려짐</li>
+      <li>(12/01 추가) 막대 밑 n = 그 막대에 들어간 핸드오버 건수. 여섯 개 합이 1,894건. 이 문서의 다른 그림에 나오는 n도 같은 뜻(그 줄·막대에 들어간 건수)</li>
     </ul>
   </section>
 
@@ -237,6 +249,116 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
     </ul>
   </section>
 
+  <section class="fig">
+    <h2>그림 5-1. 앱 버전별로 셀 정보를 언제 읽고 언제 기록했나</h2>
+    <p class="cap">개념도. 핸드오버가 8.3초에 일어났다고 할 때, 리포트 그래프가 쓰는 "직전 값"이 언제 측정된 값인지</p>
+    <div class="legend">
+      <span><i class="ring" style="border:2px solid var(--new)"></i>셀 정보 읽기 (폰에 새로 요청)</span>
+      <span><i class="sw" style="background:var(--old)"></i>CSV 행 기록</span>
+      <span><i class="sw" style="background:var(--yel)"></i>그래프 직전 값 측정 ~ 핸드오버 사이</span>
+    </div>
+    <div class="chart">
+      <svg viewBox="0 0 820 300" role="img" aria-label="앱 버전별 셀 정보 읽기와 기록 시점">
+      <line x1="110.0" x2="110.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="110.0" y="282" text-anchor="middle" class="num">0초</text>
+      <line x1="166.0" x2="166.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="166.0" y="282" text-anchor="middle" class="num">1초</text>
+      <line x1="222.0" x2="222.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="222.0" y="282" text-anchor="middle" class="num">2초</text>
+      <line x1="278.0" x2="278.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="278.0" y="282" text-anchor="middle" class="num">3초</text>
+      <line x1="334.0" x2="334.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="334.0" y="282" text-anchor="middle" class="num">4초</text>
+      <line x1="390.0" x2="390.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="390.0" y="282" text-anchor="middle" class="num">5초</text>
+      <line x1="446.0" x2="446.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="446.0" y="282" text-anchor="middle" class="num">6초</text>
+      <line x1="502.0" x2="502.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="502.0" y="282" text-anchor="middle" class="num">7초</text>
+      <line x1="558.0" x2="558.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="558.0" y="282" text-anchor="middle" class="num">8초</text>
+      <line x1="614.0" x2="614.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="614.0" y="282" text-anchor="middle" class="num">9초</text>
+      <line x1="670.0" x2="670.0" y1="30" y2="262" stroke="var(--grid)"/>
+      <text x="670.0" y="282" text-anchor="middle" class="num">10초</text>
+      <line x1="574.8" x2="574.8" y1="18" y2="262" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="574.8" y="14" text-anchor="middle" class="t-ink">핸드오버</text>
+      <text x="12" y="58" class="t-ink" font-weight="700">v1.3</text>
+      <text x="12" y="74" font-size="11">10월 초까지</text>
+      <line x1="110.0" x2="670.0" y1="50" y2="50" stroke="var(--rule)"/>
+      <line x1="110.0" x2="670.0" y1="74" y2="74" stroke="var(--rule)"/>
+      <circle cx="110.0" cy="50" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="390.0" cy="50" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="670.0" cy="50" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <rect x="105.5" y="69" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="385.5" y="69" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="665.5" y="69" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="110.0" y="84" width="465.2" height="6" rx="3" fill="var(--yel)"/>
+      <text x="113.6" y="102" text-anchor="start" class="t-ink" font-size="11.5">직전 값 = 약 8초 전 측정 (중앙 7.2초)</text>
+      <text x="680.8" y="54" font-size="11">읽기 5초마다</text>
+      <text x="680.8" y="78" font-size="11">행엔 직전 읽기 결과</text>
+      <text x="12" y="134" class="t-ink" font-weight="700">v1.4</text>
+      <text x="12" y="150" font-size="11">10/16·10/25</text>
+      <line x1="110.0" x2="670.0" y1="126" y2="126" stroke="var(--rule)"/>
+      <line x1="110.0" x2="670.0" y1="150" y2="150" stroke="var(--rule)"/>
+      <circle cx="110.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="166.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="222.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="278.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="334.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="390.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="446.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="502.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="558.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="614.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="670.0" cy="126" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <rect x="105.5" y="145" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="385.5" y="145" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="665.5" y="145" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="334.0" y="160" width="241.2" height="6" rx="3" fill="var(--yel)"/>
+      <text x="337.6" y="178" text-anchor="start" class="t-ink" font-size="11.5">직전 값 = 약 4초 전 측정 (중앙 3.5초)</text>
+      <text x="680.8" y="130" font-size="11">읽기 1초마다</text>
+      <text x="680.8" y="154" font-size="11">기록은 5초마다</text>
+      <text x="12" y="210" class="t-ink" font-weight="700">v1.5</text>
+      <text x="12" y="226" font-size="11">다음 측정</text>
+      <line x1="110.0" x2="670.0" y1="202" y2="202" stroke="var(--rule)"/>
+      <line x1="110.0" x2="670.0" y1="226" y2="226" stroke="var(--rule)"/>
+      <circle cx="110.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="166.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="222.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="278.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="334.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="390.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="446.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="502.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="558.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="614.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <circle cx="670.0" cy="202" r="4.5" fill="var(--paper)" stroke="var(--new)" stroke-width="2"/>
+      <rect x="105.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="161.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="217.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="273.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="329.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="385.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="441.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="497.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="553.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="609.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="665.5" y="221" width="10" height="10" rx="2" fill="var(--old)"/>
+      <rect x="530.0" y="236" width="45.2" height="6" rx="3" fill="var(--yel)"/>
+      <text x="522.8" y="254" text-anchor="end" class="t-ink" font-size="11.5">1초 안</text>
+      <text x="680.8" y="206" font-size="11">읽기 1초마다</text>
+      <text x="680.8" y="230" font-size="11">기록 1초마다</text>
+      </svg>
+    </div>
+    <ul class="note">
+      <li>v1.4는 셀 정보를 1초마다 새로 읽었지만 CSV 행은 5초마다만 씀 → 행 하나하나는 1초 안쪽 값인데, 핸드오버 직전 행이 최대 5초 전이라 직전 값은 중앙 3.5초 전</li>
+      <li>v1.4에서 1초 버퍼 값이 따로 남은 건 핸드오버 행의 직전 이웃 목록(prev_neighbors_json, 약 1.5초 전)뿐. 원래 서빙 셀의 1초 값은 기록 안 됨</li>
+      <li>그래서 v1.4로 잰 세 세션(10/16 도보·지하철, 10/25 차량)도 그래프상 시차는 1초가 아니라 3~4초 → 2부 결과는 이 조건에서 나온 것</li>
+      <li>v1.5는 행 자체를 1초마다 써서 직전 값이 1초 안으로 들어옴 (원래 셀 값도 1초 전 행에 남음)</li>
+    </ul>
+  </section>
+
   <!-- ───────────── 3부 ───────────── -->
   <h2 class="part" id="p3">3부. 앱에서 보는 값과 모뎀이 망에 보내는 값은 다른가<small>교수님 피드백 2번: "기지국과는 물리 계층에서 오가는데 우리는 OS 넘어 앱 계층에서 보니까 그 차이 아닐까"</small></h2>
 
@@ -283,6 +405,7 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
   <!-- ───────────── 5부 ───────────── -->
   <h2 class="part" id="p5">5부. 모델은 왜 그렇게 판단했나<small>교수님 피드백 1번(대표 장면 따라가기)·4번(상황 나누기), 랩 토의(상황별로 결과가 잘 나오나)</small></h2>
   <p class="q"><b>읽는 법:</b> 모델 = 3차 연구 DQN(구성 A). 5분할 각 회차의 시험 세션에서 실제 망 핸드오버 1,987건마다 "모델은 그 셀에 언제·어떻게 갔나"를 봄. <b>30초 손해</b> = 핸드오버 뒤 30초 동안 (망이 붙은 셀 RSRP − 모델이 고른 셀 RSRP) 평균. 0이면 망과 같고, 클수록 모델 쪽이 약함</p>
+  <p class="q"><b>(12/01 추가) 왜 DQN 구성 A(예측기 안 붙인 것)로 봤나:</b> 예측기(10초 뒤 신호 예측·핑퐁 위험 예측)가 붙으면 "모델이 왜 그렇게 판단했나"에 예측기 오차가 섞임 → 판단 모델 자체의 행동만 보려고 가장 단순한 구성 A를 씁. 판단 모델 3개(DQN·PPO·SAC) 중 DQN은 주 실험에서 핸드오버 감소(36%)와 손해(0.47 dB)가 중간이라 대표로 고름. 설정은 주 실험과 같음(회차별로 고른 설정, 반복 0, 보정 +3 dB, 같은 주파수 안에서만 판단)</p>
 
   <section class="fig">
     <h2>그림 9. 망 핸드오버 1,987건, 모델은 이렇게 했음</h2>
@@ -471,6 +594,97 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
         <tr><td>①②④⑤⑨</td><td><span class="tag half">앱 v1.5 대기</span></td><td>1초 행·1초 속도 코드 수정, 빌드 통과. 시험 측정 필요</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <!-- ───────────── 9부 ───────────── -->
+  <h2 class="part" id="p9">9부. 조합별 결과 다시 보기: 모델이 줄인 핸드오버는 정말 불필요했나 (12/01)<small>주 실험 12개 조합을 한 표로 · 모델이 받은 목표 · 안 따라간 망 핸드오버를 나중에 보고 판정</small></h2>
+
+  <div class="say">
+    <h2>한 줄씩</h2>
+    <ol>
+      <li><b>모델이 안 따라간 망 핸드오버의 83~88%는 나중에 보니 불필요했던 것.</b> 망 핸드오버 전체로는 불필요한 게 55% → 모델이 아무거나 줄인 게 아니라 골라서 줄임</li>
+      <li><b>안 따라간 것 중 핑퐁은 약 25%.</b> 가장 많은 건 "잠깐 들른 셀"(망이 10초 안에 또 옮긴 셀) 약 42%</li>
+      <li><b>필요했던 핸드오버도 7~14%는 안 따라감 → 이게 신호 손해의 원인.</b> PPO는 핸드오버를 더 줄이는 대신 필요한 것도 더 많이 놓쳐서 손해가 큼</li>
+      <li><b>예측기를 붙여도(구성 B·C·D) 거의 안 바뀜.</b> 결과를 가르는 건 판단 모델 종류(PPO vs DQN·SAC)</li>
+    </ol>
+  </div>
+
+  <section class="fig">
+    <h2>조합이 뭐였나</h2>
+    <div class="box3">
+      <div><div class="h">판단 모델 3개</div>DQN · PPO · SAC. 매 결정마다 "지금 셀에 머묾 / 후보 셀로 옮김"을 고르는 강화학습 모델</div>
+      <div><div class="h">구성 4개 (입력에 뭘 더 주나)</div>A 예측 없음 · B 10초 뒤 신호 예측 · C 핑퐁 위험 예측 · D 둘 다</div>
+      <div><div class="h">평가</div>5분할(회차마다 시험 세션 따로) × 반복 5번 평균. 모두 실제 망이 한 핸드오버와 비교</div>
+    </div>
+  </section>
+
+  <section class="fig">
+    <h2>모델이 받은 목표 (벌점)</h2>
+    <table class="st">
+      <thead><tr><th>항목</th><th>벌점</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>핸드오버 1번</td><td class="n">1</td><td>옮길 때마다</td></tr>
+        <tr><td>핑퐁이면 추가</td><td class="n">+4</td><td>30초 안에 떠난 셀로 되돌아감 → 일반 핸드오버의 5배</td></tr>
+        <tr><td>강제 이동이면 추가</td><td class="n">+3</td><td>머물던 셀이 목록에서 사라져 어쩔 수 없이 옮김</td></tr>
+        <tr><td>약한 신호 시간 · 망보다 낮은 RSRP</td><td class="n">× λ</td><td>허용선(약한 신호 +0.2%p, RSRP 손해 1 dB)을 넘으면 λ가 자동으로 커짐</td></tr>
+      </tbody>
+    </table>
+    <ul class="note">
+      <li>DQN 구성 A 다섯 회차 모두 최종 모델에서 λ = 0 → 손해가 허용선 안이라 신호 벌점이 한 번도 안 켜짐</li>
+      <li>그래서 실제로는 "허용선 안에서 핸드오버 수를 줄여라(핑퐁은 5배)"라는 목표 하나로 학습한 셈</li>
+      <li>옮기면 벌점, 약한 셀에 몇 초 더 있는 건 벌점 0 → "늦게 따라감"(5부)이 생기는 가장 큰 이유. 여기에 결정이 5초마다(행 간격)만 가능해서 한 번 미루면 5초씩 늦어짐</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 15. 모델이 안 따라간 망 핸드오버, 나중에 보니 어떤 것이었나</h2>
+    <p class="cap">망 핸드오버마다 모델과 상관없이 세션 값으로 판정. 같은 시험 세션 1,987건 (반복 0 기준)</p>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--old)"></i>핑퐁: 망이 30초 안에 원래 셀로 되돌아감</span>
+      <span><i class="sw" style="background:var(--aqua)"></i>잠깐 들른 셀: 망이 10초 안에 또 다른 셀로 떠남</span>
+      <span><i class="sw" style="background:var(--yel)"></i>이득 작음: 옮긴 뒤 30초 동안 새 셀이 평균 3 dB 미만으로 셈</span>
+      <span><i class="sw" style="background:var(--new)"></i>필요: 새 셀이 30초 동안 분명히 셈, 또는 원래 셀이 사라짐</span>
+    </div>
+    <div class="sb"><div class="k">망 핸드오버 전체<small>1,987건 (기준)</small></div><div class="bar"><span title="핑퐁 326건 (16%)" style="width:16.41%;background:var(--old)">16%</span><span title="잠깐 들른 셀 523건 (26%)" style="width:26.32%;background:var(--aqua)">26%</span><span title="이득 작음 250건 (13%)" style="width:12.58%;background:var(--yel)">13%</span><span title="필요 888건 (45%)" style="width:44.69%;background:var(--new)">45%</span></div></div>
+    <div class="sb"><div class="k">DQN-A가 안 따라간 것<small>507건</small></div><div class="bar"><span title="핑퐁 140건 (28%)" style="width:27.61%;background:var(--old)">28%</span><span title="잠깐 들른 셀 214건 (42%)" style="width:42.21%;background:var(--aqua)">42%</span><span title="이득 작음 79건 (16%)" style="width:15.58%;background:var(--yel)">16%</span><span title="필요 74건 (15%)" style="width:14.60%;background:var(--new)">15%</span></div></div>
+    <div class="sb"><div class="k">PPO-A가 안 따라간 것<small>656건</small></div><div class="bar"><span title="핑퐁 165건 (25%)" style="width:25.15%;background:var(--old)">25%</span><span title="잠깐 들른 셀 267건 (41%)" style="width:40.70%;background:var(--aqua)">41%</span><span title="이득 작음 104건 (16%)" style="width:15.85%;background:var(--yel)">16%</span><span title="필요 120건 (18%)" style="width:18.29%;background:var(--new)">18%</span></div></div>
+    <div class="sb"><div class="k">SAC-A가 안 따라간 것<small>510건</small></div><div class="bar"><span title="핑퐁 126건 (25%)" style="width:24.71%;background:var(--old)">25%</span><span title="잠깐 들른 셀 236건 (46%)" style="width:46.27%;background:var(--aqua)">46%</span><span title="이득 작음 82건 (16%)" style="width:16.08%;background:var(--yel)">16%</span><span title="필요 66건 (13%)" style="width:12.94%;background:var(--new)">13%</span></div></div>
+    <ul class="note">
+      <li>앞의 세 가지(핑퐁·잠깐 들른 셀·이득 작음) = 불필요. 망 전체에선 55%가 불필요한데, 모델이 안 따라간 것 중에선 83~88% → 골라서 줄였음</li>
+      <li>핑퐁은 "가는 핸드오버"만 셈. 핑퐁 하나를 피하면 갔다 오는 2번을 아끼므로 줄어든 핸드오버 수 기준으로는 핑퐁 몫이 더 큼(약 40~48%)</li>
+      <li>"필요"를 안 따라간 것(DQN-A 74건)이 대부분 늦게 따라감·건너뜀으로 손해를 본 경우</li>
+      <li>"건너뜀"(5부)은 후보 셀이 사라진 게 아니라 모델이 머물던 원래 셀 A가 버티는 사이 망이 B를 잠깐 거쳐 C로 간 경우. 412건 중 53%는 A가 목록에서 사라져 강제로 C로, 37%는 모델이 스스로 C로</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 16. 조합별 결과 한눈에</h2>
+    <p class="cap">앞 세 칸은 주 실험(5분할 × 반복 5) 평균, 뒤 세 칸은 반복 0의 시험 세션에서 망 핸드오버별 판정. 노란 줄 = 5부 대표 장면에 쓴 조합</p>
+    <div class="chart">
+    <table class="st">
+      <thead><tr><th>모델 · 구성</th><th>핸드오버 감소</th><th>핑퐁 감소</th><th>RSRP 손해</th><th>안 따라간 것 중 불필요</th><th>그중 핑퐁</th><th>필요했던 것 중 안 따라감</th></tr></thead>
+      <tbody>
+        <tr style="background:var(--hl)"><td>DQN · A <small style="color:var(--ink-2)">예측 없음</small></td><td class="n">35%</td><td class="n">98%</td><td class="n">0.45 dB</td><td><div class="ib"><span style="width:85%;background:var(--new)"></span></div><span class="n">85%</span></td><td class="n">28%</td><td class="n">8%</td></tr>
+        <tr><td>DQN · B <small style="color:var(--ink-2)">+ 10초 뒤 신호 예측</small></td><td class="n">35%</td><td class="n">97%</td><td class="n">0.48 dB</td><td><div class="ib"><span style="width:84%;background:var(--new)"></span></div><span class="n">84%</span></td><td class="n">26%</td><td class="n">9%</td></tr>
+        <tr><td>DQN · C <small style="color:var(--ink-2)">+ 핑퐁 위험 예측</small></td><td class="n">34%</td><td class="n">97%</td><td class="n">0.43 dB</td><td><div class="ib"><span style="width:85%;background:var(--new)"></span></div><span class="n">85%</span></td><td class="n">25%</td><td class="n">9%</td></tr>
+        <tr><td>DQN · D <small style="color:var(--ink-2)">+ 둘 다</small></td><td class="n">35%</td><td class="n">97%</td><td class="n">0.44 dB</td><td><div class="ib"><span style="width:83%;background:var(--new)"></span></div><span class="n">83%</span></td><td class="n">26%</td><td class="n">10%</td></tr>
+        <tr><td>PPO · A <small style="color:var(--ink-2)">예측 없음</small></td><td class="n">42%</td><td class="n">98%</td><td class="n">0.74 dB</td><td><div class="ib"><span style="width:82%;background:var(--new)"></span></div><span class="n">82%</span></td><td class="n">25%</td><td class="n">14%</td></tr>
+        <tr><td>PPO · B <small style="color:var(--ink-2)">+ 10초 뒤 신호 예측</small></td><td class="n">42%</td><td class="n">99%</td><td class="n">0.63 dB</td><td><div class="ib"><span style="width:80%;background:var(--new)"></span></div><span class="n">80%</span></td><td class="n">24%</td><td class="n">14%</td></tr>
+        <tr><td>PPO · C <small style="color:var(--ink-2)">+ 핑퐁 위험 예측</small></td><td class="n">42%</td><td class="n">99%</td><td class="n">0.68 dB</td><td><div class="ib"><span style="width:86%;background:var(--new)"></span></div><span class="n">86%</span></td><td class="n">27%</td><td class="n">9%</td></tr>
+        <tr><td>PPO · D <small style="color:var(--ink-2)">+ 둘 다</small></td><td class="n">43%</td><td class="n">99%</td><td class="n">0.70 dB</td><td><div class="ib"><span style="width:84%;background:var(--new)"></span></div><span class="n">84%</span></td><td class="n">26%</td><td class="n">10%</td></tr>
+        <tr><td>SAC · A <small style="color:var(--ink-2)">예측 없음</small></td><td class="n">36%</td><td class="n">98%</td><td class="n">0.44 dB</td><td><div class="ib"><span style="width:87%;background:var(--new)"></span></div><span class="n">87%</span></td><td class="n">25%</td><td class="n">7%</td></tr>
+        <tr><td>SAC · B <small style="color:var(--ink-2)">+ 10초 뒤 신호 예측</small></td><td class="n">37%</td><td class="n">98%</td><td class="n">0.49 dB</td><td><div class="ib"><span style="width:84%;background:var(--new)"></span></div><span class="n">84%</span></td><td class="n">25%</td><td class="n">10%</td></tr>
+        <tr><td>SAC · C <small style="color:var(--ink-2)">+ 핑퐁 위험 예측</small></td><td class="n">35%</td><td class="n">98%</td><td class="n">0.42 dB</td><td><div class="ib"><span style="width:88%;background:var(--new)"></span></div><span class="n">88%</span></td><td class="n">28%</td><td class="n">7%</td></tr>
+        <tr><td>SAC · D <small style="color:var(--ink-2)">+ 둘 다</small></td><td class="n">36%</td><td class="n">98%</td><td class="n">0.50 dB</td><td><div class="ib"><span style="width:87%;background:var(--new)"></span></div><span class="n">87%</span></td><td class="n">26%</td><td class="n">8%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="note">
+      <li>DQN·SAC는 거의 같음: 핸드오버 34~37% 감소, 손해 0.4~0.5 dB, 필요한 것 놓침 7~10%</li>
+      <li>PPO는 핸드오버를 42%로 더 줄이지만 필요한 것도 9~14% 놓쳐서 손해 0.6~0.7 dB</li>
+      <li>구성(예측기 유무)에 따른 차이는 1~2%p 안쪽 → 지금 목표(핸드오버 수 줄이기)에선 예측기가 할 일이 별로 없음</li>
+      <li>다음 확인: 목표를 "신호 품질"로 바꿔도 핸드오버·핑퐁이 저절로 줄어드는지 (약 40분, 아직 안 돌림)</li>
+    </ul>
   </section>
 </div>
 <div id="tip" hidden></div>
