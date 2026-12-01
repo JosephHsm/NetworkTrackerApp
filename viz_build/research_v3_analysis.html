@@ -132,7 +132,7 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
     <a href="#p6">6부. 피드백 반영 현황</a>
     <a href="#p7">7부. 남은 이슈와 진행 순서</a>
     <a href="#p8">8부. 다시 돌린 결과 (미국 데이터 포함)</a>
-    <a href="#p9">9부. 조합별 결과 · 줄인 핸드오버는 불필요했나</a>
+    <a href="#p9">9부. 조합별 결과 · 모델이 줄인 핸드오버 중 부정적 핸드오버는</a>
   </nav>
 
   <h2 class="part" id="p1">1부. 핸드오버 뒤 RSRP가 떨어져 보이는 현상<small>11/30 작성분. 12/01 v1.4 확인 결과는 2부에 덧붙임</small></h2>
@@ -597,14 +597,14 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
   </section>
 
   <!-- ───────────── 9부 ───────────── -->
-  <h2 class="part" id="p9">9부. 조합별 결과 다시 보기: 모델이 줄인 핸드오버는 정말 불필요했나 (12/01)<small>주 실험 12개 조합을 한 표로 · 모델이 받은 목표 · 안 따라간 망 핸드오버를 나중에 보고 판정</small></h2>
+  <h2 class="part" id="p9">9부. 조합별 결과 다시 보기: 모델이 줄인 핸드오버는 부정적 핸드오버였나 (12/01)<small>주 실험 12개 조합을 한 표로 · 모델이 받은 목표 · 모델이 줄인 핸드오버를 기존 망 기준으로 판정</small></h2>
 
   <div class="say">
     <h2>한 줄씩</h2>
     <ol>
-      <li><b>모델이 안 따라간 망 핸드오버의 83~88%는 나중에 보니 불필요했던 것.</b> 망 핸드오버 전체로는 불필요한 게 55% → 모델이 아무거나 줄인 게 아니라 골라서 줄임</li>
-      <li><b>안 따라간 것 중 핑퐁은 약 25%.</b> 가장 많은 건 "잠깐 들른 셀"(망이 10초 안에 또 옮긴 셀) 약 42%</li>
-      <li><b>필요했던 핸드오버도 7~14%는 안 따라감 → 이게 신호 손해의 원인.</b> PPO는 핸드오버를 더 줄이는 대신 필요한 것도 더 많이 놓쳐서 손해가 큼</li>
+      <li><b>모델이 줄인 핸드오버의 83~88%는 기존 망에서 불필요했던 부정적 핸드오버.</b> 망 핸드오버 전체로는 부정적 핸드오버가 55% → 모델이 아무거나 줄인 게 아니라 골라서 줄임</li>
+      <li><b>줄인 핸드오버 중 핑퐁은 약 25%.</b> 가장 많은 건 "잠깐 들른 셀"(망이 10초 안에 또 옮긴 셀) 약 42%</li>
+      <li><b>꼭 필요했던 핸드오버도 7~14%는 줄여 버림 → 이게 신호 손해의 원인.</b> PPO는 핸드오버를 더 줄이는 대신 필요한 것도 더 많이 놓쳐서 손해가 큼</li>
       <li><b>예측기를 붙여도(구성 B·C·D) 거의 안 바뀜.</b> 결과를 가르는 건 판단 모델 종류(PPO vs DQN·SAC)</li>
     </ol>
   </div>
@@ -637,8 +637,8 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
   </section>
 
   <section class="fig">
-    <h2>그림 15. 모델이 안 따라간 망 핸드오버, 나중에 보니 어떤 것이었나</h2>
-    <p class="cap">망 핸드오버마다 모델과 상관없이 세션 값으로 판정. 같은 시험 세션 1,987건 (반복 0 기준)</p>
+    <h2>그림 15. 모델이 줄인 핸드오버, 기존 망에서 보면 어떤 핸드오버였나</h2>
+    <p class="cap">모델이 줄인 핸드오버 = 실제 망은 했는데 모델은 하지 않은 핸드오버(5부의 건너뜀·핑퐁 피함·기타). 부정적 핸드오버 = 기존 망에서 불필요했던 핸드오버(아래 핑퐁·잠깐 들른 셀·이득 작음). 판정은 망 핸드오버마다 모델과 상관없이 세션 값으로 함. 같은 시험 세션 1,987건 (반복 0 기준)</p>
     <div class="legend">
       <span><i class="sw" style="background:var(--old)"></i>핑퐁: 망이 30초 안에 원래 셀로 되돌아감</span>
       <span><i class="sw" style="background:var(--aqua)"></i>잠깐 들른 셀: 망이 10초 안에 또 다른 셀로 떠남</span>
@@ -646,13 +646,13 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
       <span><i class="sw" style="background:var(--new)"></i>필요: 새 셀이 30초 동안 분명히 셈, 또는 원래 셀이 사라짐</span>
     </div>
     <div class="sb"><div class="k">망 핸드오버 전체<small>1,987건 (기준)</small></div><div class="bar"><span title="핑퐁 326건 (16%)" style="width:16.41%;background:var(--old)">16%</span><span title="잠깐 들른 셀 523건 (26%)" style="width:26.32%;background:var(--aqua)">26%</span><span title="이득 작음 250건 (13%)" style="width:12.58%;background:var(--yel)">13%</span><span title="필요 888건 (45%)" style="width:44.69%;background:var(--new)">45%</span></div></div>
-    <div class="sb"><div class="k">DQN-A가 안 따라간 것<small>507건</small></div><div class="bar"><span title="핑퐁 140건 (28%)" style="width:27.61%;background:var(--old)">28%</span><span title="잠깐 들른 셀 214건 (42%)" style="width:42.21%;background:var(--aqua)">42%</span><span title="이득 작음 79건 (16%)" style="width:15.58%;background:var(--yel)">16%</span><span title="필요 74건 (15%)" style="width:14.60%;background:var(--new)">15%</span></div></div>
-    <div class="sb"><div class="k">PPO-A가 안 따라간 것<small>656건</small></div><div class="bar"><span title="핑퐁 165건 (25%)" style="width:25.15%;background:var(--old)">25%</span><span title="잠깐 들른 셀 267건 (41%)" style="width:40.70%;background:var(--aqua)">41%</span><span title="이득 작음 104건 (16%)" style="width:15.85%;background:var(--yel)">16%</span><span title="필요 120건 (18%)" style="width:18.29%;background:var(--new)">18%</span></div></div>
-    <div class="sb"><div class="k">SAC-A가 안 따라간 것<small>510건</small></div><div class="bar"><span title="핑퐁 126건 (25%)" style="width:24.71%;background:var(--old)">25%</span><span title="잠깐 들른 셀 236건 (46%)" style="width:46.27%;background:var(--aqua)">46%</span><span title="이득 작음 82건 (16%)" style="width:16.08%;background:var(--yel)">16%</span><span title="필요 66건 (13%)" style="width:12.94%;background:var(--new)">13%</span></div></div>
+    <div class="sb"><div class="k">DQN-A가 줄인 핸드오버<small>507건</small></div><div class="bar"><span title="핑퐁 140건 (28%)" style="width:27.61%;background:var(--old)">28%</span><span title="잠깐 들른 셀 214건 (42%)" style="width:42.21%;background:var(--aqua)">42%</span><span title="이득 작음 79건 (16%)" style="width:15.58%;background:var(--yel)">16%</span><span title="필요 74건 (15%)" style="width:14.60%;background:var(--new)">15%</span></div></div>
+    <div class="sb"><div class="k">PPO-A가 줄인 핸드오버<small>656건</small></div><div class="bar"><span title="핑퐁 165건 (25%)" style="width:25.15%;background:var(--old)">25%</span><span title="잠깐 들른 셀 267건 (41%)" style="width:40.70%;background:var(--aqua)">41%</span><span title="이득 작음 104건 (16%)" style="width:15.85%;background:var(--yel)">16%</span><span title="필요 120건 (18%)" style="width:18.29%;background:var(--new)">18%</span></div></div>
+    <div class="sb"><div class="k">SAC-A가 줄인 핸드오버<small>510건</small></div><div class="bar"><span title="핑퐁 126건 (25%)" style="width:24.71%;background:var(--old)">25%</span><span title="잠깐 들른 셀 236건 (46%)" style="width:46.27%;background:var(--aqua)">46%</span><span title="이득 작음 82건 (16%)" style="width:16.08%;background:var(--yel)">16%</span><span title="필요 66건 (13%)" style="width:12.94%;background:var(--new)">13%</span></div></div>
     <ul class="note">
-      <li>앞의 세 가지(핑퐁·잠깐 들른 셀·이득 작음) = 불필요. 망 전체에선 55%가 불필요한데, 모델이 안 따라간 것 중에선 83~88% → 골라서 줄였음</li>
+      <li>앞의 세 가지(핑퐁·잠깐 들른 셀·이득 작음) = 기존 망에서 불필요했던 부정적 핸드오버. 망 전체에선 55%가 부정적 핸드오버인데, 모델이 줄인 핸드오버 중에선 83~88% → 골라서 줄였음</li>
       <li>핑퐁은 "가는 핸드오버"만 셈. 핑퐁 하나를 피하면 갔다 오는 2번을 아끼므로 줄어든 핸드오버 수 기준으로는 핑퐁 몫이 더 큼(약 40~48%)</li>
-      <li>"필요"를 안 따라간 것(DQN-A 74건)이 대부분 늦게 따라감·건너뜀으로 손해를 본 경우</li>
+      <li>꼭 필요했던 핸드오버를 줄여 버린 것(DQN-A 74건)이 대부분 늦게 따라감·건너뜀으로 손해를 본 경우</li>
       <li>"건너뜀"(5부)은 후보 셀이 사라진 게 아니라 모델이 머물던 원래 셀 A가 버티는 사이 망이 B를 잠깐 거쳐 C로 간 경우. 412건 중 53%는 A가 목록에서 사라져 강제로 C로, 37%는 모델이 스스로 C로</li>
     </ul>
   </section>
@@ -662,7 +662,7 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
     <p class="cap">앞 세 칸은 주 실험(5분할 × 반복 5) 평균, 뒤 세 칸은 반복 0의 시험 세션에서 망 핸드오버별 판정. 노란 줄 = 5부 대표 장면에 쓴 조합</p>
     <div class="chart">
     <table class="st">
-      <thead><tr><th>모델 · 구성</th><th>핸드오버 감소</th><th>핑퐁 감소</th><th>RSRP 손해</th><th>안 따라간 것 중 불필요</th><th>그중 핑퐁</th><th>필요했던 것 중 안 따라감</th></tr></thead>
+      <thead><tr><th>모델 · 구성</th><th>핸드오버 감소</th><th>핑퐁 감소</th><th>RSRP 손해</th><th>줄인 핸드오버 중 부정적 핸드오버</th><th>그중 핑퐁</th><th>꼭 필요했던 핸드오버 중 줄인 것</th></tr></thead>
       <tbody>
         <tr style="background:var(--hl)"><td>DQN · A <small style="color:var(--ink-2)">예측 없음</small></td><td class="n">35%</td><td class="n">98%</td><td class="n">0.45 dB</td><td><div class="ib"><span style="width:85%;background:var(--new)"></span></div><span class="n">85%</span></td><td class="n">28%</td><td class="n">8%</td></tr>
         <tr><td>DQN · B <small style="color:var(--ink-2)">+ 10초 뒤 신호 예측</small></td><td class="n">35%</td><td class="n">97%</td><td class="n">0.48 dB</td><td><div class="ib"><span style="width:84%;background:var(--new)"></span></div><span class="n">84%</span></td><td class="n">26%</td><td class="n">9%</td></tr>
