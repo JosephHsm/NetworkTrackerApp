@@ -75,6 +75,7 @@ def bank(stage, name, k):
 def cfg_of(job):
     return E.EnvCfg(hold="G1", space=job.get("space", "S1"), pp_extra=job.get("pp_extra", E.PEN_PP),
                     sinr_pen=bool(job.get("sinr_pen", False)),
+                    reward=job.get("reward", "ho"),
                     a3_db=FREE_GATE if job.get("gate") == "free" else C.A3_DB)
 
 

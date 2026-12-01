@@ -19,7 +19,12 @@ from common import A3_DB, PP_S, WEAK, band_of
 
 GAMMA = 0.97                       # 초당 할인율 (반감기 약 23초)
 PEN_HO, PEN_PP, PEN_FORCED = 1.0, 4.0, 3.0
-TOT_KEYS = ("ho", "pp", "forced", "net", "policy", "decisions", "rows", "rsrp_sum",
+# 12/01 보상 실험: 부정적 핸드오버(기존 망에서 불필요했던 핸드오버) 판정 — diag_combo_analyze.hindsight와 같은 기준
+#   핑퐁(30초 안에 떠난 셀로 되돌아감) · 잠깐 들른 셀(10초 안에 또 다른 셀로) · 이득 작음(옮긴 뒤 30초 평균 새−원래 < 3 dB)
+NEG_STAY_S, NEG_GAIN_DB, NEG_WIN_S = 10.0, 3.0, 30.0
+PEN_NEG = 5.0                      # reward="neg"일 때 부정적 핸드오버 한 번의 벌점 (기존 핑퐁 1+4와 같은 크기)
+SIG_SCALE = 0.1                    # reward="signal": (망 서빙 − 내 셀) dB·초 × 0.1 을 비용으로 (부호 그대로: 망보다 좋으면 보상)
+TOT_KEYS = ("ho", "pp", "neg", "forced", "net", "policy", "decisions", "rows", "rsrp_sum",
             "w", "rsrp_w", "serv_w", "weak_w", "serv_weak_w", "rloss_w",
             "ws", "sinr_w", "serv_sinr_w", "sloss_w", "le0_w", "serv_le0_w", "ws_meas", "ws_est")
 
@@ -36,6 +41,7 @@ class EnvCfg:
     network: bool = False       # 실제 망 그대로 (기준선)
     pp_extra: float = PEN_PP    # 핑퐁 벌점 민감도 확인용 (2·8)
     sinr_pen: bool = False      # 3차: SINR 손실 벌점 (보조 실험에서만 켬)
+    reward: str = "ho"          # "ho" 기존(HO 1 + 핑퐁 4 + 강제 3) | "neg" 부정적 핸드오버만 벌점 | "signal" 신호 세기만
 
     def n_actions(self):
         return 3 if self.space == "S2" else 2
@@ -111,6 +117,15 @@ class Replay:
         st = {"last": None, "seen": -1e9}
         T = new_totals()
         pend, trans = None, []
+        hos = []                       # 이번 궤적의 핸드오버 기록 (부정적 판정용)
+
+        def flag(rec):
+            if rec["neg"]:
+                return
+            rec["neg"] = True
+            T["neg"] += 1
+            if cfg.reward == "neg" and rec["c"] is not None:
+                rec["c"][0] += rec["f"] * PEN_NEG      # 그 핸드오버를 만든 결정의 비용에 소급해서 더함
         if agent is not None and hasattr(agent, "reset"):
             agent.reset(sess)
         for i, r in enumerate(R):
@@ -154,9 +169,31 @@ class Replay:
                 T["ho"] += 1
                 T["pp"] += pp
                 T[kind] += 1
-                if pend is not None:
+                if pend is not None and cfg.reward == "ho":
                     pen = PEN_HO + cfg.pp_extra * pp + PEN_FORCED * (kind == "forced")
                     pend["c"][0] += g ** (t - pend["t0"]) * pen
+                # 부정적 핸드오버 판정 (보상 방식과 무관하게 셈)
+                if hos and t - hos[-1]["t"] <= NEG_STAY_S and new != hos[-1]["frm"]:
+                    flag(hos[-1])                                   # 직전에 들어온 셀을 10초 안에 또 떠남
+                if pp:
+                    back = next((h for h in reversed(hos) if h["frm"] == new and t - h["t"] < PP_S), None)
+                    if back is not None:
+                        flag(back)                                  # 그 셀을 떠났던 핸드오버가 핑퐁
+                rec = dict(t=t, frm=cur, to=new, neg=False,
+                           c=pend["c"] if pend is not None else None,
+                           f=g ** (t - pend["t0"]) if pend is not None else 0.0)
+                hos.append(rec)
+                gains, a_seen, n = [], 0, 0
+                for r2 in R[i:]:
+                    if r2.t - t > NEG_WIN_S:
+                        break
+                    n += 1
+                    if cur in r2.m:
+                        a_seen += 1
+                        if new in r2.m:
+                            gains.append(r2.m[new][0] - r2.m[cur][0])
+                if n and a_seen / n >= 0.5 and gains and np.mean(gains) < NEG_GAIN_DB:
+                    flag(rec)
                 left = [(cur, t)] + [(k, ts) for k, ts in left if t - ts < PP_S]
                 moves.append(t)
                 cur, t_enter = new, t
@@ -191,6 +228,8 @@ class Replay:
                         T["ws_meas" if meas else "ws_est"] += w
                     if pend is not None:
                         d = g ** (t - pend["t0"])
+                        if cfg.reward == "signal":
+                            pend["c"][0] += d * (serv - rs) * w * SIG_SCALE
                         pend["c"][1] += d * weak
                         pend["c"][2] += d * rl
                         pend["c"][3] += d * sl
@@ -251,8 +290,9 @@ def versus(T, B):
     """실제 망(B) 대비 지표. 손실·약전계는 같은 행에서 짝지어 비교한다."""
     w, ws = max(T["w"], 1e-9), max(T["ws"], 1e-9)
     return dict(
-        ho=T["ho"], pp=T["pp"], forced=T["forced"], decisions=T["decisions"],
+        ho=T["ho"], pp=T["pp"], neg=T["neg"], forced=T["forced"], decisions=T["decisions"],
         ho_red=1 - T["ho"] / max(B["ho"], 1), pp_red=1 - T["pp"] / max(B["pp"], 1),
+        neg_red=1 - T["neg"] / max(B["neg"], 1),
         weak_delta_pp=100 * (T["weak_w"] - T["serv_weak_w"]) / w,
         rsrp_loss=(T["serv_w"] - T["rsrp_w"]) / w,
         rsrp_loss_hinge=T["rloss_w"] / w,
@@ -286,7 +326,14 @@ def utility(T, B, pp_w=PEN_PP):
     return 1 - (T["ho"] + pp_w * T["pp"]) / max(base, 1)
 
 
-def score(T, B, space="S1", allow=ALLOW):
+def score(T, B, space="S1", allow=ALLOW, reward="ho"):
+    """검증 묶음에서 최선 시점 고르기. 보상 방식에 맞춰 효용을 바꾼다:
+    ho → HO+4×핑퐁 감소율 | neg → 부정적 핸드오버 감소율 | signal → 망 대비 평균 RSRP 이득"""
     v = versus(T, B)
-    v["_util"] = utility(T, B)
+    if reward == "neg":
+        v["_util"] = v["neg_red"]
+    elif reward == "signal":
+        v["_util"] = -v["rsrp_loss"]
+    else:
+        v["_util"] = utility(T, B)
     return objective(v, space, allow), v

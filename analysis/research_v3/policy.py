@@ -588,7 +588,7 @@ def train_policy(kind, spec, cfg, train_ss, val_ss, tabs, hp, seed, epochs=30, t
         if kind == "ppo":
             ag.update(lam, cfg.gamma)
         Tv = E.total(evaluate(ag, val_ss, cfg, tabs).values())
-        obj, v = E.score(Tv, Bv, cfg.space)
+        obj, v = E.score(Tv, Bv, cfg.space, reward=cfg.reward)
         hist.append(dict(ep=ep, lam=list(lam), obj=list(obj), ho_red=v["ho_red"], pp_red=v["pp_red"],
                          weak=v["weak_delta_pp"], rsrp=v["rsrp_loss"], sinr=v["sinr_loss"]))
         if better(obj, best):

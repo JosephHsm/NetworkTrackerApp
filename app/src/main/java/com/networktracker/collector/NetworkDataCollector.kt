@@ -67,6 +67,12 @@ class NetworkDataCollector(private val context: Context) {
     // 서빙셀이 아직 lastCellId인 가장 최근 목록 — 핸드오버 행의 prev_neighbors_json (1초 안쪽의 pre-HO 스냅샷)
     private var preHoCells: List<CellInfo>? = null
 
+    // ── v1.5 새 셀 정보가 올 때마다 행 쓰기 ──────────────────────────────────────
+    // 폰이 준 셀 목록 중 마지막으로 행에 쓴 것보다 나중에 측정된 것이 오면 서비스에 알린다(인자: 서빙 셀이 바뀌었나).
+    // 그래서 정기 1초 행 사이에 폰이 준 값도 버리지 않고 남는다. 같은 측정을 두 번 쓰지는 않는다.
+    @Volatile var onNewCellInfo: ((handover: Boolean) -> Unit)? = null
+    private var lastLoggedCellAtMs = Long.MIN_VALUE
+
     // 전체 Rx/Tx (Wi-Fi + 셀룰러)
     private var prevRxBytes       = TrafficStats.getTotalRxBytes()
     private var prevTxBytes       = TrafficStats.getTotalTxBytes()
@@ -320,7 +326,9 @@ class NetworkDataCollector(private val context: Context) {
         val at = measuredAtMs(cells) ?: return
         if (at < (measuredAtMs(freshCells) ?: Long.MIN_VALUE)) return   // 늦게 도착한 옛 응답
         freshCells = cells
-        if (lastCellId.isNotEmpty() && extractServingId(cells) == lastCellId) preHoCells = cells
+        val sid = extractServingId(cells)
+        if (lastCellId.isNotEmpty() && sid == lastCellId) preHoCells = cells
+        if (at > lastLoggedCellAtMs) onNewCellInfo?.invoke(sid.isNotEmpty() && lastCellId.isNotEmpty() && sid != lastCellId)
     }
 
     @RequiresApi(Build.VERSION_CODES.R)
@@ -430,6 +438,7 @@ class NetworkDataCollector(private val context: Context) {
         val cellInfoList: List<CellInfo>? =
             if ((measuredAtMs(bufferedCells) ?: Long.MIN_VALUE) > (measuredAtMs(cachedCells) ?: Long.MIN_VALUE))
                 bufferedCells else cachedCells
+        measuredAtMs(cellInfoList)?.let { if (it > lastLoggedCellAtMs) lastLoggedCellAtMs = it }
 
         // allCellInfo 데이터 신선도 — 클수록 stale (정상: <5000ms)
         // API 30+: timestampMillis(ms), API 29: getTimeStamp()(ns, deprecated)

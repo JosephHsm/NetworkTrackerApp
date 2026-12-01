@@ -31,6 +31,7 @@ class NetworkLoggingService : Service() {
         const val EXTRA_STATION_NAME = "station_name"
         const val DEFAULT_INTERVAL   = 1_000L   // v1.5: 1초마다 서빙·이웃 행 기록 (v1.4까지 5초)
         private const val CELL_REFRESH_MS = 1_000L   // 셀 정보 갱신 요청 간격 (v1.4 1초 버퍼)
+        private const val CELLINFO_MIN_GAP_MS = 200L // v1.5 새 셀 정보 행 사이 최소 간격
         private const val CHANNEL_ID = "nt_channel"
         private const val NOTIF_ID   = 1001
 
@@ -204,6 +205,16 @@ class NetworkLoggingService : Service() {
             }
         }
 
+        // v1.5: 폰이 새 셀 정보를 줄 때마다 행을 쓴다 (정기 1초 행과 별도). 서빙 셀이 바뀐 것이면 핸드오버 행.
+        // 콜백이 몰려도 행 사이는 최소 CELLINFO_MIN_GAP_MS — 같은 측정은 collector가 걸러서 두 번 오지 않는다.
+        collector.onNewCellInfo = { handover ->
+            val now = System.currentTimeMillis()
+            if (isRunning && now - lastCollectMs >= CELLINFO_MIN_GAP_MS) {
+                lastCollectMs = now
+                doCollect(if (handover) "handover" else "cellinfo")
+            }
+        }
+
         collector.refreshCellInfo()      // 첫 행 전에 한 번 받아 둔다
         handler.post(tick)
         handler.postDelayed(cellRefresh, CELL_REFRESH_MS)
@@ -218,6 +229,7 @@ class NetworkLoggingService : Service() {
         handler.removeCallbacks(tick)
         handler.removeCallbacks(cellRefresh)
         collector.onCellChangeDetected = null
+        collector.onNewCellInfo = null
         probe.onSpeedTestStart = null
         probe.onSpeedTestDone = null
         probe.stop()

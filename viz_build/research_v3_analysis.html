@@ -133,6 +133,7 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
     <a href="#p7">7부. 남은 이슈와 진행 순서</a>
     <a href="#p8">8부. 다시 돌린 결과 (미국 데이터 포함)</a>
     <a href="#p9">9부. 조합별 결과 · 모델이 줄인 핸드오버 중 부정적 핸드오버는</a>
+    <a href="#p10">10부. 보상 방식 비교 (신호만 · 부정적 핸드오버만)</a>
   </nav>
 
   <h2 class="part" id="p1">1부. 핸드오버 뒤 RSRP가 떨어져 보이는 현상<small>11/30 작성분. 12/01 v1.4 확인 결과는 2부에 덧붙임</small></h2>
@@ -684,6 +685,51 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
       <li>PPO는 핸드오버를 42%로 더 줄이지만 필요한 것도 9~14% 놓쳐서 손해 0.6~0.7 dB</li>
       <li>구성(예측기 유무)에 따른 차이는 1~2%p 안쪽 → 지금 목표(핸드오버 수 줄이기)에선 예측기가 할 일이 별로 없음</li>
       <li>다음 확인: 목표를 "신호 품질"로 바꿔도 핸드오버·핑퐁이 저절로 줄어드는지 (약 40분, 아직 안 돌림)</li>
+    </ul>
+  </section>
+
+  <!-- ───────────── 10부 ───────────── -->
+  <h2 class="part" id="p10">10부. 보상 방식을 바꿔 보면 (측정 전 최종 실험, 12/01)<small>핑퐁 벌점 대신 부정적 핸드오버에만 벌점 / 신호 세기만 좋게 → 핸드오버·핑퐁·부정적 핸드오버가 얼마나 줄었나</small></h2>
+
+  <div class="say">
+    <h2>한 줄씩</h2>
+    <ol>
+      <li><b>신호만 좋게 하라고 해도 핸드오버가 저절로 조금 줄어듦.</b> 핸드오버 −5%, 핑퐁 −22%, 부정적 핸드오버 −19%, 신호는 망보다 평균 0.3 dB 좋아짐 → 망이 한 핸드오버 일부는 신호 면에서도 손해였음</li>
+      <li><b>크게 줄이려면 핸드오버 벌점이 필요하고, 대가는 신호 손실.</b> 기존·부정적 방식은 핸드오버 36~46% 감소, 대신 망보다 0.4~1.0 dB 낮음</li>
+      <li><b>부정적 핸드오버에만 벌점을 줘도 기존보다 나을 게 없음.</b> 부정적 핸드오버 감소는 비슷(80~87% vs 75~86%), 손실은 허용선(1 dB)까지 커짐 → 기존 벌점으로도 부정적 핸드오버 대부분이 이미 걸러짐</li>
+    </ol>
+  </div>
+
+  <section class="fig">
+    <h2>그림 17. 보상 방식별 결과</h2>
+    <p class="cap">판단 모델 3개 × 구성 A × 5회차, 반복 0, 같은 시험 세션. 막대 = 실제 망 대비 줄어든 비율. 신호 허용선(평균 손실 1 dB, 약한 신호 +0.2%p)과 학습 설정은 셋 다 같음</p>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--neutral)"></i>핸드오버 감소</span>
+      <span><i class="sw" style="background:var(--old)"></i>핑퐁 감소</span>
+      <span><i class="sw" style="background:var(--aqua)"></i>부정적 핸드오버 감소</span>
+    </div>
+    <div class="chart">
+    <table class="st">
+      <thead><tr><th>보상 방식</th><th>모델</th><th>핸드오버</th><th>핑퐁</th><th>부정적 핸드오버</th><th>RSRP (망 대비 평균)</th></tr></thead>
+      <tbody>
+        <tr style="border-top:2px solid var(--rule)"><td rowspan="3"><b>기존</b><br><small style="color:var(--ink-2)">핸드오버 1 + 핑퐁 +4 + 강제 이동 +3</small></td><td>DQN</td><td><div class="ib"><span style="width:36%;background:var(--neutral)"></span></div><span class="n">36%</span></td><td><div class="ib"><span style="width:98%;background:var(--old)"></span></div><span class="n">98%</span></td><td><div class="ib"><span style="width:75%;background:var(--aqua)"></span></div><span class="n">75%</span></td><td class="n">0.47 dB 낮음</td></tr>
+        <tr><td>PPO</td><td><div class="ib"><span style="width:45%;background:var(--neutral)"></span></div><span class="n">45%</span></td><td><div class="ib"><span style="width:99%;background:var(--old)"></span></div><span class="n">99%</span></td><td><div class="ib"><span style="width:86%;background:var(--aqua)"></span></div><span class="n">86%</span></td><td class="n">0.85 dB 낮음</td></tr>
+        <tr><td>SAC</td><td><div class="ib"><span style="width:36%;background:var(--neutral)"></span></div><span class="n">36%</span></td><td><div class="ib"><span style="width:98%;background:var(--old)"></span></div><span class="n">98%</span></td><td><div class="ib"><span style="width:76%;background:var(--aqua)"></span></div><span class="n">76%</span></td><td class="n">0.42 dB 낮음</td></tr>
+        <tr style="border-top:2px solid var(--rule)"><td rowspan="3"><b>부정적 핸드오버만 벌점</b><br><small style="color:var(--ink-2)">부정적 핸드오버 5, 나머지 0</small></td><td>DQN</td><td><div class="ib"><span style="width:42%;background:var(--neutral)"></span></div><span class="n">42%</span></td><td><div class="ib"><span style="width:95%;background:var(--old)"></span></div><span class="n">95%</span></td><td><div class="ib"><span style="width:80%;background:var(--aqua)"></span></div><span class="n">80%</span></td><td class="n">0.87 dB 낮음</td></tr>
+        <tr><td>PPO</td><td><div class="ib"><span style="width:46%;background:var(--neutral)"></span></div><span class="n">46%</span></td><td><div class="ib"><span style="width:99%;background:var(--old)"></span></div><span class="n">99%</span></td><td><div class="ib"><span style="width:87%;background:var(--aqua)"></span></div><span class="n">87%</span></td><td class="n">0.99 dB 낮음</td></tr>
+        <tr><td>SAC</td><td><div class="ib"><span style="width:46%;background:var(--neutral)"></span></div><span class="n">46%</span></td><td><div class="ib"><span style="width:99%;background:var(--old)"></span></div><span class="n">99%</span></td><td><div class="ib"><span style="width:86%;background:var(--aqua)"></span></div><span class="n">86%</span></td><td class="n">1.02 dB 낮음</td></tr>
+        <tr style="border-top:2px solid var(--rule)"><td rowspan="3"><b>신호 세기만</b><br><small style="color:var(--ink-2)">핸드오버 벌점 없음, 망보다 신호 좋으면 보상</small></td><td>DQN</td><td><div class="ib"><span style="width:6%;background:var(--neutral)"></span></div><span class="n">6%</span></td><td><div class="ib"><span style="width:24%;background:var(--old)"></span></div><span class="n">24%</span></td><td><div class="ib"><span style="width:20%;background:var(--aqua)"></span></div><span class="n">20%</span></td><td class="n"><b>0.28 dB 높음</b></td></tr>
+        <tr><td>PPO</td><td><div class="ib"><span style="width:4%;background:var(--neutral)"></span></div><span class="n">4%</span></td><td><div class="ib"><span style="width:21%;background:var(--old)"></span></div><span class="n">21%</span></td><td><div class="ib"><span style="width:18%;background:var(--aqua)"></span></div><span class="n">18%</span></td><td class="n"><b>0.30 dB 높음</b></td></tr>
+        <tr><td>SAC</td><td><div class="ib"><span style="width:5%;background:var(--neutral)"></span></div><span class="n">5%</span></td><td><div class="ib"><span style="width:22%;background:var(--old)"></span></div><span class="n">22%</span></td><td><div class="ib"><span style="width:18%;background:var(--aqua)"></span></div><span class="n">18%</span></td><td class="n"><b>0.30 dB 높음</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="note">
+      <li>RSRP (망 대비 평균) = 평균 RSRP 손실: 시험 세션 전체 시간 동안 (망 서빙 셀 RSRP − 모델 셀 RSRP)의 시간 가중 평균, 회차 5개 평균. 부호 그대로라 약한 순간(+)과 센 순간(−)이 상쇄되고, 망과 같은 셀에 있는 시간은 0으로 들어감</li>
+      <li>부정적 핸드오버 판정은 9부와 같은 기준(핑퐁·잠깐 들른 셀·이득 작음). 모델 궤적에도 같은 기준을 적용해서 셈. 망 궤적에 적용하면 1,101건(9부 1,099건과 같음)</li>
+      <li>부정적 방식의 벌점은 그 핸드오버를 한 결정에 소급해서 줌(핑퐁·잠깐 들른 셀은 나중에야 알 수 있으므로)</li>
+      <li>학습 중 최선 시점 고르는 기준도 방식에 맞춤: 기존 = 핸드오버+4×핑퐁 감소, 부정적 = 부정적 핸드오버 감소, 신호 = 망 대비 평균 RSRP</li>
+      <li>한계: 반복 1번·구성 A만, 결정은 아직 5초 간격. 1초 측정 데이터가 오면 전 조합(모델 3 × 구성 4 × 보상 3)으로 다시 돌림</li>
     </ul>
   </section>
 </div>
