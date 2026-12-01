@@ -105,6 +105,13 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
 .sb .bar span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: .75rem; font-family: var(--f-num); overflow: hidden; }
 .sb .bar span:first-child { border-radius: 4px 0 0 4px; } .sb .bar span:last-child { border-radius: 0 4px 4px 0; }
 @media (max-width: 640px) { .sb { grid-template-columns: 1fr; } }
+.tg { display: inline-block; font-size: .76rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.tg.neg { background: var(--old); } .tg.ok { background: var(--new); }
+.steps td:first-child { font-family: var(--f-num); font-weight: 700; text-align: center; width: 36px; }
+.ex3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.ex3 > div { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; font-size: .85rem; }
+.ex3 .h { font-weight: 700; margin-bottom: 4px; }
+@media (max-width: 640px) { .ex3 { grid-template-columns: 1fr; } }
 </style>
 
 <div class="wrap">
@@ -730,6 +737,41 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
       <li>부정적 방식의 벌점은 그 핸드오버를 한 결정에 소급해서 줌(핑퐁·잠깐 들른 셀은 나중에야 알 수 있으므로)</li>
       <li>학습 중 최선 시점 고르는 기준도 방식에 맞춤: 기존 = 핸드오버+4×핑퐁 감소, 부정적 = 부정적 핸드오버 감소, 신호 = 망 대비 평균 RSRP</li>
       <li>한계: 반복 1번·구성 A만, 결정은 아직 5초 간격. 1초 측정 데이터가 오면 전 조합(모델 3 × 구성 4 × 보상 3)으로 다시 돌림</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 17-1. 부정적 핸드오버는 이렇게 판단함</h2>
+    <p class="cap">핸드오버 하나 = 셀 A에서 셀 B로 옮긴 것. 위에서부터 차례로 보고, 먼저 걸리는 칸에서 판정이 끝남. 신호가 절대적으로 나쁜지(예: −110 dBm)는 안 보고, "A에 그대로 있었을 때보다 나아졌나"만 봄</p>
+    <table class="st steps">
+      <thead><tr><th>순서</th><th>판정</th><th>기준</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>핑퐁 <span class="tg neg">부정적</span></td><td>30초 안에 A로 되돌아감</td><td>갔다가 바로 돌아옴</td></tr>
+        <tr><td>2</td><td>잠깐 들른 셀 <span class="tg neg">부정적</span></td><td>10초 안에 B에서 또 다른 셀(C)로 떠남</td><td>B를 거칠 필요가 없었음</td></tr>
+        <tr><td>3</td><td>원래 셀 사라짐 <span class="tg ok">필요</span></td><td>옮긴 뒤 30초 동안 A가 이웃 목록에 절반도 안 보임</td><td>안 옮겼으면 끊겼을 것</td></tr>
+        <tr><td>4</td><td>이득 작음 <span class="tg neg">부정적</span></td><td>옮긴 뒤 30초 동안 (B − A) RSRP 평균이 3 dB 미만</td><td>옮겨도 별로 나아지지 않음 (B가 더 약한 경우 포함)</td></tr>
+        <tr><td>5</td><td>그 밖 <span class="tg ok">필요</span></td><td>B가 30초 동안 평균 3 dB 이상 셈</td><td>옮긴 보람이 있었음</td></tr>
+      </tbody>
+    </table>
+    <div class="ex3">
+      <div><div class="h">예 1. B가 A보다 평균 5 dB 약함</div>(B − A) = −5 dB → 4번 <span class="tg neg">부정적</span><br><small style="color:var(--ink-2)">옮겼더니 오히려 나빠짐</small></div>
+      <div><div class="h">예 2. B가 A보다 평균 1 dB 셈</div>(B − A) = +1 dB → 4번 <span class="tg neg">부정적</span><br><small style="color:var(--ink-2)">조금 나아졌지만 옮길 만큼은 아님 (망 A3 기준도 3 dB 안팎)</small></div>
+      <div><div class="h">예 3. B가 A보다 평균 5 dB 셈</div>(B − A) = +5 dB → 5번 <span class="tg ok">필요</span><br><small style="color:var(--ink-2)">둘 다 약한 신호라도 상대적으로 나아졌으면 필요</small></div>
+    </div>
+    <ul class="note">
+      <li>A·B 값은 같은 순간끼리 비교: 옮긴 뒤에도 A는 이웃 목록에 남아 있으니 행마다 B(서빙 값)와 A(이웃 값 +3 dB 보정)를 짝지어 차이를 구함</li>
+      <li>9부 표(망 핸드오버 판정)와 10부 실험(모델 핸드오버 판정·벌점) 모두 이 기준 하나만 씀</li>
+    </ul>
+
+    <h2 style="margin-top:18px">"부정적 핸드오버만 벌점" 학습에서는</h2>
+    <p class="cap">같은 표를 모델이 스스로 한 핸드오버에 적용. 망 대신 모델 기준으로 읽으면 됨</p>
+    <div class="box3">
+      <div><div class="h">누구의 핸드오버를 보나</div>재생 중 모델이 한 핸드오버 전부. 스스로 옮긴 것, 원래 셀이 사라져 강제로 옮긴 것, 다른 주파수라 망을 따라간 것 모두. 1·2번도 "모델이 30초 안에 되돌아감 / 10초 안에 또 떠남"으로 봄</div>
+      <div><div class="h">벌점은 언제 붙나</div>핑퐁·잠깐 들른 셀은 모델이 다음에 어떻게 움직이는지 봐야 알 수 있음 → 판정되는 순간 그 핸드오버를 하게 만든 결정에 거슬러 올라가 벌점 5. 세션 하나를 다 돌린 뒤 학습하므로 학습 전에 다 붙음</div>
+      <div><div class="h">미래 값은 어디에 쓰나</div>4번 "이득 작음"은 옮긴 뒤 30초 기록으로 판정 → 벌점 계산에만 쓰고, 모델 입력에는 안 넣음. 그래서 모델은 지금 보이는 값으로 "옮겨 봐야 별로일 상황"을 미리 알아채도록 배움</div>
+    </div>
+    <ul class="note">
+      <li>확인: 같은 코드로 망의 궤적을 돌리면 부정적 핸드오버 1,101건 → 9부 판정 1,099건과 거의 같음</li>
     </ul>
   </section>
 </div>
