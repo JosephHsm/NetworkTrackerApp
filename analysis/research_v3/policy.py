@@ -71,6 +71,12 @@ def _n(x, a, b, fill=0.0):
     return fill if x is None or (isinstance(x, float) and math.isnan(x)) else (x - a) / b
 
 
+# 12/01 이슈 ⑥: 입력 빼기 실험. RV3_DROP="other_band,act,speed"처럼 주면 해당 칸을 0으로 지운다(차원은 그대로).
+# 기본(빈 값)이면 아무것도 안 바뀐다.
+DROP_GROUPS = {"other_band": range(11, 23), "act": range(28, 32), "speed": range(32, 34), "band": range(8, 11)}
+DROP_IDX = sorted({i for g in filter(None, __import__("os").environ.get("RV3_DROP", "").split(",")) for i in DROP_GROUPS[g]})
+
+
 def obs_vector(c, risk=None, signal=None, seq=False):
     r = c.row
     cv, bv = c.cur_val, c.b_val
@@ -100,6 +106,8 @@ def obs_vector(c, risk=None, signal=None, seq=False):
         m_now = c.margin if (bv is not None and math.isfinite(c.margin)) else 0.0
         o += [d_cur / 10, d_cand / 10, (m_now + d_cand - d_cur) / 10]
     o = np.array(o, np.float32)
+    if DROP_IDX:
+        o[DROP_IDX] = 0.0
     if seq:
         _, q = F.decision_features(c.sess, c.i, c.cur, c.b, None, c.sinr_row)
         o = np.concatenate([o, q.ravel()])

@@ -1,0 +1,423 @@
+{
+ "joint_total": {
+  "ho_net": 1987.0,
+  "pp_net": 353.0,
+  "ho": 1268.0,
+  "pp": 7.0,
+  "forced": 463.0,
+  "ho_red": 0.362,
+  "pp_red": 0.98,
+  "weak": 0.058,
+  "loss": 0.471,
+  "util": 0.619
+ },
+ "a3_total": {
+  "ho_net": 1987.0,
+  "pp_net": 353.0,
+  "ho": 1901.0,
+  "pp": 278.0,
+  "forced": 317.0,
+  "ho_red": 0.043,
+  "pp_red": 0.212,
+  "weak": -0.236,
+  "loss": -0.302,
+  "util": 0.114
+ },
+ "joint_by_act": {
+  "car": {
+   "ho_net": 1109.0,
+   "pp_net": 232.0,
+   "ho": 653.0,
+   "pp": 7.0,
+   "forced": 255.0,
+   "ho_red": 0.411,
+   "pp_red": 0.97,
+   "weak": 0.068,
+   "loss": 0.464,
+   "util": 0.666
+  },
+  "subway": {
+   "ho_net": 816.0,
+   "pp_net": 105.0,
+   "ho": 583.0,
+   "pp": 0.0,
+   "forced": 189.0,
+   "ho_red": 0.286,
+   "pp_red": 1.0,
+   "weak": 0.064,
+   "loss": 0.601,
+   "util": 0.528
+  },
+  "walking": {
+   "ho_net": 52.0,
+   "pp_net": 13.0,
+   "ho": 32.0,
+   "pp": 0.0,
+   "forced": 19.0,
+   "ho_red": 0.385,
+   "pp_red": 1.0,
+   "weak": 0.0,
+   "loss": 0.837,
+   "util": 0.692
+  },
+  "home": {
+   "ho_net": 10.0,
+   "pp_net": 3.0,
+   "ho": 0.0,
+   "pp": 0.0,
+   "forced": 0.0,
+   "ho_red": 1.0,
+   "pp_red": 1.0,
+   "weak": 0.0,
+   "loss": -0.094,
+   "util": 1.0
+  }
+ },
+ "separate_vs_joint": {
+  "car": {
+   "sep": {
+    "ho_net": 1109.0,
+    "pp_net": 232.0,
+    "ho": 642.0,
+    "pp": 7.0,
+    "forced": 280.0,
+    "ho_red": 0.421,
+    "pp_red": 0.97,
+    "weak": 0.179,
+    "loss": 0.505,
+    "util": 0.671
+   },
+   "joint_same_sessions": {
+    "ho_net": 1109.0,
+    "pp_net": 232.0,
+    "ho": 653.0,
+    "pp": 7.0,
+    "forced": 255.0,
+    "ho_red": 0.411,
+    "pp_red": 0.97,
+    "weak": 0.068,
+    "loss": 0.464,
+    "util": 0.666
+   },
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "val_is_train": []
+  },
+  "subway": {
+   "sep": {
+    "ho_net": 816.0,
+    "pp_net": 105.0,
+    "ho": 559.0,
+    "pp": 2.0,
+    "forced": 217.0,
+    "ho_red": 0.315,
+    "pp_red": 0.981,
+    "weak": -0.033,
+    "loss": 0.786,
+    "util": 0.541
+   },
+   "joint_same_sessions": {
+    "ho_net": 816.0,
+    "pp_net": 105.0,
+    "ho": 583.0,
+    "pp": 0.0,
+    "forced": 189.0,
+    "ho_red": 0.286,
+    "pp_red": 1.0,
+    "weak": 0.064,
+    "loss": 0.601,
+    "util": 0.528
+   },
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "val_is_train": []
+  },
+  "walking": {
+   "sep": {
+    "ho_net": 52.0,
+    "pp_net": 13.0,
+    "ho": 25.0,
+    "pp": 0.0,
+    "forced": 21.0,
+    "ho_red": 0.519,
+    "pp_red": 1.0,
+    "weak": 0.0,
+    "loss": 0.97,
+    "util": 0.76
+   },
+   "joint_same_sessions": {
+    "ho_net": 52.0,
+    "pp_net": 13.0,
+    "ho": 32.0,
+    "pp": 0.0,
+    "forced": 19.0,
+    "ho_red": 0.385,
+    "pp_red": 1.0,
+    "weak": 0.0,
+    "loss": 0.837,
+    "util": 0.692
+   },
+   "folds": [
+    0,
+    1,
+    2
+   ],
+   "val_is_train": [
+    2
+   ]
+  }
+ },
+ "by_class": {
+  "1 쉬움: 목표가 분명히 셈": {
+   "n": 19,
+   "followed": 0.474,
+   "skipped": 0.526,
+   "how": {
+    "policy": 6,
+    "skip": 10,
+    "forced": 3
+   },
+   "loss30_med": 0.62,
+   "loss30_mean": 0.88
+  },
+  "2 비슷한 세기": {
+   "n": 15,
+   "followed": 0.333,
+   "skipped": 0.667,
+   "how": {
+    "policy": 3,
+    "skip": 10,
+    "forced": 2
+   },
+   "loss30_med": 0.0,
+   "loss30_mean": 0.21
+  },
+  "3 약한 셀로 이동": {
+   "n": 6,
+   "followed": 0.5,
+   "skipped": 0.5,
+   "how": {
+    "forced": 3,
+    "skip": 3
+   },
+   "loss30_med": 0.45,
+   "loss30_mean": 0.63
+  },
+  "4 핑퐁": {
+   "n": 61,
+   "followed": 0.311,
+   "skipped": 0.689,
+   "how": {
+    "policy": 9,
+    "skip": 42,
+    "forced": 10
+   },
+   "loss30_med": 0.33,
+   "loss30_mean": 0.43
+  },
+  "5 판독 어려움: 목표가 직전 이웃 목록에 없음": {
+   "n": 4,
+   "followed": 0.25,
+   "skipped": 0.75,
+   "how": {
+    "policy": 1,
+    "skip": 3
+   },
+   "loss30_med": 0.06,
+   "loss30_mean": 0.01
+  },
+  "5 판독 어려움: 직전 값 오래됨": {
+   "n": 1789,
+   "followed": 0.505,
+   "skipped": 0.495,
+   "how": {
+    "forced": 354,
+    "skip": 885,
+    "policy": 550
+   },
+   "loss30_med": 0.5,
+   "loss30_mean": 0.8
+  },
+  "6 주파수 간": {
+   "n": 93,
+   "followed": 1.0,
+   "skipped": 0.0,
+   "how": {
+    "net": 93
+   },
+   "loss30_med": 0.0,
+   "loss30_mean": 0.15
+  }
+ },
+ "by_class_post": {
+  "비슷한 세기": {
+   "n": 482,
+   "followed": 0.4,
+   "how": {
+    "forced": 79,
+    "policy": 114,
+    "skip": 289
+   },
+   "loss30_mean": 0.7
+  },
+  "새 셀이 분명히 셈": {
+   "n": 674,
+   "followed": 0.69,
+   "how": {
+    "policy": 358,
+    "skip": 209,
+    "forced": 107
+   },
+   "loss30_mean": 1.27
+  },
+  "새 셀이 약함": {
+   "n": 100,
+   "followed": 0.39,
+   "how": {
+    "forced": 22,
+    "skip": 61,
+    "policy": 17
+   },
+   "loss30_mean": -0.42
+  },
+  "원래 셀 사라짐": {
+   "n": 125,
+   "followed": 0.904,
+   "how": {
+    "forced": 106,
+    "policy": 7,
+    "skip": 12
+   },
+   "loss30_mean": 0.45
+  },
+  "주파수 간": {
+   "n": 93,
+   "followed": 1.0,
+   "how": {
+    "net": 93
+   },
+   "loss30_mean": 0.15
+  },
+  "핑퐁": {
+   "n": 513,
+   "followed": 0.255,
+   "how": {
+    "skip": 382,
+    "forced": 58,
+    "policy": 73
+   },
+   "loss30_mean": 0.53
+  }
+ },
+ "by_act_follow": {
+  "car": 0.436,
+  "home": 0.0,
+  "subway": 0.659,
+  "walking": 0.25
+ },
+ "decisions_n": 2413,
+ "move_rate": 0.295,
+ "tree": {
+  "2": {
+   "fidelity": 0.762,
+   "text": "|--- margin <= 6.50\n|   |--- cur_rsrq <= -16.50\n|   |   |--- weights: [382.00, 166.00] class: 0\n|   |--- cur_rsrq >  -16.50\n|   |   |--- weights: [902.00, 116.00] class: 0\n|--- margin >  6.50\n|   |--- cur_rsrq <= -15.50\n|   |   |--- weights: [241.00, 378.00] class: 1\n|   |--- cur_rsrq >  -15.50\n|   |   |--- weights: [176.00, 52.00] class: 0\n"
+  },
+  "3": {
+   "fidelity": 0.762,
+   "text": "|--- margin <= 6.50\n|   |--- cur_rsrq <= -16.50\n|   |   |--- age <= 4.86\n|   |   |   |--- weights: [291.00, 83.00] class: 0\n|   |   |--- age >  4.86\n|   |   |   |--- weights: [91.00, 83.00] class: 0\n|   |--- cur_rsrq >  -16.50\n|   |   |--- cur_rsrq <= -14.50\n|   |   |   |--- weights: [345.00, 75.00] class: 0\n|   |   |--- cur_rsrq >  -14.50\n|   |   |   |--- weights: [557.00, 41.00] class: 0\n|--- margin >  6.50\n|   |--- cur_rsrq <= -15.50\n|   |   |--- margin <= 11.50\n|   |   |   |--- weights: [210.00, 243.00] class: 1\n|   |   |--- margin >  11.50\n|   |   |   |--- weights: [31.00, 135.00] class: 1\n|   |--- cur_rsrq >  -15.50\n|   |   |--- margin <= 10.50\n|   |   |   |--- weights: [146.00, 27.00] class: 0\n|   |   |--- margin >  10.50\n|   |   |   |--- weights: [30.00, 25.00] class: 0\n"
+  },
+  "4": {
+   "fidelity": 0.786,
+   "text": "|--- margin <= 6.50\n|   |--- cur_rsrq <= -16.50\n|   |   |--- age <= 4.86\n|   |   |   |--- speed <= -0.50\n|   |   |   |   |--- weights: [55.00, 40.00] class: 0\n|   |   |   |--- speed >  -0.50\n|   |   |   |   |--- weights: [236.00, 43.00] class: 0\n|   |   |--- age >  4.86\n|   |   |   |--- cur_rsrp <= -89.50\n|   |   |   |   |--- weights: [24.00, 46.00] class: 1\n|   |   |   |--- cur_rsrp >  -89.50\n|   |   |   |   |--- weights: [67.00, 37.00] class: 0\n|   |--- cur_rsrq >  -16.50\n|   |   |--- cur_rsrq <= -14.50\n|   |   |   |--- age <= 1.81\n|   |   |   |   |--- weights: [185.00, 20.00] class: 0\n|   |   |   |--- age >  1.81\n|   |   |   |   |--- weights: [160.00, 55.00] class: 0\n|   |   |--- cur_rsrq >  -14.50\n|   |   |   |--- cur_rsrp <= -94.50\n|   |   |   |   |--- weights: [77.00, 18.00] class: 0\n|   |   |   |--- cur_rsrp >  -94.50\n|   |   |   |   |--- weights: [480.00, 23.00] class: 0\n|--- margin >  6.50\n|   |--- cur_rsrq <= -15.50\n|   |   |--- margin <= 11.50\n|   |   |   |--- age <= 2.60\n|   |   |   |   |--- weights: [144.00, 107.00] class: 0\n|   |   |   |--- age >  2.60\n|   |   |   |   |--- weights: [66.00, 136.00] class: 1\n|   |   |--- margin >  11.50\n|   |   |   |--- speed <= 0.34\n|   |   |   |   |--- weights: [13.00, 95.00] class: 1\n|   |   |   |--- speed >  0.34\n|   |   |   |   |--- weights: [18.00, 40.00] class: 1\n|   |--- cur_rsrq >  -15.50\n|   |   |--- margin <= 10.50\n|   |   |   |--- age <= 3.44\n|   |   |   |   |--- weights: [116.00, 12.00] class: 0\n|   |   |   |--- age >  3.44\n|   |   |   |   |--- weights: [30.00, 15.00] class: 0\n|   |   |--- margin >  10.50\n|   |   |   |--- weights: [30.00, 25.00] class: 0\n"
+  }
+ },
+ "tree_importance": {
+  "margin": 0.503,
+  "cur_rsrq": 0.28,
+  "age": 0.133,
+  "speed": 0.045,
+  "cur_rsrp": 0.038
+ },
+ "move_by_margin": {
+  "3~5": {
+   "n": 978,
+   "move": 0.14,
+   "recent_move": 0.0,
+   "other_move": 0.145
+  },
+  "5~7": {
+   "n": 588,
+   "move": 0.247,
+   "recent_move": 0.0,
+   "other_move": 0.259
+  },
+  "7~10": {
+   "n": 480,
+   "move": 0.394,
+   "recent_move": 0.0,
+   "other_move": 0.403
+  },
+  "10~15": {
+   "n": 258,
+   "move": 0.581,
+   "recent_move": 0.0,
+   "other_move": 0.602
+  },
+  "15~99": {
+   "n": 109,
+   "move": 0.835,
+   "recent_move": 0.0,
+   "other_move": 0.858
+  }
+ },
+ "move_by_dwell": {
+  "0~5s": {
+   "n": 158,
+   "move": 0.177
+  },
+  "5~10s": {
+   "n": 320,
+   "move": 0.209
+  },
+  "10~20s": {
+   "n": 643,
+   "move": 0.372
+  },
+  "20~40s": {
+   "n": 447,
+   "move": 0.349
+  },
+  "40~1e+09s": {
+   "n": 845,
+   "move": 0.263
+  }
+ },
+ "move_by_act": {
+  "car": {
+   "n": 1289,
+   "move": 0.257
+  },
+  "home": {
+   "n": 47,
+   "move": 0.0
+  },
+  "subway": {
+   "n": 976,
+   "move": 0.379
+  },
+  "walking": {
+   "n": 101,
+   "move": 0.109
+  }
+ }
+}

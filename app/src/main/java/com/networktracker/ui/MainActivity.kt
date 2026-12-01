@@ -19,6 +19,11 @@ import com.networktracker.service.NetworkLoggingService
 
 class MainActivity : AppCompatActivity() {
 
+    companion object {
+        /** 속도 선택지 중 "1초마다 (연속)" 표시값 — 실제로는 EXTRA_SPEED_1S로 넘긴다. */
+        private const val SPEED_1S = 1_000L
+    }
+
     private lateinit var btnStartStop: Button
     private lateinit var tvStatus: TextView
     private lateinit var tvLiveStats: TextView
@@ -49,6 +54,7 @@ class MainActivity : AppCompatActivity() {
 
     // 수집 주기 옵션 (표시명 → ms)
     private val intervalOptions = listOf(
+        "1초"  to 1_000L,     // v1.5 기본
         "2초"  to 2_000L,
         "5초"  to 5_000L,
         "10초" to 10_000L
@@ -56,6 +62,7 @@ class MainActivity : AppCompatActivity() {
 
     // 속도 측정 간격 옵션 (표시명 → ms)
     private val speedTestOptions = listOf(
+        "1초마다 (연속, 시간당 수십 GB)" to SPEED_1S,   // v1.5 기본: 다운로드를 계속 흘리며 매 행 1초 속도
         "30초마다" to 30_000L,
         "60초마다" to 60_000L,
         "2분마다"  to 120_000L
@@ -106,13 +113,13 @@ class MainActivity : AppCompatActivity() {
             android.R.layout.simple_spinner_dropdown_item,
             intervalOptions.map { it.first }
         )
-        spinnerInterval.setSelection(1)   // 기본 5초
+        spinnerInterval.setSelection(0)   // 기본 1초 (v1.5)
         spinnerSpeedTest.adapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_dropdown_item,
             speedTestOptions.map { it.first }
         )
-        spinnerSpeedTest.setSelection(1)  // 기본 60초
+        spinnerSpeedTest.setSelection(0)  // 기본 1초 연속 (v1.5)
 
         csvLogger = CsvLogger(this)
 
@@ -271,10 +278,11 @@ class MainActivity : AppCompatActivity() {
             putExtra(NetworkLoggingService.EXTRA_ACTIVITY_TAG, tag)
             putExtra(NetworkLoggingService.EXTRA_PROBE_DL,     switchProbeDl.isChecked)
             putExtra(NetworkLoggingService.EXTRA_PROBE_UL,     switchProbeUl.isChecked)
-            putExtra(NetworkLoggingService.EXTRA_SPEEDTEST_MS,
-                if (switchSpeedTest.isChecked)
-                    speedTestOptions.getOrNull(spinnerSpeedTest.selectedItemPosition)?.second ?: 60_000L
-                else 0L)
+            val stMs = if (switchSpeedTest.isChecked)
+                speedTestOptions.getOrNull(spinnerSpeedTest.selectedItemPosition)?.second ?: SPEED_1S
+            else 0L
+            putExtra(NetworkLoggingService.EXTRA_SPEED_1S,     stMs == SPEED_1S)
+            putExtra(NetworkLoggingService.EXTRA_SPEEDTEST_MS, if (stMs == SPEED_1S) 0L else stMs)
         }
         startForegroundService(intent)
     }

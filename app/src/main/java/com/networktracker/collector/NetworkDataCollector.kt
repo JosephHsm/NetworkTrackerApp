@@ -49,6 +49,8 @@ class NetworkDataCollector(private val context: Context) {
     @Volatile var externalRttMs: Int? = null
     @Volatile var externalDlMbps: Double? = null
     @Volatile var externalUlMbps: Double? = null
+    /** v1.5 1초 연속 속도 — 직전 1초 동안 페이싱 없이 받은 양 (Mbps). 매 행 그대로 기록한다. */
+    @Volatile var externalSpeed1sMbps: Double? = null
     // 속도 측정 결과 — "speedtest" 행 한 번에만 실린다. collect() 1회 소비 후 클리어
     @Volatile var pendingSpeedTest: ActiveProbe.SpeedTestResult? = null
     // 수동 역 태그 앵커 — collect() 1회 소비 후 클리어
@@ -641,7 +643,8 @@ class NetworkDataCollector(private val context: Context) {
             speedtestBytes      = st?.bytes,
             speedtestMs         = st?.durationMs,
             speedtestTtfbMs     = st?.ttfbMs,
-            speedtestReason     = st?.reason ?: ""
+            speedtestReason     = st?.reason ?: "",
+            speed1sMbps         = externalSpeed1sMbps
         )
     }
 

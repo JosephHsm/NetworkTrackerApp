@@ -1,0 +1,221 @@
+{
+ "n_runs": 1064,
+ "n_ho": 3579,
+ "config": {
+  "AT&T": {
+   "A3 offset 3.0 / hys 1.0 / TTT 80 ms": 5501,
+   "A3 offset 3.0 / hys 1.0 / TTT 320 ms": 1828,
+   "A5 offset nan / hys 0.0 / TTT 320 ms": 1594,
+   "A5 offset nan / hys 2.0 / TTT 40 ms": 979,
+   "A3 offset 15.0 / hys 15.0 / TTT 5120 ms": 949,
+   "A3 offset 5.0 / hys 1.0 / TTT 640 ms": 829
+  },
+  "T-Mobile": {
+   "A5 offset nan / hys 1.0 / TTT 320 ms": 9437,
+   "A3 offset 5.0 / hys 1.0 / TTT 640 ms": 1772,
+   "A3 offset 4.0 / hys 1.0 / TTT 320 ms": 1636,
+   "A5 offset nan / hys 1.0 / TTT 640 ms": 1093,
+   "A3 offset 15.0 / hys 15.0 / TTT 640 ms": 884,
+   "A5 offset nan / hys 2.0 / TTT 640 ms": 709
+  },
+  "Verizon": {
+   "A3 offset 3.0 / hys 1.0 / TTT 256 ms": 2497,
+   "A3 offset 3.0 / hys 1.0 / TTT 320 ms": 1269,
+   "A5 offset nan / hys 2.0 / TTT 128 ms": 1170,
+   "A5 offset nan / hys 15.0 / TTT 5120 ms": 844,
+   "A3 offset 3.0 / hys 3.0 / TTT 40 ms": 452,
+   "A5 offset nan / hys 2.0 / TTT 40 ms": 299
+  }
+ },
+ "ho_margin": {
+  "AT&T 다른 주파수 A3": {
+   "n": 73,
+   "med": 12.0,
+   "weaker": 0.027,
+   "weaker3": 0.027,
+   "offset": [
+    5.0
+   ],
+   "hys": [
+    1.0
+   ]
+  },
+  "AT&T 다른 주파수 A5": {
+   "n": 33,
+   "med": -8.0,
+   "weaker": 0.939,
+   "weaker3": 0.909,
+   "offset": [],
+   "hys": [
+    1.0
+   ]
+  },
+  "AT&T 같은 주파수 ?": {
+   "n": 72,
+   "med": 5.0,
+   "weaker": 0.042,
+   "weaker3": 0.028,
+   "offset": [],
+   "hys": []
+  },
+  "AT&T 같은 주파수 A3": {
+   "n": 739,
+   "med": 5.0,
+   "weaker": 0.004,
+   "weaker3": 0.001,
+   "offset": [
+    3.0
+   ],
+   "hys": [
+    1.0
+   ]
+  },
+  "AT&T 같은 주파수 A5": {
+   "n": 25,
+   "med": 5.0,
+   "weaker": 0.08,
+   "weaker3": 0.04,
+   "offset": [],
+   "hys": [
+    0.5
+   ]
+  },
+  "T-Mobile 다른 주파수 A3": {
+   "n": 16,
+   "med": 9.0,
+   "weaker": 0.0,
+   "weaker3": 0.0,
+   "offset": [
+    4.0
+   ],
+   "hys": [
+    1.0
+   ]
+  },
+  "T-Mobile 다른 주파수 A5": {
+   "n": 86,
+   "med": 7.5,
+   "weaker": 0.302,
+   "weaker3": 0.256,
+   "offset": [],
+   "hys": [
+    1.0
+   ]
+  },
+  "T-Mobile 같은 주파수 ?": {
+   "n": 27,
+   "med": 7.0,
+   "weaker": 0.0,
+   "weaker3": 0.0,
+   "offset": [],
+   "hys": []
+  },
+  "T-Mobile 같은 주파수 A3": {
+   "n": 720,
+   "med": 7.0,
+   "weaker": 0.0,
+   "weaker3": 0.0,
+   "offset": [
+    5.0
+   ],
+   "hys": [
+    1.0
+   ]
+  },
+  "T-Mobile 같은 주파수 A5": {
+   "n": 40,
+   "med": 7.0,
+   "weaker": 0.0,
+   "weaker3": 0.0,
+   "offset": [],
+   "hys": [
+    1.0
+   ]
+  },
+  "Verizon 다른 주파수 A5": {
+   "n": 56,
+   "med": 8.0,
+   "weaker": 0.214,
+   "weaker3": 0.179,
+   "offset": [],
+   "hys": [
+    2.0
+   ]
+  },
+  "Verizon 같은 주파수 ?": {
+   "n": 32,
+   "med": 7.0,
+   "weaker": 0.0,
+   "weaker3": 0.0,
+   "offset": [],
+   "hys": []
+  },
+  "Verizon 같은 주파수 A3": {
+   "n": 1037,
+   "med": 6.0,
+   "weaker": 0.008,
+   "weaker3": 0.004,
+   "offset": [
+    3.0
+   ],
+   "hys": [
+    1.0
+   ]
+  }
+ },
+ "intra_all": {
+  "margin": {
+   "n": 2705,
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 6.0,
+   "p75": 8.0,
+   "p90": 9.0
+  },
+  "weaker": 0.008,
+  "weaker3": 0.004
+ },
+ "intra_weak_pairs": {
+  "n_weak": 10,
+  "same_pair_weak_again": 0.111,
+  "base": 0.004,
+  "n_repeat": 6
+ },
+ "role_new": {
+  "n": 2688,
+  "p10": -3.97,
+  "p25": -1.94,
+  "p50": 0.34,
+  "p75": 2.55,
+  "p90": 4.89
+ },
+ "role_old": {
+  "n": 175,
+  "p10": -8.38,
+  "p25": -3.41,
+  "p50": -1.65,
+  "p75": -0.03,
+  "p90": 1.58
+ },
+ "role_mean": {
+  "new": 0.34,
+  "old": -2.04
+ },
+ "looks_drop": {
+  "n": 2818,
+  "share": 0.225,
+  "by_op": {
+   "AT&T": 0.226,
+   "T-Mobile": 0.21,
+   "Verizon": 0.235
+  },
+  "diff": {
+   "n": 2818,
+   "p10": -3.6,
+   "p25": 0.55,
+   "p50": 4.39,
+   "p75": 8.17,
+   "p90": 11.88
+  }
+ }
+}

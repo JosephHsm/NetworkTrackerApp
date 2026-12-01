@@ -26,8 +26,10 @@ class NetworkLoggingService : Service() {
         const val EXTRA_PROBE_UL     = "probe_ul_enabled"
         /** 속도 측정 간격(ms). 0이면 끔. */
         const val EXTRA_SPEEDTEST_MS = "speedtest_interval_ms"
+        /** v1.5: true면 페이싱 없는 다운로드를 계속 흘리고 매 행에 직전 1초 속도를 기록한다. */
+        const val EXTRA_SPEED_1S     = "speed_1s_enabled"
         const val EXTRA_STATION_NAME = "station_name"
-        const val DEFAULT_INTERVAL   = 5_000L
+        const val DEFAULT_INTERVAL   = 1_000L   // v1.5: 1초마다 서빙·이웃 행 기록 (v1.4까지 5초)
         private const val CELL_REFRESH_MS = 1_000L   // 셀 정보 갱신 요청 간격 (v1.4 1초 버퍼)
         private const val CHANNEL_ID = "nt_channel"
         private const val NOTIF_ID   = 1001
@@ -58,6 +60,7 @@ class NetworkLoggingService : Service() {
         collector.externalRttMs  = probe.lastRttMs
         collector.externalDlMbps = probe.lastDlMbps
         collector.externalUlMbps = probe.lastUlMbps
+        collector.externalSpeed1sMbps = probe.lastSpeed1sMbps
         val record = collector.collect()
         csvLogger.log(record)
         // 셀이 바뀐 행이면 새 셀에서 바로 속도를 잰다 — 즉시 수집(API 31+)이든 정기 수집이든 같은 경로.
@@ -143,6 +146,7 @@ class NetworkLoggingService : Service() {
         val probeDlEnabled = intent.getBooleanExtra(EXTRA_PROBE_DL, false)
         val probeUlEnabled = intent.getBooleanExtra(EXTRA_PROBE_UL, false)
         val speedTestMs    = intent.getLongExtra(EXTRA_SPEEDTEST_MS, 0L)
+        val speed1s        = intent.getBooleanExtra(EXTRA_SPEED_1S, false)
 
         // Android 14+: 위치형 FGS는 위치 권한이 없으면 startForeground가 SecurityException을 던진다.
         // 앱이 죽지 않도록 잡아서 서비스를 정상 종료하되, 조용히 실패하면 사용자는 버튼이
@@ -187,7 +191,8 @@ class NetworkLoggingService : Service() {
             }
         }
         // RTT는 항상 측정(무시 가능한 트래픽), 지속 부하는 방향별 토글로 결정
-        probe.start(intervalMs, probeDlEnabled, probeUlEnabled, speedTestMs)
+        // 1초 연속 속도가 켜지면 정기 3초 측정은 돌리지 않는다 (같은 망을 두 다운로드가 나눠 쓰지 않도록)
+        probe.start(intervalMs, probeDlEnabled, probeUlEnabled, if (speed1s) 0L else speedTestMs, speed1s)
 
         // 핸드오버 감지 시 즉시 추가 수집 (API 31+)
         // timer와 동시 발화 시 중복 방지: 마지막 수집으로부터 1초 미만이면 skip
@@ -252,7 +257,8 @@ class NetworkLoggingService : Service() {
         val ul  = probe.lastUlMbps?.let { " / UL ${"%.2f".format(java.util.Locale.US, it)}Mbps" } ?: ""
         val used = if (probe.probeBytesUsed > 0) " (${probe.probeBytesUsed / 1_048_576}MB)" else ""
         val st = probe.lastSpeedTest?.mbps?.let { " | ST ${"%.1f".format(java.util.Locale.US, it)}Mbps" } ?: ""
-        val probeInfo = rtt + dl + ul + used + st
+        val s1 = probe.lastSpeed1sMbps?.let { " | 1초 ${"%.1f".format(java.util.Locale.US, it)}Mbps" } ?: ""
+        val probeInfo = rtt + dl + ul + used + st + s1
         mgr.notify(NOTIF_ID, buildNotification("수집 중: ${recordCount}개$probeInfo"))
     }
 

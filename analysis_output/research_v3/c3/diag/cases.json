@@ -1,0 +1,4490 @@
+{
+ "n_net_ho": 1987,
+ "model_policy_moves": 712,
+ "model_solo_moves": 55,
+ "cases": {
+  "같이 이동": {
+   "n": 307,
+   "share": 0.155,
+   "loss30_mean": 0.49,
+   "delay_med": null,
+   "held_before": 0.0,
+   "by_act": {
+    "car": 159,
+    "subway": 145,
+    "walking": 3
+   },
+   "by_cls": {
+    "새 셀이 분명히 셈": 185,
+    "원래 셀 사라짐": 93,
+    "핑퐁": 26,
+    "비슷한 세기": 2,
+    "새 셀이 약함": 1
+   }
+  },
+  "합류": {
+   "n": 322,
+   "share": 0.162,
+   "loss30_mean": 0.36,
+   "delay_med": null,
+   "held_before": 1.0,
+   "by_act": {
+    "car": 201,
+    "subway": 111,
+    "walking": 7,
+    "home": 3
+   },
+   "by_cls": {
+    "핑퐁": 142,
+    "새 셀이 분명히 셈": 87,
+    "비슷한 세기": 65,
+    "원래 셀 사라짐": 15,
+    "새 셀이 약함": 13
+   }
+  },
+  "모델이 먼저": {
+   "n": 73,
+   "share": 0.037,
+   "loss30_mean": 0.38,
+   "delay_med": null,
+   "held_before": 1.0,
+   "by_act": {
+    "car": 44,
+    "subway": 25,
+    "walking": 2,
+    "home": 2
+   },
+   "by_cls": {
+    "핑퐁": 62,
+    "새 셀이 분명히 셈": 5,
+    "비슷한 세기": 5,
+    "원래 셀 사라짐": 1
+   }
+  },
+  "늦게 따라감": {
+   "n": 449,
+   "share": 0.226,
+   "loss30_mean": 1.14,
+   "delay_med": 7.2,
+   "held_before": 0.109,
+   "by_act": {
+    "subway": 240,
+    "car": 200,
+    "walking": 9
+   },
+   "by_cls": {
+    "새 셀이 분명히 셈": 187,
+    "비슷한 세기": 165,
+    "핑퐁": 65,
+    "새 셀이 약함": 26,
+    "원래 셀 사라짐": 6
+   }
+  },
+  "버티다 강제 이동": {
+   "n": 236,
+   "share": 0.119,
+   "loss30_mean": 1.35,
+   "delay_med": 10.0,
+   "held_before": 0.203,
+   "by_act": {
+    "car": 120,
+    "subway": 102,
+    "walking": 14
+   },
+   "by_cls": {
+    "새 셀이 분명히 셈": 92,
+    "비슷한 세기": 85,
+    "핑퐁": 36,
+    "새 셀이 약함": 21,
+    "원래 셀 사라짐": 2
+   }
+  },
+  "주파수 간 따라감": {
+   "n": 93,
+   "share": 0.047,
+   "loss30_mean": 0.15,
+   "delay_med": null,
+   "held_before": 0.333,
+   "by_act": {
+    "car": 67,
+    "subway": 24,
+    "walking": 2
+   },
+   "by_cls": {
+    "주파수 간": 93
+   }
+  },
+  "핑퐁 피함": {
+   "n": 63,
+   "share": 0.032,
+   "loss30_mean": 0.0,
+   "delay_med": null,
+   "held_before": 0.095,
+   "by_act": {
+    "car": 48,
+    "subway": 8,
+    "walking": 4,
+    "home": 3
+   },
+   "by_cls": {
+    "핑퐁": 50,
+    "새 셀이 분명히 셈": 6,
+    "새 셀이 약함": 3,
+    "비슷한 세기": 3,
+    "원래 셀 사라짐": 1
+   }
+  },
+  "건너뜀": {
+   "n": 412,
+   "share": 0.207,
+   "loss30_mean": 0.75,
+   "delay_med": null,
+   "held_before": 0.15,
+   "by_act": {
+    "car": 251,
+    "subway": 155,
+    "walking": 6
+   },
+   "by_cls": {
+    "비슷한 세기": 145,
+    "핑퐁": 122,
+    "새 셀이 분명히 셈": 106,
+    "새 셀이 약함": 33,
+    "원래 셀 사라짐": 6
+   }
+  },
+  "안 따라감(기타)": {
+   "n": 32,
+   "share": 0.016,
+   "loss30_mean": 1.52,
+   "delay_med": null,
+   "held_before": 0.156,
+   "by_act": {
+    "car": 19,
+    "subway": 6,
+    "walking": 5,
+    "home": 2
+   },
+   "by_cls": {
+    "비슷한 세기": 12,
+    "핑퐁": 10,
+    "새 셀이 분명히 셈": 6,
+    "새 셀이 약함": 3,
+    "원래 셀 사라짐": 1
+   }
+  }
+ },
+ "merge_how": {
+  "forced": 149,
+  "policy": 35
+ },
+ "cls_x_case": {
+  "비슷한 세기": {
+   "늦게 따라감": 165,
+   "건너뜀": 145,
+   "버티다 강제 이동": 85,
+   "합류": 65,
+   "안 따라감(기타)": 12,
+   "모델이 먼저": 5,
+   "핑퐁 피함": 3,
+   "같이 이동": 2
+  },
+  "새 셀이 분명히 셈": {
+   "늦게 따라감": 187,
+   "같이 이동": 185,
+   "건너뜀": 106,
+   "버티다 강제 이동": 92,
+   "합류": 87,
+   "안 따라감(기타)": 6,
+   "핑퐁 피함": 6,
+   "모델이 먼저": 5
+  },
+  "새 셀이 약함": {
+   "건너뜀": 33,
+   "늦게 따라감": 26,
+   "버티다 강제 이동": 21,
+   "합류": 13,
+   "핑퐁 피함": 3,
+   "안 따라감(기타)": 3,
+   "같이 이동": 1
+  },
+  "원래 셀 사라짐": {
+   "같이 이동": 93,
+   "합류": 15,
+   "늦게 따라감": 6,
+   "건너뜀": 6,
+   "버티다 강제 이동": 2,
+   "안 따라감(기타)": 1,
+   "모델이 먼저": 1,
+   "핑퐁 피함": 1
+  },
+  "주파수 간": {
+   "주파수 간 따라감": 93
+  },
+  "핑퐁": {
+   "합류": 142,
+   "건너뜀": 122,
+   "늦게 따라감": 65,
+   "모델이 먼저": 62,
+   "핑퐁 피함": 50,
+   "버티다 강제 이동": 36,
+   "같이 이동": 26,
+   "안 따라감(기타)": 10
+  }
+ },
+ "late_delay": {
+  "p25": 5.1,
+  "p50": 7.2,
+  "p75": 11.6,
+  "p90": 24.4
+ },
+ "decision_profile": {
+  "같이 이동": {
+   "n_dec": 722,
+   "move_rate": 0.536,
+   "margin_med": 7.0,
+   "dwell_med": 10.1,
+   "recent_share": 0.039,
+   "close_call": 0.325,
+   "top_inputs": {
+    "다른 대역 이웃": 0.59,
+    "이동수단": 0.36,
+    "후보 RSRQ": 0.31,
+    "속도": 0.31
+   }
+  },
+  "합류": {
+   "n_dec": 679,
+   "move_rate": 0.271,
+   "margin_med": 5.0,
+   "dwell_med": 13.6,
+   "recent_share": 0.049,
+   "close_call": 0.23,
+   "top_inputs": {
+    "다른 대역 이웃": 0.56,
+    "후보 RSRQ": 0.44,
+    "속도": 0.3,
+    "지금 셀 SINR": 0.29
+   }
+  },
+  "모델이 먼저": {
+   "n_dec": 198,
+   "move_rate": 0.232,
+   "margin_med": 5.0,
+   "dwell_med": 24.8,
+   "recent_share": 0.071,
+   "close_call": 0.217,
+   "top_inputs": {
+    "다른 대역 이웃": 0.56,
+    "후보 RSRQ": 0.39,
+    "후보가 최근 떠난 셀인지": 0.37,
+    "지금 셀 SINR": 0.34
+   }
+  },
+  "늦게 따라감": {
+   "n_dec": 1583,
+   "move_rate": 0.406,
+   "margin_med": 6.0,
+   "dwell_med": 13.2,
+   "recent_share": 0.039,
+   "close_call": 0.375,
+   "top_inputs": {
+    "다른 대역 이웃": 0.49,
+    "이동수단": 0.28,
+    "속도": 0.25,
+    "지금 대역": 0.23
+   }
+  },
+  "버티다 강제 이동": {
+   "n_dec": 642,
+   "move_rate": 0.14,
+   "margin_med": 5.0,
+   "dwell_med": 13.4,
+   "recent_share": 0.023,
+   "close_call": 0.263,
+   "top_inputs": {
+    "다른 대역 이웃": 0.54,
+    "후보 RSRQ": 0.28,
+    "지금 대역": 0.25,
+    "이동수단": 0.23
+   }
+  },
+  "주파수 간 따라감": {
+   "n_dec": 107,
+   "move_rate": 0.299,
+   "margin_med": 5.0,
+   "dwell_med": 7.7,
+   "recent_share": 0.037,
+   "close_call": 0.29,
+   "top_inputs": {
+    "다른 대역 이웃": 0.7,
+    "후보 RSRQ": 0.55,
+    "이동수단": 0.46,
+    "속도": 0.37
+   }
+  },
+  "핑퐁 피함": {
+   "n_dec": 76,
+   "move_rate": 0.053,
+   "margin_med": 4.5,
+   "dwell_med": 47.7,
+   "recent_share": 0.053,
+   "close_call": 0.105,
+   "top_inputs": {
+    "다른 대역 이웃": 0.48,
+    "후보 RSRQ": 0.38,
+    "후보가 최근 떠난 셀인지": 0.32,
+    "지금 셀 SINR": 0.28
+   }
+  },
+  "건너뜀": {
+   "n_dec": 1247,
+   "move_rate": 0.194,
+   "margin_med": 5.0,
+   "dwell_med": 15.1,
+   "recent_share": 0.039,
+   "close_call": 0.251,
+   "top_inputs": {
+    "다른 대역 이웃": 0.53,
+    "후보 RSRQ": 0.4,
+    "속도": 0.28,
+    "이동수단": 0.27
+   }
+  },
+  "안 따라감(기타)": {
+   "n_dec": 94,
+   "move_rate": 0.17,
+   "margin_med": 4.0,
+   "dwell_med": 16.8,
+   "recent_share": 0.053,
+   "close_call": 0.319,
+   "top_inputs": {
+    "다른 대역 이웃": 0.55,
+    "후보 RSRQ": 0.34,
+    "후보가 최근 떠난 셀인지": 0.32,
+    "지금 셀 SINR": 0.29
+   }
+  }
+ },
+ "scenes": [
+  {
+   "case": "같이 이동",
+   "sess": "network_log_20260925_072530_car.csv",
+   "act": "car",
+   "clock": "09-25 07:49:30",
+   "A": 35,
+   "B": 28,
+   "cls": "원래 셀 사라짐",
+   "loss30": 0.0,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -15.1,
+     "net": 35,
+     "net_rsrp": -95.0,
+     "model": 35,
+     "model_val": -95.0,
+     "move": null
+    },
+    {
+     "dt": -10.0,
+     "net": 35,
+     "net_rsrp": -95.0,
+     "model": 35,
+     "model_val": -95.0,
+     "move": null
+    },
+    {
+     "dt": -5.0,
+     "net": 35,
+     "net_rsrp": -95.0,
+     "model": 35,
+     "model_val": -95.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 28,
+     "net_rsrp": -92.0,
+     "model": 28,
+     "model_val": -92.0,
+     "move": "forced"
+    },
+    {
+     "dt": 5.0,
+     "net": 28,
+     "net_rsrp": -92.0,
+     "model": 28,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 10.0,
+     "net": 52,
+     "net_rsrp": -102.0,
+     "model": 52,
+     "model_val": -102.0,
+     "move": "policy"
+    },
+    {
+     "dt": 15.0,
+     "net": 52,
+     "net_rsrp": -102.0,
+     "model": 52,
+     "model_val": -102.0,
+     "move": null
+    },
+    {
+     "dt": 20.1,
+     "net": 152,
+     "net_rsrp": -106.0,
+     "model": 152,
+     "model_val": -106.0,
+     "move": "forced"
+    },
+    {
+     "dt": 25.1,
+     "net": 152,
+     "net_rsrp": -106.0,
+     "model": 152,
+     "model_val": -106.0,
+     "move": null
+    },
+    {
+     "dt": 30.1,
+     "net": 415,
+     "net_rsrp": -102.0,
+     "model": 415,
+     "model_val": -102.0,
+     "move": "forced"
+    },
+    {
+     "dt": 35.1,
+     "net": 415,
+     "net_rsrp": -102.0,
+     "model": 415,
+     "model_val": -102.0,
+     "move": null
+    },
+    {
+     "dt": 40.2,
+     "net": 8,
+     "net_rsrp": -93.0,
+     "model": 8,
+     "model_val": -93.0,
+     "move": "forced"
+    }
+   ],
+   "decisions": [
+    {
+     "dt": 10.0,
+     "cur": 28,
+     "cand": 52,
+     "cur_rsrp": -106.0,
+     "cand_rsrp": -102.0,
+     "margin": 4.0,
+     "dwell": 10.0,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 1.39,
+     "why": [
+      [
+       "속도",
+       0.52
+      ],
+      [
+       "지금 셀 RSRP",
+       0.46
+      ],
+      [
+       "셀 정보 묵은 정도",
+       0.43
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "같이 이동",
+   "sess": "network_log_20261025_165305_car.csv",
+   "act": "car",
+   "clock": "10-25 17:10:37",
+   "A": 57,
+   "B": 172,
+   "cls": "원래 셀 사라짐",
+   "loss30": 0.0,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -16.1,
+     "net": 57,
+     "net_rsrp": -88.0,
+     "model": 57,
+     "model_val": -88.0,
+     "move": null
+    },
+    {
+     "dt": -11.1,
+     "net": 57,
+     "net_rsrp": -88.0,
+     "model": 57,
+     "model_val": -88.0,
+     "move": null
+    },
+    {
+     "dt": -6.1,
+     "net": 57,
+     "net_rsrp": -97.0,
+     "model": 57,
+     "model_val": -97.0,
+     "move": null
+    },
+    {
+     "dt": -1.0,
+     "net": 57,
+     "net_rsrp": -97.0,
+     "model": 57,
+     "model_val": -97.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 172,
+     "net_rsrp": -89.0,
+     "model": 172,
+     "model_val": -89.0,
+     "move": "forced"
+    },
+    {
+     "dt": 4.0,
+     "net": 172,
+     "net_rsrp": -89.0,
+     "model": 172,
+     "model_val": -89.0,
+     "move": null
+    },
+    {
+     "dt": 9.0,
+     "net": 172,
+     "net_rsrp": -89.0,
+     "model": 172,
+     "model_val": -89.0,
+     "move": null
+    },
+    {
+     "dt": 14.0,
+     "net": 172,
+     "net_rsrp": -82.0,
+     "model": 172,
+     "model_val": -82.0,
+     "move": null
+    },
+    {
+     "dt": 19.1,
+     "net": 172,
+     "net_rsrp": -82.0,
+     "model": 172,
+     "model_val": -82.0,
+     "move": null
+    },
+    {
+     "dt": 24.1,
+     "net": 172,
+     "net_rsrp": -81.0,
+     "model": 172,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 29.1,
+     "net": 172,
+     "net_rsrp": -81.0,
+     "model": 172,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 34.1,
+     "net": 172,
+     "net_rsrp": -85.0,
+     "model": 172,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": 39.1,
+     "net": 172,
+     "net_rsrp": -85.0,
+     "model": 172,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": 40.2,
+     "net": 287,
+     "net_rsrp": -89.0,
+     "model": 172,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 44.1,
+     "net": 287,
+     "net_rsrp": -89.0,
+     "model": 172,
+     "model_val": -94.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": -6.1,
+     "cur": 57,
+     "cand": 172,
+     "cur_rsrp": -97.0,
+     "cand_rsrp": -93.0,
+     "margin": 4.0,
+     "dwell": 20.1,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -2.39,
+     "why": [
+      [
+       "후보 RSRQ",
+       -2.1
+      ],
+      [
+       "속도",
+       -0.75
+      ],
+      [
+       "지금 대역",
+       -0.59
+      ]
+     ]
+    },
+    {
+     "dt": 40.2,
+     "cur": 172,
+     "cand": 287,
+     "cur_rsrp": -94.0,
+     "cand_rsrp": -89.0,
+     "margin": 5.0,
+     "dwell": 40.2,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.58,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -0.69
+      ],
+      [
+       "지금 셀에 머문 시간",
+       0.15
+      ],
+      [
+       "지금 대역",
+       -0.15
+      ]
+     ]
+    },
+    {
+     "dt": 44.1,
+     "cur": 172,
+     "cand": 287,
+     "cur_rsrp": -94.0,
+     "cand_rsrp": -89.0,
+     "margin": 5.0,
+     "dwell": 44.1,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.59,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -0.97
+      ],
+      [
+       "후보 RSRQ",
+       -0.29
+      ],
+      [
+       "지금 셀 SINR",
+       -0.15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "합류",
+   "sess": "network_log_20261025_165305_car.csv",
+   "act": "car",
+   "clock": "10-25 17:16:39",
+   "A": 21,
+   "B": 67,
+   "cls": "새 셀이 분명히 셈",
+   "loss30": 0.0,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -16.9,
+     "net": 21,
+     "net_rsrp": -71.0,
+     "model": 157,
+     "model_val": -77.0,
+     "move": null
+    },
+    {
+     "dt": -11.9,
+     "net": 21,
+     "net_rsrp": -71.0,
+     "model": 157,
+     "model_val": -77.0,
+     "move": null
+    },
+    {
+     "dt": -6.9,
+     "net": 21,
+     "net_rsrp": -77.0,
+     "model": 157,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": -1.9,
+     "net": 21,
+     "net_rsrp": -77.0,
+     "model": 157,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 67,
+     "net_rsrp": -80.0,
+     "model": 67,
+     "model_val": -80.0,
+     "move": "forced"
+    },
+    {
+     "dt": 3.2,
+     "net": 67,
+     "net_rsrp": -80.0,
+     "model": 67,
+     "model_val": -80.0,
+     "move": null
+    },
+    {
+     "dt": 8.2,
+     "net": 67,
+     "net_rsrp": -80.0,
+     "model": 67,
+     "model_val": -80.0,
+     "move": null
+    },
+    {
+     "dt": 13.2,
+     "net": 67,
+     "net_rsrp": -81.0,
+     "model": 67,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 18.2,
+     "net": 67,
+     "net_rsrp": -81.0,
+     "model": 67,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 23.3,
+     "net": 67,
+     "net_rsrp": -84.0,
+     "model": 67,
+     "model_val": -84.0,
+     "move": null
+    },
+    {
+     "dt": 28.3,
+     "net": 67,
+     "net_rsrp": -84.0,
+     "model": 67,
+     "model_val": -84.0,
+     "move": null
+    },
+    {
+     "dt": 33.3,
+     "net": 67,
+     "net_rsrp": -85.0,
+     "model": 67,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": 38.4,
+     "net": 67,
+     "net_rsrp": -85.0,
+     "model": 67,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": 43.4,
+     "net": 67,
+     "net_rsrp": -89.0,
+     "model": 67,
+     "model_val": -89.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": -16.9,
+     "cur": 157,
+     "cand": 21,
+     "cur_rsrp": -77.0,
+     "cand_rsrp": -71.0,
+     "margin": 6.0,
+     "dwell": 30.1,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -1.51,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -1.27
+      ],
+      [
+       "지금 셀 RSRP",
+       -0.55
+      ],
+      [
+       "후보 RSRQ",
+       0.16
+      ]
+     ]
+    },
+    {
+     "dt": -6.9,
+     "cur": 157,
+     "cand": 21,
+     "cur_rsrp": -81.0,
+     "cand_rsrp": -77.0,
+     "margin": 4.0,
+     "dwell": 40.2,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.68,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -1.24
+      ],
+      [
+       "지금 대역",
+       0.65
+      ],
+      [
+       "후보 RSRQ",
+       0.26
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "합류",
+   "sess": "network_log_20260925_163819_car.csv",
+   "act": "car",
+   "clock": "09-25 16:39:47",
+   "A": 286,
+   "B": 332,
+   "cls": "새 셀이 분명히 셈",
+   "loss30": 0.0,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -16.9,
+     "net": 286,
+     "net_rsrp": -96.0,
+     "model": 363,
+     "model_val": -93.0,
+     "move": "policy"
+    },
+    {
+     "dt": -11.9,
+     "net": 286,
+     "net_rsrp": -90.0,
+     "model": 363,
+     "model_val": -96.0,
+     "move": null
+    },
+    {
+     "dt": -6.9,
+     "net": 286,
+     "net_rsrp": -92.0,
+     "model": 363,
+     "model_val": -101.0,
+     "move": null
+    },
+    {
+     "dt": -1.9,
+     "net": 286,
+     "net_rsrp": -94.0,
+     "model": 363,
+     "model_val": -100.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 332,
+     "net_rsrp": -92.0,
+     "model": 332,
+     "model_val": -92.0,
+     "move": "forced"
+    },
+    {
+     "dt": 3.1,
+     "net": 332,
+     "net_rsrp": -92.0,
+     "model": 332,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 8.1,
+     "net": 332,
+     "net_rsrp": -75.0,
+     "model": 332,
+     "model_val": -75.0,
+     "move": null
+    },
+    {
+     "dt": 13.1,
+     "net": 332,
+     "net_rsrp": -66.0,
+     "model": 332,
+     "model_val": -66.0,
+     "move": null
+    },
+    {
+     "dt": 18.1,
+     "net": 332,
+     "net_rsrp": -79.0,
+     "model": 332,
+     "model_val": -79.0,
+     "move": null
+    },
+    {
+     "dt": 23.1,
+     "net": 324,
+     "net_rsrp": -90.0,
+     "model": 324,
+     "model_val": -90.0,
+     "move": "policy"
+    },
+    {
+     "dt": 28.2,
+     "net": 324,
+     "net_rsrp": -82.0,
+     "model": 324,
+     "model_val": -82.0,
+     "move": null
+    },
+    {
+     "dt": 33.2,
+     "net": 324,
+     "net_rsrp": -76.0,
+     "model": 324,
+     "model_val": -76.0,
+     "move": null
+    },
+    {
+     "dt": 38.2,
+     "net": 324,
+     "net_rsrp": -74.0,
+     "model": 324,
+     "model_val": -74.0,
+     "move": null
+    },
+    {
+     "dt": 43.2,
+     "net": 324,
+     "net_rsrp": -63.0,
+     "model": 324,
+     "model_val": -63.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": -16.9,
+     "cur": 286,
+     "cand": 363,
+     "cur_rsrp": -96.0,
+     "cand_rsrp": -93.0,
+     "margin": 3.0,
+     "dwell": 20.0,
+     "recent": false,
+     "held": false,
+     "action": "옮김",
+     "gap": 0.68,
+     "why": [
+      [
+       "속도",
+       0.96
+      ],
+      [
+       "셀 정보 묵은 정도",
+       0.54
+      ],
+      [
+       "지금 셀 RSRP",
+       0.43
+      ]
+     ]
+    },
+    {
+     "dt": -11.9,
+     "cur": 363,
+     "cand": 286,
+     "cur_rsrp": -96.0,
+     "cand_rsrp": -90.0,
+     "margin": 6.0,
+     "dwell": 5.0,
+     "recent": true,
+     "held": true,
+     "action": "머묾",
+     "gap": -1.07,
+     "why": [
+      [
+       "후보가 최근 떠난 셀인지",
+       -2.66
+      ],
+      [
+       "속도",
+       0.98
+      ],
+      [
+       "지금 셀 RSRP",
+       0.62
+      ]
+     ]
+    },
+    {
+     "dt": -6.9,
+     "cur": 363,
+     "cand": 286,
+     "cur_rsrp": -101.0,
+     "cand_rsrp": -92.0,
+     "margin": 9.0,
+     "dwell": 10.0,
+     "recent": true,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.69,
+     "why": [
+      [
+       "후보가 최근 떠난 셀인지",
+       -1.64
+      ],
+      [
+       "속도",
+       1.29
+      ],
+      [
+       "후보 RSRQ",
+       0.98
+      ]
+     ]
+    },
+    {
+     "dt": -1.9,
+     "cur": 363,
+     "cand": 286,
+     "cur_rsrp": -100.0,
+     "cand_rsrp": -94.0,
+     "margin": 6.0,
+     "dwell": 15.0,
+     "recent": true,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.77,
+     "why": [
+      [
+       "후보가 최근 떠난 셀인지",
+       -2.08
+      ],
+      [
+       "속도",
+       1.22
+      ],
+      [
+       "지금 셀 RSRP",
+       0.55
+      ]
+     ]
+    },
+    {
+     "dt": 23.1,
+     "cur": 332,
+     "cand": 324,
+     "cur_rsrp": -94.0,
+     "cand_rsrp": -90.0,
+     "margin": 4.0,
+     "dwell": 23.1,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.73,
+     "why": [
+      [
+       "속도",
+       0.74
+      ],
+      [
+       "지금 셀 SINR",
+       -0.36
+      ],
+      [
+       "셀 정보 묵은 정도",
+       0.27
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "모델이 먼저",
+   "sess": "network_log_20260914_165631_car.csv",
+   "act": "car",
+   "clock": "09-14 17:53:01",
+   "A": 343,
+   "B": 402,
+   "cls": "핑퐁",
+   "loss30": 0.22,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -19.9,
+     "net": 402,
+     "net_rsrp": -87.0,
+     "model": 432,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": -18.2,
+     "net": 402,
+     "net_rsrp": -87.0,
+     "model": 432,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": -13.2,
+     "net": 402,
+     "net_rsrp": -83.0,
+     "model": 402,
+     "model_val": -83.0,
+     "move": "policy"
+    },
+    {
+     "dt": -8.2,
+     "net": 402,
+     "net_rsrp": -87.0,
+     "model": 402,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": -3.2,
+     "net": 402,
+     "net_rsrp": -90.0,
+     "model": 402,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": -2.0,
+     "net": 343,
+     "net_rsrp": -85.0,
+     "model": 402,
+     "model_val": -84.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 402,
+     "net_rsrp": -87.0,
+     "model": 402,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 1.8,
+     "net": 402,
+     "net_rsrp": -87.0,
+     "model": 402,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 3.9,
+     "net": 7,
+     "net_rsrp": -86.0,
+     "model": 402,
+     "model_val": -88.0,
+     "move": null
+    },
+    {
+     "dt": 4.9,
+     "net": 20,
+     "net_rsrp": -81.0,
+     "model": 20,
+     "model_val": -81.0,
+     "move": "policy"
+    },
+    {
+     "dt": 6.9,
+     "net": 20,
+     "net_rsrp": -81.0,
+     "model": 20,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 11.9,
+     "net": 7,
+     "net_rsrp": -84.0,
+     "model": 20,
+     "model_val": -84.0,
+     "move": null
+    },
+    {
+     "dt": 16.9,
+     "net": 7,
+     "net_rsrp": -77.0,
+     "model": 7,
+     "model_val": -77.0,
+     "move": "forced"
+    },
+    {
+     "dt": 21.9,
+     "net": 7,
+     "net_rsrp": -77.0,
+     "model": 7,
+     "model_val": -77.0,
+     "move": null
+    },
+    {
+     "dt": 26.9,
+     "net": 7,
+     "net_rsrp": -76.0,
+     "model": 7,
+     "model_val": -76.0,
+     "move": null
+    },
+    {
+     "dt": 31.9,
+     "net": 7,
+     "net_rsrp": -74.0,
+     "model": 7,
+     "model_val": -74.0,
+     "move": null
+    },
+    {
+     "dt": 36.9,
+     "net": 7,
+     "net_rsrp": -80.0,
+     "model": 7,
+     "model_val": -80.0,
+     "move": null
+    },
+    {
+     "dt": 42.0,
+     "net": 7,
+     "net_rsrp": -82.0,
+     "model": 7,
+     "model_val": -82.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": -19.9,
+     "cur": 432,
+     "cand": 398,
+     "cur_rsrp": -90.0,
+     "cand_rsrp": -87.0,
+     "margin": 3.0,
+     "dwell": 14.8,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.84,
+     "why": [
+      [
+       "지금 대역",
+       -0.84
+      ],
+      [
+       "다른 대역 이웃",
+       0.69
+      ],
+      [
+       "후보 RSRQ",
+       -0.48
+      ]
+     ]
+    },
+    {
+     "dt": -18.2,
+     "cur": 432,
+     "cand": 398,
+     "cur_rsrp": -90.0,
+     "cand_rsrp": -87.0,
+     "margin": 3.0,
+     "dwell": 16.4,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.78,
+     "why": [
+      [
+       "지금 대역",
+       -0.83
+      ],
+      [
+       "다른 대역 이웃",
+       0.69
+      ],
+      [
+       "후보 RSRQ",
+       -0.48
+      ]
+     ]
+    },
+    {
+     "dt": -13.2,
+     "cur": 432,
+     "cand": 402,
+     "cur_rsrp": -90.0,
+     "cand_rsrp": -83.0,
+     "margin": 7.0,
+     "dwell": 21.4,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.21,
+     "why": [
+      [
+       "지금 대역",
+       -0.82
+      ],
+      [
+       "다른 대역 이웃",
+       0.57
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.19
+      ]
+     ]
+    },
+    {
+     "dt": 3.9,
+     "cur": 402,
+     "cand": 20,
+     "cur_rsrp": -88.0,
+     "cand_rsrp": -84.0,
+     "margin": 4.0,
+     "dwell": 17.1,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -1.78,
+     "why": [
+      [
+       "지금 대역",
+       -0.97
+      ],
+      [
+       "후보 RSRQ",
+       -0.5
+      ],
+      [
+       "다른 대역 이웃",
+       -0.19
+      ]
+     ]
+    },
+    {
+     "dt": 4.9,
+     "cur": 402,
+     "cand": 20,
+     "cur_rsrp": -94.0,
+     "cand_rsrp": -81.0,
+     "margin": 13.0,
+     "dwell": 18.1,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.35,
+     "why": [
+      [
+       "지금 대역",
+       -0.48
+      ],
+      [
+       "이웃−지금 셀 차이",
+       0.42
+      ],
+      [
+       "다른 대역 이웃",
+       0.32
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "모델이 먼저",
+   "sess": "network_log_20260929_183716_car.csv",
+   "act": "car",
+   "clock": "09-29 19:08:17",
+   "A": 69,
+   "B": 154,
+   "cls": "핑퐁",
+   "loss30": 0.11,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -16.9,
+     "net": 154,
+     "net_rsrp": -94.0,
+     "model": 154,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": -11.9,
+     "net": 154,
+     "net_rsrp": -92.0,
+     "model": 154,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": -8.9,
+     "net": 69,
+     "net_rsrp": -95.0,
+     "model": 154,
+     "model_val": -95.0,
+     "move": null
+    },
+    {
+     "dt": -6.9,
+     "net": 69,
+     "net_rsrp": -95.0,
+     "model": 154,
+     "model_val": -95.0,
+     "move": null
+    },
+    {
+     "dt": -1.9,
+     "net": 69,
+     "net_rsrp": -93.0,
+     "model": 154,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 154,
+     "net_rsrp": -93.0,
+     "model": 154,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 3.1,
+     "net": 154,
+     "net_rsrp": -93.0,
+     "model": 154,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 8.2,
+     "net": 154,
+     "net_rsrp": -80.0,
+     "model": 154,
+     "model_val": -80.0,
+     "move": null
+    },
+    {
+     "dt": 9.8,
+     "net": 114,
+     "net_rsrp": -88.0,
+     "model": 114,
+     "model_val": -88.0,
+     "move": "policy"
+    },
+    {
+     "dt": 13.2,
+     "net": 114,
+     "net_rsrp": -88.0,
+     "model": 114,
+     "model_val": -88.0,
+     "move": null
+    },
+    {
+     "dt": 18.2,
+     "net": 114,
+     "net_rsrp": -89.0,
+     "model": 114,
+     "model_val": -89.0,
+     "move": null
+    },
+    {
+     "dt": 23.2,
+     "net": 114,
+     "net_rsrp": -91.0,
+     "model": 114,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": 28.2,
+     "net": 114,
+     "net_rsrp": -90.0,
+     "model": 114,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": 29.6,
+     "net": 154,
+     "net_rsrp": -91.0,
+     "model": 114,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 33.3,
+     "net": 154,
+     "net_rsrp": -92.0,
+     "model": 114,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": 38.8,
+     "net": 154,
+     "net_rsrp": -91.0,
+     "model": 114,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 43.8,
+     "net": 154,
+     "net_rsrp": -90.0,
+     "model": 114,
+     "model_val": -92.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": 9.8,
+     "cur": 154,
+     "cand": 114,
+     "cur_rsrp": -93.0,
+     "cand_rsrp": -88.0,
+     "margin": 5.0,
+     "dwell": 147.2,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.37,
+     "why": [
+      [
+       "다른 대역 이웃",
+       0.54
+      ],
+      [
+       "지금 셀에 머문 시간",
+       0.41
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.39
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "늦게 따라감",
+   "sess": "network_log_20261016_173420_walking.csv",
+   "act": "walking",
+   "clock": "10-16 17:43:25",
+   "A": 351,
+   "B": 15,
+   "cls": "비슷한 세기",
+   "loss30": 1.0,
+   "delay": 4.0,
+   "steps": [
+    {
+     "dt": -16.1,
+     "net": 351,
+     "net_rsrp": -73.0,
+     "model": 351,
+     "model_val": -73.0,
+     "move": null
+    },
+    {
+     "dt": -11.1,
+     "net": 351,
+     "net_rsrp": -85.0,
+     "model": 351,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": -6.1,
+     "net": 351,
+     "net_rsrp": -89.0,
+     "model": 351,
+     "model_val": -89.0,
+     "move": null
+    },
+    {
+     "dt": -1.0,
+     "net": 351,
+     "net_rsrp": -87.0,
+     "model": 351,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 15,
+     "net_rsrp": -83.0,
+     "model": 351,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": 4.0,
+     "net": 15,
+     "net_rsrp": -75.0,
+     "model": 15,
+     "model_val": -75.0,
+     "move": "policy"
+    },
+    {
+     "dt": 9.0,
+     "net": 15,
+     "net_rsrp": -77.0,
+     "model": 15,
+     "model_val": -77.0,
+     "move": null
+    },
+    {
+     "dt": 14.0,
+     "net": 15,
+     "net_rsrp": -81.0,
+     "model": 15,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 19.0,
+     "net": 15,
+     "net_rsrp": -88.0,
+     "model": 15,
+     "model_val": -88.0,
+     "move": null
+    },
+    {
+     "dt": 23.2,
+     "net": 73,
+     "net_rsrp": -87.0,
+     "model": 15,
+     "model_val": -89.0,
+     "move": null
+    },
+    {
+     "dt": 24.0,
+     "net": 73,
+     "net_rsrp": -87.0,
+     "model": 15,
+     "model_val": -89.0,
+     "move": null
+    },
+    {
+     "dt": 29.1,
+     "net": 73,
+     "net_rsrp": -81.0,
+     "model": 15,
+     "model_val": -83.0,
+     "move": null
+    },
+    {
+     "dt": 34.1,
+     "net": 73,
+     "net_rsrp": -83.0,
+     "model": 15,
+     "model_val": -83.0,
+     "move": null
+    },
+    {
+     "dt": 39.1,
+     "net": 73,
+     "net_rsrp": -78.0,
+     "model": 73,
+     "model_val": -78.0,
+     "move": "forced"
+    },
+    {
+     "dt": 44.1,
+     "net": 73,
+     "net_rsrp": -79.0,
+     "model": 73,
+     "model_val": -79.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": 4.0,
+     "cur": 351,
+     "cand": 15,
+     "cur_rsrp": -82.0,
+     "cand_rsrp": -75.0,
+     "margin": 7.0,
+     "dwell": 60.3,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.13,
+     "why": [
+      [
+       "이동수단",
+       0.36
+      ],
+      [
+       "지금 셀에 머문 시간",
+       -0.34
+      ],
+      [
+       "후보 RSRQ",
+       0.15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "늦게 따라감",
+   "sess": "network_log_20261016_175448_subway.csv",
+   "act": "subway",
+   "clock": "10-16 17:55:36",
+   "A": 444,
+   "B": 451,
+   "cls": "비슷한 세기",
+   "loss30": 1.0,
+   "delay": 7.2,
+   "steps": [
+    {
+     "dt": -17.9,
+     "net": 461,
+     "net_rsrp": -84.0,
+     "model": 461,
+     "model_val": -84.0,
+     "move": "policy"
+    },
+    {
+     "dt": -12.9,
+     "net": 461,
+     "net_rsrp": -69.0,
+     "model": 461,
+     "model_val": -69.0,
+     "move": null
+    },
+    {
+     "dt": -11.6,
+     "net": 444,
+     "net_rsrp": -99.0,
+     "model": 461,
+     "model_val": -83.0,
+     "move": null
+    },
+    {
+     "dt": -9.9,
+     "net": 461,
+     "net_rsrp": -100.0,
+     "model": 461,
+     "model_val": -100.0,
+     "move": null
+    },
+    {
+     "dt": -7.9,
+     "net": 444,
+     "net_rsrp": -91.0,
+     "model": 444,
+     "model_val": -91.0,
+     "move": "policy"
+    },
+    {
+     "dt": -2.8,
+     "net": 444,
+     "net_rsrp": -81.0,
+     "model": 444,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 451,
+     "net_rsrp": -86.0,
+     "model": 444,
+     "model_val": -88.0,
+     "move": null
+    },
+    {
+     "dt": 2.2,
+     "net": 451,
+     "net_rsrp": -88.0,
+     "model": 444,
+     "model_val": -88.0,
+     "move": null
+    },
+    {
+     "dt": 7.2,
+     "net": 451,
+     "net_rsrp": -74.0,
+     "model": 451,
+     "model_val": -74.0,
+     "move": "policy"
+    },
+    {
+     "dt": 11.8,
+     "net": 491,
+     "net_rsrp": -85.0,
+     "model": 451,
+     "model_val": -84.0,
+     "move": null
+    },
+    {
+     "dt": 12.2,
+     "net": 491,
+     "net_rsrp": -85.0,
+     "model": 451,
+     "model_val": -84.0,
+     "move": null
+    },
+    {
+     "dt": 17.2,
+     "net": 491,
+     "net_rsrp": -72.0,
+     "model": 451,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 22.2,
+     "net": 491,
+     "net_rsrp": -87.0,
+     "model": 491,
+     "model_val": -87.0,
+     "move": "forced"
+    },
+    {
+     "dt": 23.9,
+     "net": 496,
+     "net_rsrp": -88.0,
+     "model": 491,
+     "model_val": -88.0,
+     "move": null
+    },
+    {
+     "dt": 27.2,
+     "net": 496,
+     "net_rsrp": -72.0,
+     "model": 496,
+     "model_val": -72.0,
+     "move": "policy"
+    },
+    {
+     "dt": 32.2,
+     "net": 496,
+     "net_rsrp": -78.0,
+     "model": 496,
+     "model_val": -78.0,
+     "move": null
+    },
+    {
+     "dt": 37.3,
+     "net": 496,
+     "net_rsrp": -75.0,
+     "model": 496,
+     "model_val": -75.0,
+     "move": null
+    },
+    {
+     "dt": 42.3,
+     "net": 496,
+     "net_rsrp": -83.0,
+     "model": 496,
+     "model_val": -83.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": -17.9,
+     "cur": 488,
+     "cand": 461,
+     "cur_rsrp": -96.0,
+     "cand_rsrp": -84.0,
+     "margin": 12.0,
+     "dwell": 30.1,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 1.29,
+     "why": [
+      [
+       "다른 대역 이웃",
+       1.03
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.64
+      ],
+      [
+       "이동수단",
+       0.53
+      ]
+     ]
+    },
+    {
+     "dt": -9.9,
+     "cur": 461,
+     "cand": 444,
+     "cur_rsrp": -100.0,
+     "cand_rsrp": -91.0,
+     "margin": 9.0,
+     "dwell": 8.0,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -0.96,
+     "why": [
+      [
+       "이동수단",
+       0.98
+      ],
+      [
+       "후보 RSRQ",
+       -0.54
+      ],
+      [
+       "다른 대역 이웃",
+       -0.44
+      ]
+     ]
+    },
+    {
+     "dt": -7.9,
+     "cur": 461,
+     "cand": 444,
+     "cur_rsrp": -96.0,
+     "cand_rsrp": -91.0,
+     "margin": 5.0,
+     "dwell": 10.0,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.44,
+     "why": [
+      [
+       "지금 대역",
+       0.58
+      ],
+      [
+       "이동수단",
+       0.58
+      ],
+      [
+       "다른 대역 이웃",
+       0.46
+      ]
+     ]
+    },
+    {
+     "dt": -2.8,
+     "cur": 444,
+     "cand": 451,
+     "cur_rsrp": -81.0,
+     "cand_rsrp": -72.0,
+     "margin": 9.0,
+     "dwell": 5.0,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -2.49,
+     "why": [
+      [
+       "지금 셀 SINR",
+       -1.04
+      ],
+      [
+       "후보 RSRQ",
+       -0.9
+      ],
+      [
+       "다른 대역 이웃",
+       -0.59
+      ]
+     ]
+    },
+    {
+     "dt": 7.2,
+     "cur": 444,
+     "cand": 451,
+     "cur_rsrp": -79.0,
+     "cand_rsrp": -74.0,
+     "margin": 5.0,
+     "dwell": 15.0,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.05,
+     "why": [
+      [
+       "지금 대역",
+       -0.73
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.57
+      ],
+      [
+       "이동수단",
+       0.48
+      ]
+     ]
+    },
+    {
+     "dt": 17.2,
+     "cur": 451,
+     "cand": 491,
+     "cur_rsrp": -81.0,
+     "cand_rsrp": -72.0,
+     "margin": 9.0,
+     "dwell": 10.0,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.04,
+     "why": [
+      [
+       "이웃−지금 셀 차이",
+       0.51
+      ],
+      [
+       "이동수단",
+       0.48
+      ],
+      [
+       "지금 대역",
+       -0.41
+      ]
+     ]
+    },
+    {
+     "dt": 27.2,
+     "cur": 491,
+     "cand": 496,
+     "cur_rsrp": -79.0,
+     "cand_rsrp": -72.0,
+     "margin": 7.0,
+     "dwell": 5.0,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.69,
+     "why": [
+      [
+       "이동수단",
+       0.81
+      ],
+      [
+       "다른 대역 이웃",
+       0.79
+      ],
+      [
+       "지금 대역",
+       -0.74
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "버티다 강제 이동",
+   "sess": "network_log_20261016_175448_subway.csv",
+   "act": "subway",
+   "clock": "10-16 18:05:52",
+   "A": 483,
+   "B": 482,
+   "cls": "새 셀이 분명히 셈",
+   "loss30": 1.25,
+   "delay": 9.0,
+   "steps": [
+    {
+     "dt": -17.5,
+     "net": 483,
+     "net_rsrp": -82.0,
+     "model": 483,
+     "model_val": -82.0,
+     "move": null
+    },
+    {
+     "dt": -12.5,
+     "net": 483,
+     "net_rsrp": -81.0,
+     "model": 483,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": -7.5,
+     "net": 483,
+     "net_rsrp": -81.0,
+     "model": 483,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": -1.0,
+     "net": 483,
+     "net_rsrp": -86.0,
+     "model": 483,
+     "model_val": -86.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 482,
+     "net_rsrp": -79.0,
+     "model": 483,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": 4.0,
+     "net": 482,
+     "net_rsrp": -90.0,
+     "model": 483,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": 9.0,
+     "net": 482,
+     "net_rsrp": -76.0,
+     "model": 482,
+     "model_val": -76.0,
+     "move": "forced"
+    },
+    {
+     "dt": 14.0,
+     "net": 482,
+     "net_rsrp": -80.0,
+     "model": 482,
+     "model_val": -80.0,
+     "move": null
+    },
+    {
+     "dt": 16.4,
+     "net": 2,
+     "net_rsrp": -98.0,
+     "model": 482,
+     "model_val": -96.0,
+     "move": null
+    },
+    {
+     "dt": 19.0,
+     "net": 2,
+     "net_rsrp": -93.0,
+     "model": 482,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 24.0,
+     "net": 2,
+     "net_rsrp": -81.0,
+     "model": 2,
+     "model_val": -81.0,
+     "move": "policy"
+    },
+    {
+     "dt": 29.1,
+     "net": 2,
+     "net_rsrp": -74.0,
+     "model": 2,
+     "model_val": -74.0,
+     "move": null
+    },
+    {
+     "dt": 34.1,
+     "net": 2,
+     "net_rsrp": -87.0,
+     "model": 2,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 36.3,
+     "net": 399,
+     "net_rsrp": -96.0,
+     "model": 2,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 39.1,
+     "net": 399,
+     "net_rsrp": -93.0,
+     "model": 2,
+     "model_val": -95.0,
+     "move": null
+    },
+    {
+     "dt": 44.1,
+     "net": 399,
+     "net_rsrp": -76.0,
+     "model": 2,
+     "model_val": -80.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": 0.0,
+     "cur": 483,
+     "cand": 482,
+     "cur_rsrp": -90.0,
+     "cand_rsrp": -79.0,
+     "margin": 11.0,
+     "dwell": 56.4,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.59,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -0.45
+      ],
+      [
+       "지금 셀에 머문 시간",
+       -0.32
+      ],
+      [
+       "이동수단",
+       0.18
+      ]
+     ]
+    },
+    {
+     "dt": 24.0,
+     "cur": 482,
+     "cand": 2,
+     "cur_rsrp": -88.0,
+     "cand_rsrp": -81.0,
+     "margin": 7.0,
+     "dwell": 15.0,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 1.49,
+     "why": [
+      [
+       "다른 대역 이웃",
+       1.02
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.89
+      ],
+      [
+       "이동수단",
+       0.72
+      ]
+     ]
+    },
+    {
+     "dt": 44.1,
+     "cur": 2,
+     "cand": 399,
+     "cur_rsrp": -80.0,
+     "cand_rsrp": -76.0,
+     "margin": 4.0,
+     "dwell": 20.0,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.26,
+     "why": [
+      [
+       "이동수단",
+       0.71
+      ],
+      [
+       "다른 대역 이웃",
+       -0.45
+      ],
+      [
+       "지금 셀 RSRP",
+       -0.43
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "버티다 강제 이동",
+   "sess": "network_log_20260925_163819_car.csv",
+   "act": "car",
+   "clock": "09-25 16:59:17",
+   "A": 338,
+   "B": 70,
+   "cls": "비슷한 세기",
+   "loss30": 1.25,
+   "delay": 10.5,
+   "steps": [
+    {
+     "dt": -19.6,
+     "net": 338,
+     "net_rsrp": -72.0,
+     "model": 338,
+     "model_val": -72.0,
+     "move": null
+    },
+    {
+     "dt": -14.6,
+     "net": 338,
+     "net_rsrp": -77.0,
+     "model": 338,
+     "model_val": -77.0,
+     "move": null
+    },
+    {
+     "dt": -9.5,
+     "net": 338,
+     "net_rsrp": -91.0,
+     "model": 338,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": -4.5,
+     "net": 338,
+     "net_rsrp": -95.0,
+     "model": 338,
+     "model_val": -95.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 70,
+     "net_rsrp": -92.0,
+     "model": 338,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 0.5,
+     "net": 70,
+     "net_rsrp": -92.0,
+     "model": 338,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 5.5,
+     "net": 70,
+     "net_rsrp": -92.0,
+     "model": 338,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 10.5,
+     "net": 70,
+     "net_rsrp": -80.0,
+     "model": 70,
+     "model_val": -80.0,
+     "move": "forced"
+    },
+    {
+     "dt": 15.5,
+     "net": 70,
+     "net_rsrp": -73.0,
+     "model": 70,
+     "model_val": -73.0,
+     "move": null
+    },
+    {
+     "dt": 20.5,
+     "net": 70,
+     "net_rsrp": -68.0,
+     "model": 70,
+     "model_val": -68.0,
+     "move": null
+    },
+    {
+     "dt": 25.6,
+     "net": 70,
+     "net_rsrp": -79.0,
+     "model": 70,
+     "model_val": -79.0,
+     "move": null
+    },
+    {
+     "dt": 27.5,
+     "net": 94,
+     "net_rsrp": -82.0,
+     "model": 70,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 30.6,
+     "net": 94,
+     "net_rsrp": -82.0,
+     "model": 70,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 35.6,
+     "net": 94,
+     "net_rsrp": -74.0,
+     "model": 94,
+     "model_val": -74.0,
+     "move": "policy"
+    },
+    {
+     "dt": 40.6,
+     "net": 94,
+     "net_rsrp": -72.0,
+     "model": 94,
+     "model_val": -72.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": -9.5,
+     "cur": 338,
+     "cand": 70,
+     "cur_rsrp": -91.0,
+     "cand_rsrp": -87.0,
+     "margin": 4.0,
+     "dwell": 30.1,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -0.75,
+     "why": [
+      [
+       "후보 RSRQ",
+       -0.79
+      ],
+      [
+       "지금 셀 SINR",
+       -0.36
+      ],
+      [
+       "최근 30초 HO 수",
+       0.22
+      ]
+     ]
+    },
+    {
+     "dt": 27.5,
+     "cur": 70,
+     "cand": 94,
+     "cur_rsrp": -87.0,
+     "cand_rsrp": -82.0,
+     "margin": 5.0,
+     "dwell": 17.0,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.64,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -0.93
+      ],
+      [
+       "셀 정보 묵은 정도",
+       -0.24
+      ],
+      [
+       "속도",
+       0.19
+      ]
+     ]
+    },
+    {
+     "dt": 30.6,
+     "cur": 70,
+     "cand": 94,
+     "cur_rsrp": -87.0,
+     "cand_rsrp": -82.0,
+     "margin": 5.0,
+     "dwell": 20.0,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.24,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -1.02
+      ],
+      [
+       "속도",
+       0.42
+      ],
+      [
+       "지금 셀 SINR",
+       0.19
+      ]
+     ]
+    },
+    {
+     "dt": 35.6,
+     "cur": 70,
+     "cand": 94,
+     "cur_rsrp": -82.0,
+     "cand_rsrp": -74.0,
+     "margin": 8.0,
+     "dwell": 25.1,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 1.01,
+     "why": [
+      [
+       "속도",
+       1.06
+      ],
+      [
+       "셀 정보 묵은 정도",
+       0.83
+      ],
+      [
+       "후보 RSRQ",
+       0.49
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "주파수 간 따라감",
+   "sess": "network_log_20260925_072530_car.csv",
+   "act": "car",
+   "clock": "09-25 07:39:47",
+   "A": 135,
+   "B": 196,
+   "cls": "주파수 간",
+   "loss30": 0.0,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -19.1,
+     "net": 135,
+     "net_rsrp": -97.0,
+     "model": 135,
+     "model_val": -97.0,
+     "move": null
+    },
+    {
+     "dt": -14.1,
+     "net": 196,
+     "net_rsrp": -100.0,
+     "model": 196,
+     "model_val": -100.0,
+     "move": "policy"
+    },
+    {
+     "dt": -9.1,
+     "net": 196,
+     "net_rsrp": -100.0,
+     "model": 196,
+     "model_val": -100.0,
+     "move": null
+    },
+    {
+     "dt": -7.7,
+     "net": 135,
+     "net_rsrp": -109.0,
+     "model": 196,
+     "model_val": -112.0,
+     "move": null
+    },
+    {
+     "dt": -4.1,
+     "net": 135,
+     "net_rsrp": -109.0,
+     "model": 196,
+     "model_val": -112.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 196,
+     "net_rsrp": -100.0,
+     "model": 196,
+     "model_val": -100.0,
+     "move": "net"
+    },
+    {
+     "dt": 1.0,
+     "net": 196,
+     "net_rsrp": -100.0,
+     "model": 196,
+     "model_val": -100.0,
+     "move": null
+    },
+    {
+     "dt": 6.0,
+     "net": 196,
+     "net_rsrp": -93.0,
+     "model": 196,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 11.0,
+     "net": 196,
+     "net_rsrp": -93.0,
+     "model": 196,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 16.0,
+     "net": 127,
+     "net_rsrp": -89.0,
+     "model": 127,
+     "model_val": -89.0,
+     "move": "forced"
+    },
+    {
+     "dt": 21.1,
+     "net": 127,
+     "net_rsrp": -89.0,
+     "model": 127,
+     "model_val": -89.0,
+     "move": null
+    },
+    {
+     "dt": 26.1,
+     "net": 127,
+     "net_rsrp": -87.0,
+     "model": 127,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 31.1,
+     "net": 127,
+     "net_rsrp": -87.0,
+     "model": 127,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 36.1,
+     "net": 127,
+     "net_rsrp": -92.0,
+     "model": 127,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 41.1,
+     "net": 127,
+     "net_rsrp": -92.0,
+     "model": 127,
+     "model_val": -92.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": -14.1,
+     "cur": 135,
+     "cand": 196,
+     "cur_rsrp": -108.0,
+     "cand_rsrp": -100.0,
+     "margin": 8.0,
+     "dwell": 100.4,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 2.16,
+     "why": [
+      [
+       "속도",
+       0.81
+      ],
+      [
+       "다른 대역 이웃",
+       0.68
+      ],
+      [
+       "지금 셀 RSRP",
+       0.47
+      ]
+     ]
+    },
+    {
+     "dt": -7.7,
+     "cur": 196,
+     "cand": 135,
+     "cur_rsrp": -112.0,
+     "cand_rsrp": -109.0,
+     "margin": 3.0,
+     "dwell": 6.4,
+     "recent": true,
+     "held": true,
+     "action": "머묾",
+     "gap": -1.63,
+     "why": [
+      [
+       "후보가 최근 떠난 셀인지",
+       -2.24
+      ],
+      [
+       "속도",
+       1.64
+      ],
+      [
+       "지금 셀 RSRP",
+       1.05
+      ]
+     ]
+    },
+    {
+     "dt": -4.1,
+     "cur": 196,
+     "cand": 135,
+     "cur_rsrp": -112.0,
+     "cand_rsrp": -109.0,
+     "margin": 3.0,
+     "dwell": 10.0,
+     "recent": true,
+     "held": true,
+     "action": "머묾",
+     "gap": -1.05,
+     "why": [
+      [
+       "후보가 최근 떠난 셀인지",
+       -2.28
+      ],
+      [
+       "속도",
+       1.57
+      ],
+      [
+       "지금 셀 RSRP",
+       0.72
+      ]
+     ]
+    },
+    {
+     "dt": 1.0,
+     "cur": 196,
+     "cand": 127,
+     "cur_rsrp": -100.0,
+     "cand_rsrp": -96.0,
+     "margin": 4.0,
+     "dwell": 1.0,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -0.64,
+     "why": [
+      [
+       "지금 대역",
+       2.3
+      ],
+      [
+       "다른 대역 이웃",
+       -1.04
+      ],
+      [
+       "후보 RSRQ",
+       -0.63
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "주파수 간 따라감",
+   "sess": "network_log_20260921_141259_subway.csv",
+   "act": "subway",
+   "clock": "09-21 14:25:41",
+   "A": 401,
+   "B": 236,
+   "cls": "주파수 간",
+   "loss30": 0.0,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -18.8,
+     "net": 114,
+     "net_rsrp": -76.0,
+     "model": 114,
+     "model_val": -76.0,
+     "move": "forced"
+    },
+    {
+     "dt": -18.2,
+     "net": 114,
+     "net_rsrp": -76.0,
+     "model": 114,
+     "model_val": -76.0,
+     "move": null
+    },
+    {
+     "dt": -16.8,
+     "net": 5,
+     "net_rsrp": -74.0,
+     "model": 114,
+     "model_val": -75.0,
+     "move": null
+    },
+    {
+     "dt": -13.2,
+     "net": 5,
+     "net_rsrp": -74.0,
+     "model": 114,
+     "model_val": -75.0,
+     "move": null
+    },
+    {
+     "dt": -10.1,
+     "net": 10,
+     "net_rsrp": -85.0,
+     "model": 10,
+     "model_val": -85.0,
+     "move": "forced"
+    },
+    {
+     "dt": -8.2,
+     "net": 10,
+     "net_rsrp": -85.0,
+     "model": 10,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": -3.7,
+     "net": 401,
+     "net_rsrp": -80.0,
+     "model": 10,
+     "model_val": -83.0,
+     "move": null
+    },
+    {
+     "dt": -3.2,
+     "net": 401,
+     "net_rsrp": -80.0,
+     "model": 10,
+     "model_val": -83.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 236,
+     "net_rsrp": -54.0,
+     "model": 236,
+     "model_val": -54.0,
+     "move": "net"
+    },
+    {
+     "dt": 1.8,
+     "net": 236,
+     "net_rsrp": -54.0,
+     "model": 236,
+     "model_val": -54.0,
+     "move": null
+    },
+    {
+     "dt": 6.8,
+     "net": 236,
+     "net_rsrp": -58.0,
+     "model": 236,
+     "model_val": -58.0,
+     "move": null
+    },
+    {
+     "dt": 11.8,
+     "net": 236,
+     "net_rsrp": -58.0,
+     "model": 236,
+     "model_val": -58.0,
+     "move": null
+    },
+    {
+     "dt": 16.9,
+     "net": 73,
+     "net_rsrp": -64.0,
+     "model": 73,
+     "model_val": -64.0,
+     "move": "policy"
+    },
+    {
+     "dt": 21.9,
+     "net": 73,
+     "net_rsrp": -64.0,
+     "model": 73,
+     "model_val": -64.0,
+     "move": null
+    },
+    {
+     "dt": 26.9,
+     "net": 73,
+     "net_rsrp": -77.0,
+     "model": 73,
+     "model_val": -77.0,
+     "move": null
+    },
+    {
+     "dt": 31.9,
+     "net": 73,
+     "net_rsrp": -77.0,
+     "model": 73,
+     "model_val": -77.0,
+     "move": null
+    },
+    {
+     "dt": 37.0,
+     "net": 73,
+     "net_rsrp": -66.0,
+     "model": 73,
+     "model_val": -66.0,
+     "move": null
+    },
+    {
+     "dt": 42.0,
+     "net": 73,
+     "net_rsrp": -66.0,
+     "model": 73,
+     "model_val": -66.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": -8.2,
+     "cur": 10,
+     "cand": 498,
+     "cur_rsrp": -85.0,
+     "cand_rsrp": -80.0,
+     "margin": 5.0,
+     "dwell": 1.9,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -1.53,
+     "why": [
+      [
+       "후보 RSRQ",
+       -0.68
+      ],
+      [
+       "지금 셀 SINR",
+       -0.65
+      ],
+      [
+       "이동수단",
+       0.55
+      ]
+     ]
+    },
+    {
+     "dt": -3.7,
+     "cur": 10,
+     "cand": 0,
+     "cur_rsrp": -83.0,
+     "cand_rsrp": -76.0,
+     "margin": 7.0,
+     "dwell": 6.4,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.42,
+     "why": [
+      [
+       "후보 RSRQ",
+       -0.65
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.54
+      ],
+      [
+       "다른 대역 이웃",
+       -0.43
+      ]
+     ]
+    },
+    {
+     "dt": -3.2,
+     "cur": 10,
+     "cand": 0,
+     "cur_rsrp": -83.0,
+     "cand_rsrp": -76.0,
+     "margin": 7.0,
+     "dwell": 6.9,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.41,
+     "why": [
+      [
+       "후보 RSRQ",
+       -0.67
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.54
+      ],
+      [
+       "다른 대역 이웃",
+       -0.44
+      ]
+     ]
+    },
+    {
+     "dt": 16.9,
+     "cur": 236,
+     "cand": 73,
+     "cur_rsrp": -81.0,
+     "cand_rsrp": -64.0,
+     "margin": 17.0,
+     "dwell": 16.9,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.85,
+     "why": [
+      [
+       "이웃−지금 셀 차이",
+       0.52
+      ],
+      [
+       "다른 대역 이웃",
+       -0.32
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "핑퐁 피함",
+   "sess": "network_log_20260929_135542_car.csv",
+   "act": "car",
+   "clock": "09-29 14:06:40",
+   "A": 296,
+   "B": 263,
+   "cls": "핑퐁",
+   "loss30": 0.0,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -15.1,
+     "net": 296,
+     "net_rsrp": -97.0,
+     "model": 296,
+     "model_val": -97.0,
+     "move": "forced"
+    },
+    {
+     "dt": -10.0,
+     "net": 296,
+     "net_rsrp": -97.0,
+     "model": 296,
+     "model_val": -97.0,
+     "move": null
+    },
+    {
+     "dt": -5.0,
+     "net": 296,
+     "net_rsrp": -94.0,
+     "model": 296,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 263,
+     "net_rsrp": -89.0,
+     "model": 296,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 5.0,
+     "net": 263,
+     "net_rsrp": -98.0,
+     "model": 296,
+     "model_val": -96.0,
+     "move": null
+    },
+    {
+     "dt": 10.0,
+     "net": 263,
+     "net_rsrp": -98.0,
+     "model": 296,
+     "model_val": -96.0,
+     "move": null
+    },
+    {
+     "dt": 15.1,
+     "net": 296,
+     "net_rsrp": -94.0,
+     "model": 296,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 20.1,
+     "net": 296,
+     "net_rsrp": -94.0,
+     "model": 296,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 25.1,
+     "net": 296,
+     "net_rsrp": -96.0,
+     "model": 296,
+     "model_val": -96.0,
+     "move": null
+    },
+    {
+     "dt": 30.1,
+     "net": 296,
+     "net_rsrp": -96.0,
+     "model": 296,
+     "model_val": -96.0,
+     "move": null
+    },
+    {
+     "dt": 32.6,
+     "net": 263,
+     "net_rsrp": -94.0,
+     "model": 296,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 35.2,
+     "net": 263,
+     "net_rsrp": -94.0,
+     "model": 296,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 40.2,
+     "net": 263,
+     "net_rsrp": -94.0,
+     "model": 296,
+     "model_val": -93.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": 0.0,
+     "cur": 296,
+     "cand": 263,
+     "cur_rsrp": -93.0,
+     "cand_rsrp": -89.0,
+     "margin": 4.0,
+     "dwell": 15.1,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.5,
+     "why": [
+      [
+       "지금 셀 RSRQ",
+       -0.25
+      ],
+      [
+       "후보 RSRQ",
+       0.17
+      ],
+      [
+       "다른 대역 이웃",
+       0.13
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "핑퐁 피함",
+   "sess": "network_log_20260929_183716_car.csv",
+   "act": "car",
+   "clock": "09-29 19:07:01",
+   "A": 154,
+   "B": 69,
+   "cls": "핑퐁",
+   "loss30": 0.1,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -16.4,
+     "net": 154,
+     "net_rsrp": -84.0,
+     "model": 154,
+     "model_val": -84.0,
+     "move": null
+    },
+    {
+     "dt": -11.4,
+     "net": 154,
+     "net_rsrp": -87.0,
+     "model": 154,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": -8.4,
+     "net": 69,
+     "net_rsrp": -88.0,
+     "model": 154,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": -6.4,
+     "net": 69,
+     "net_rsrp": -88.0,
+     "model": 154,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": -3.8,
+     "net": 154,
+     "net_rsrp": -91.0,
+     "model": 154,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": -1.3,
+     "net": 154,
+     "net_rsrp": -91.0,
+     "model": 154,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 69,
+     "net_rsrp": -90.0,
+     "model": 154,
+     "model_val": -89.0,
+     "move": null
+    },
+    {
+     "dt": 2.7,
+     "net": 154,
+     "net_rsrp": -92.0,
+     "model": 154,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 3.7,
+     "net": 154,
+     "net_rsrp": -92.0,
+     "model": 154,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 8.7,
+     "net": 154,
+     "net_rsrp": -92.0,
+     "model": 154,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 13.7,
+     "net": 154,
+     "net_rsrp": -94.0,
+     "model": 154,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 18.7,
+     "net": 69,
+     "net_rsrp": -89.0,
+     "model": 154,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": 18.7,
+     "net": 69,
+     "net_rsrp": -89.0,
+     "model": 154,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": 23.0,
+     "net": 154,
+     "net_rsrp": -94.0,
+     "model": 154,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 23.7,
+     "net": 154,
+     "net_rsrp": -94.0,
+     "model": 154,
+     "model_val": -94.0,
+     "move": null
+    },
+    {
+     "dt": 28.8,
+     "net": 154,
+     "net_rsrp": -92.0,
+     "model": 154,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 33.8,
+     "net": 154,
+     "net_rsrp": -86.0,
+     "model": 154,
+     "model_val": -86.0,
+     "move": null
+    },
+    {
+     "dt": 38.8,
+     "net": 154,
+     "net_rsrp": -86.0,
+     "model": 154,
+     "model_val": -86.0,
+     "move": null
+    },
+    {
+     "dt": 43.8,
+     "net": 154,
+     "net_rsrp": -88.0,
+     "model": 154,
+     "model_val": -88.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": -3.8,
+     "cur": 154,
+     "cand": 69,
+     "cur_rsrp": -91.0,
+     "cand_rsrp": -87.0,
+     "margin": 4.0,
+     "dwell": 57.8,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -0.83,
+     "why": [
+      [
+       "후보 RSRQ",
+       -0.27
+      ],
+      [
+       "지금 대역",
+       0.12
+      ],
+      [
+       "최근 30초 HO 수",
+       0.1
+      ]
+     ]
+    },
+    {
+     "dt": -1.3,
+     "cur": 154,
+     "cand": 69,
+     "cur_rsrp": -91.0,
+     "cand_rsrp": -87.0,
+     "margin": 4.0,
+     "dwell": 60.2,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -0.81,
+     "why": [
+      [
+       "후보 RSRQ",
+       -0.32
+      ],
+      [
+       "지금 대역",
+       0.16
+      ],
+      [
+       "지금 셀 RSRQ",
+       -0.13
+      ]
+     ]
+    },
+    {
+     "dt": 2.7,
+     "cur": 154,
+     "cand": 69,
+     "cur_rsrp": -92.0,
+     "cand_rsrp": -87.0,
+     "margin": 5.0,
+     "dwell": 64.3,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -0.88,
+     "why": [
+      [
+       "후보 RSRQ",
+       -0.44
+      ],
+      [
+       "지금 셀 SINR",
+       0.37
+      ],
+      [
+       "다른 대역 이웃",
+       0.27
+      ]
+     ]
+    },
+    {
+     "dt": 3.7,
+     "cur": 154,
+     "cand": 69,
+     "cur_rsrp": -92.0,
+     "cand_rsrp": -87.0,
+     "margin": 5.0,
+     "dwell": 65.2,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -0.88,
+     "why": [
+      [
+       "후보 RSRQ",
+       -0.46
+      ],
+      [
+       "지금 셀 SINR",
+       0.39
+      ],
+      [
+       "다른 대역 이웃",
+       0.28
+      ]
+     ]
+    },
+    {
+     "dt": 8.7,
+     "cur": 154,
+     "cand": 69,
+     "cur_rsrp": -92.0,
+     "cand_rsrp": -87.0,
+     "margin": 5.0,
+     "dwell": 70.3,
+     "recent": false,
+     "held": false,
+     "action": "머묾",
+     "gap": -0.96,
+     "why": [
+      [
+       "후보 RSRQ",
+       -0.57
+      ],
+      [
+       "지금 셀 SINR",
+       0.4
+      ],
+      [
+       "지금 셀 RSRQ",
+       -0.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "건너뜀",
+   "sess": "network_log_20260925_154924_car.csv",
+   "act": "car",
+   "clock": "09-25 16:07:16",
+   "A": 96,
+   "B": 238,
+   "cls": "핑퐁",
+   "loss30": 0.75,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -17.1,
+     "net": 28,
+     "net_rsrp": -101.0,
+     "model": 28,
+     "model_val": -101.0,
+     "move": null
+    },
+    {
+     "dt": -13.2,
+     "net": 96,
+     "net_rsrp": -97.0,
+     "model": 28,
+     "model_val": -97.0,
+     "move": null
+    },
+    {
+     "dt": -12.1,
+     "net": 96,
+     "net_rsrp": -98.0,
+     "model": 28,
+     "model_val": -97.0,
+     "move": null
+    },
+    {
+     "dt": -7.1,
+     "net": 96,
+     "net_rsrp": -98.0,
+     "model": 28,
+     "model_val": -97.0,
+     "move": null
+    },
+    {
+     "dt": -2.1,
+     "net": 96,
+     "net_rsrp": -98.0,
+     "model": 28,
+     "model_val": -98.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 238,
+     "net_rsrp": -92.0,
+     "model": 28,
+     "model_val": -95.0,
+     "move": null
+    },
+    {
+     "dt": 1.2,
+     "net": 96,
+     "net_rsrp": -94.0,
+     "model": 28,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 2.9,
+     "net": 96,
+     "net_rsrp": -94.0,
+     "model": 28,
+     "model_val": -93.0,
+     "move": null
+    },
+    {
+     "dt": 8.2,
+     "net": 96,
+     "net_rsrp": -94.0,
+     "model": 28,
+     "model_val": -97.0,
+     "move": null
+    },
+    {
+     "dt": 13.5,
+     "net": 96,
+     "net_rsrp": -94.0,
+     "model": 28,
+     "model_val": -96.0,
+     "move": null
+    },
+    {
+     "dt": 18.5,
+     "net": 96,
+     "net_rsrp": -89.0,
+     "model": 96,
+     "model_val": -89.0,
+     "move": "forced"
+    },
+    {
+     "dt": 23.5,
+     "net": 96,
+     "net_rsrp": -81.0,
+     "model": 96,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 28.5,
+     "net": 96,
+     "net_rsrp": -72.0,
+     "model": 96,
+     "model_val": -72.0,
+     "move": null
+    },
+    {
+     "dt": 33.5,
+     "net": 96,
+     "net_rsrp": -82.0,
+     "model": 96,
+     "model_val": -82.0,
+     "move": null
+    },
+    {
+     "dt": 34.6,
+     "net": 272,
+     "net_rsrp": -82.0,
+     "model": 96,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 39.2,
+     "net": 272,
+     "net_rsrp": -82.0,
+     "model": 272,
+     "model_val": -82.0,
+     "move": "policy"
+    },
+    {
+     "dt": 44.2,
+     "net": 272,
+     "net_rsrp": -94.0,
+     "model": 272,
+     "model_val": -94.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": 0.0,
+     "cur": 28,
+     "cand": 70,
+     "cur_rsrp": -95.0,
+     "cand_rsrp": -87.0,
+     "margin": 8.0,
+     "dwell": 127.5,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.34,
+     "why": [
+      [
+       "지금 셀에 머문 시간",
+       -0.55
+      ],
+      [
+       "지금 셀 RSRP",
+       0.41
+      ],
+      [
+       "같은 주파수 이웃 수",
+       0.23
+      ]
+     ]
+    },
+    {
+     "dt": 8.2,
+     "cur": 28,
+     "cand": 96,
+     "cur_rsrp": -97.0,
+     "cand_rsrp": -94.0,
+     "margin": 3.0,
+     "dwell": 135.7,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.7,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -0.85
+      ],
+      [
+       "속도",
+       -0.7
+      ],
+      [
+       "지금 셀에 머문 시간",
+       0.59
+      ]
+     ]
+    },
+    {
+     "dt": 34.6,
+     "cur": 96,
+     "cand": 272,
+     "cur_rsrp": -87.0,
+     "cand_rsrp": -82.0,
+     "margin": 5.0,
+     "dwell": 16.2,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.19,
+     "why": [
+      [
+       "지금 대역",
+       0.75
+      ],
+      [
+       "속도",
+       0.23
+      ],
+      [
+       "셀 정보 묵은 정도",
+       -0.14
+      ]
+     ]
+    },
+    {
+     "dt": 39.2,
+     "cur": 96,
+     "cand": 272,
+     "cur_rsrp": -87.0,
+     "cand_rsrp": -82.0,
+     "margin": 5.0,
+     "dwell": 20.7,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.01,
+     "why": [
+      [
+       "지금 대역",
+       0.42
+      ],
+      [
+       "속도",
+       0.33
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.16
+      ]
+     ]
+    },
+    {
+     "dt": 44.2,
+     "cur": 272,
+     "cand": 96,
+     "cur_rsrp": -94.0,
+     "cand_rsrp": -91.0,
+     "margin": 3.0,
+     "dwell": 5.0,
+     "recent": true,
+     "held": false,
+     "action": "머묾",
+     "gap": -3.81,
+     "why": [
+      [
+       "후보가 최근 떠난 셀인지",
+       -3.01
+      ],
+      [
+       "후보 RSRQ",
+       -0.53
+      ],
+      [
+       "지금 셀 SINR",
+       0.41
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "건너뜀",
+   "sess": "network_log_20261001_133919_car.csv",
+   "act": "car",
+   "clock": "10-01 14:13:12",
+   "A": 31,
+   "B": 83,
+   "cls": "새 셀이 분명히 셈",
+   "loss30": 0.75,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -19.9,
+     "net": 31,
+     "net_rsrp": -75.0,
+     "model": 31,
+     "model_val": -75.0,
+     "move": null
+    },
+    {
+     "dt": -14.9,
+     "net": 31,
+     "net_rsrp": -75.0,
+     "model": 31,
+     "model_val": -75.0,
+     "move": null
+    },
+    {
+     "dt": -9.9,
+     "net": 31,
+     "net_rsrp": -72.0,
+     "model": 31,
+     "model_val": -72.0,
+     "move": null
+    },
+    {
+     "dt": -4.8,
+     "net": 31,
+     "net_rsrp": -70.0,
+     "model": 31,
+     "model_val": -70.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 83,
+     "net_rsrp": -83.0,
+     "model": 31,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 0.2,
+     "net": 83,
+     "net_rsrp": -83.0,
+     "model": 31,
+     "model_val": -87.0,
+     "move": null
+    },
+    {
+     "dt": 1.4,
+     "net": 247,
+     "net_rsrp": -79.0,
+     "model": 31,
+     "model_val": -78.0,
+     "move": null
+    },
+    {
+     "dt": 5.2,
+     "net": 247,
+     "net_rsrp": -79.0,
+     "model": 31,
+     "model_val": -78.0,
+     "move": null
+    },
+    {
+     "dt": 10.3,
+     "net": 247,
+     "net_rsrp": -72.0,
+     "model": 247,
+     "model_val": -72.0,
+     "move": "forced"
+    },
+    {
+     "dt": 15.3,
+     "net": 247,
+     "net_rsrp": -71.0,
+     "model": 247,
+     "model_val": -71.0,
+     "move": null
+    },
+    {
+     "dt": 20.3,
+     "net": 247,
+     "net_rsrp": -73.0,
+     "model": 247,
+     "model_val": -73.0,
+     "move": null
+    },
+    {
+     "dt": 25.3,
+     "net": 247,
+     "net_rsrp": -68.0,
+     "model": 247,
+     "model_val": -68.0,
+     "move": null
+    },
+    {
+     "dt": 30.4,
+     "net": 247,
+     "net_rsrp": -70.0,
+     "model": 247,
+     "model_val": -70.0,
+     "move": null
+    },
+    {
+     "dt": 35.4,
+     "net": 247,
+     "net_rsrp": -71.0,
+     "model": 247,
+     "model_val": -71.0,
+     "move": null
+    },
+    {
+     "dt": 40.4,
+     "net": 247,
+     "net_rsrp": -71.0,
+     "model": 247,
+     "model_val": -71.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": 0.0,
+     "cur": 31,
+     "cand": 398,
+     "cur_rsrp": -87.0,
+     "cand_rsrp": -77.0,
+     "margin": 10.0,
+     "dwell": 45.0,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.62,
+     "why": [
+      [
+       "다른 대역 이웃",
+       1.1
+      ],
+      [
+       "속도",
+       -0.36
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.2
+      ]
+     ]
+    },
+    {
+     "dt": 0.2,
+     "cur": 31,
+     "cand": 398,
+     "cur_rsrp": -87.0,
+     "cand_rsrp": -77.0,
+     "margin": 10.0,
+     "dwell": 45.2,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.61,
+     "why": [
+      [
+       "다른 대역 이웃",
+       1.08
+      ],
+      [
+       "속도",
+       -0.35
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.21
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "안 따라감(기타)",
+   "sess": "network_log_20260927_213901_home.csv",
+   "act": "home",
+   "clock": "09-27 21:53:41",
+   "A": 273,
+   "B": 421,
+   "cls": "새 셀이 분명히 셈",
+   "loss30": 1.0,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -17.0,
+     "net": 273,
+     "net_rsrp": -91.0,
+     "model": 273,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": -12.0,
+     "net": 273,
+     "net_rsrp": -91.0,
+     "model": 273,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": -7.0,
+     "net": 273,
+     "net_rsrp": -91.0,
+     "model": 273,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": -1.9,
+     "net": 273,
+     "net_rsrp": -91.0,
+     "model": 273,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 421,
+     "net_rsrp": -88.0,
+     "model": 273,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": 3.1,
+     "net": 421,
+     "net_rsrp": -90.0,
+     "model": 273,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": 8.1,
+     "net": 421,
+     "net_rsrp": -90.0,
+     "model": 273,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": 13.1,
+     "net": 421,
+     "net_rsrp": -90.0,
+     "model": 273,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": 18.1,
+     "net": 421,
+     "net_rsrp": -89.0,
+     "model": 273,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": 23.1,
+     "net": 421,
+     "net_rsrp": -90.0,
+     "model": 273,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 28.1,
+     "net": 421,
+     "net_rsrp": -92.0,
+     "model": 273,
+     "model_val": -91.0,
+     "move": null
+    },
+    {
+     "dt": 33.1,
+     "net": 421,
+     "net_rsrp": -94.0,
+     "model": 273,
+     "model_val": -90.0,
+     "move": null
+    },
+    {
+     "dt": 38.2,
+     "net": 421,
+     "net_rsrp": -95.0,
+     "model": 273,
+     "model_val": -92.0,
+     "move": null
+    },
+    {
+     "dt": 43.2,
+     "net": 421,
+     "net_rsrp": -95.0,
+     "model": 273,
+     "model_val": -91.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": 0.0,
+     "cur": 273,
+     "cand": 421,
+     "cur_rsrp": -91.0,
+     "cand_rsrp": -88.0,
+     "margin": 3.0,
+     "dwell": 879.3,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -1.02,
+     "why": [
+      [
+       "지금 셀에 머문 시간",
+       -0.52
+      ],
+      [
+       "지금 셀 RSRQ",
+       -0.52
+      ],
+      [
+       "이동수단",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "안 따라감(기타)",
+   "sess": "network_log_20260927_205144_car.csv",
+   "act": "car",
+   "clock": "09-27 20:53:34",
+   "A": 50,
+   "B": 384,
+   "cls": "핑퐁",
+   "loss30": 1.56,
+   "delay": null,
+   "steps": [
+    {
+     "dt": -20.0,
+     "net": 50,
+     "net_rsrp": -88.0,
+     "model": 50,
+     "model_val": -88.0,
+     "move": null
+    },
+    {
+     "dt": -15.0,
+     "net": 50,
+     "net_rsrp": -85.0,
+     "model": 50,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": -10.0,
+     "net": 50,
+     "net_rsrp": -80.0,
+     "model": 50,
+     "model_val": -80.0,
+     "move": null
+    },
+    {
+     "dt": -4.9,
+     "net": 50,
+     "net_rsrp": -77.0,
+     "model": 50,
+     "model_val": -77.0,
+     "move": null
+    },
+    {
+     "dt": 0.0,
+     "net": 384,
+     "net_rsrp": -69.0,
+     "model": 50,
+     "model_val": -74.0,
+     "move": null
+    },
+    {
+     "dt": 0.1,
+     "net": 384,
+     "net_rsrp": -69.0,
+     "model": 50,
+     "model_val": -74.0,
+     "move": null
+    },
+    {
+     "dt": 3.0,
+     "net": 50,
+     "net_rsrp": -79.0,
+     "model": 50,
+     "model_val": -79.0,
+     "move": null
+    },
+    {
+     "dt": 5.1,
+     "net": 50,
+     "net_rsrp": -79.0,
+     "model": 50,
+     "model_val": -79.0,
+     "move": null
+    },
+    {
+     "dt": 10.2,
+     "net": 50,
+     "net_rsrp": -81.0,
+     "model": 50,
+     "model_val": -81.0,
+     "move": null
+    },
+    {
+     "dt": 15.2,
+     "net": 50,
+     "net_rsrp": -83.0,
+     "model": 50,
+     "model_val": -83.0,
+     "move": null
+    },
+    {
+     "dt": 16.7,
+     "net": 94,
+     "net_rsrp": -83.0,
+     "model": 50,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": 20.2,
+     "net": 94,
+     "net_rsrp": -83.0,
+     "model": 50,
+     "model_val": -85.0,
+     "move": null
+    },
+    {
+     "dt": 25.3,
+     "net": 94,
+     "net_rsrp": -90.0,
+     "model": 189,
+     "model_val": -90.0,
+     "move": "policy"
+    },
+    {
+     "dt": 30.3,
+     "net": 94,
+     "net_rsrp": -87.0,
+     "model": 189,
+     "model_val": -89.0,
+     "move": null
+    },
+    {
+     "dt": 35.4,
+     "net": 94,
+     "net_rsrp": -83.0,
+     "model": 94,
+     "model_val": -83.0,
+     "move": "policy"
+    },
+    {
+     "dt": 40.4,
+     "net": 94,
+     "net_rsrp": -78.0,
+     "model": 94,
+     "model_val": -78.0,
+     "move": null
+    },
+    {
+     "dt": 44.2,
+     "net": 242,
+     "net_rsrp": -87.0,
+     "model": 94,
+     "model_val": -89.0,
+     "move": null
+    }
+   ],
+   "decisions": [
+    {
+     "dt": 0.0,
+     "cur": 50,
+     "cand": 384,
+     "cur_rsrp": -74.0,
+     "cand_rsrp": -69.0,
+     "margin": 5.0,
+     "dwell": 25.0,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -1.58,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -0.86
+      ],
+      [
+       "지금 셀 RSRQ",
+       -0.52
+      ],
+      [
+       "지금 셀 RSRP",
+       -0.33
+      ]
+     ]
+    },
+    {
+     "dt": 0.1,
+     "cur": 50,
+     "cand": 384,
+     "cur_rsrp": -74.0,
+     "cand_rsrp": -69.0,
+     "margin": 5.0,
+     "dwell": 25.1,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -1.58,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -0.86
+      ],
+      [
+       "지금 셀 RSRQ",
+       -0.52
+      ],
+      [
+       "지금 셀 RSRP",
+       -0.33
+      ]
+     ]
+    },
+    {
+     "dt": 25.3,
+     "cur": 50,
+     "cand": 189,
+     "cur_rsrp": -95.0,
+     "cand_rsrp": -90.0,
+     "margin": 5.0,
+     "dwell": 50.3,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 0.02,
+     "why": [
+      [
+       "지금 셀 RSRQ",
+       0.6
+      ],
+      [
+       "다른 대역 이웃",
+       -0.44
+      ],
+      [
+       "같은 주파수 이웃 수",
+       -0.3
+      ]
+     ]
+    },
+    {
+     "dt": 35.4,
+     "cur": 189,
+     "cand": 94,
+     "cur_rsrp": -93.0,
+     "cand_rsrp": -83.0,
+     "margin": 10.0,
+     "dwell": 10.0,
+     "recent": false,
+     "held": true,
+     "action": "옮김",
+     "gap": 1.08,
+     "why": [
+      [
+       "이웃−지금 셀 차이",
+       0.39
+      ],
+      [
+       "지금 셀 RSRQ",
+       0.32
+      ],
+      [
+       "후보 RSRQ",
+       0.26
+      ]
+     ]
+    },
+    {
+     "dt": 44.2,
+     "cur": 94,
+     "cand": 70,
+     "cur_rsrp": -89.0,
+     "cand_rsrp": -86.0,
+     "margin": 3.0,
+     "dwell": 8.8,
+     "recent": false,
+     "held": true,
+     "action": "머묾",
+     "gap": -0.64,
+     "why": [
+      [
+       "다른 대역 이웃",
+       -0.32
+      ],
+      [
+       "이웃−지금 셀 차이",
+       -0.17
+      ],
+      [
+       "지금 셀 RSRQ",
+       -0.15
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

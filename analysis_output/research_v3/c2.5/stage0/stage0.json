@@ -1,0 +1,132 @@
+{
+ "corr": 2.5,
+ "corr_inter": 0.0,
+ "role_gap_raw": {
+  "inter|0-1s": {
+   "n": 2,
+   "old_med": 9.5,
+   "new_med": 10.0,
+   "before_med": -8.5,
+   "gap_med": 0.25,
+   "gap_mean": 0.25,
+   "gap_ci": [
+    NaN,
+    NaN
+   ],
+   "ctrl_med": 0.0
+  },
+  "inter|1-3s": {
+   "n": 1,
+   "old_med": 24.0,
+   "new_med": 17.0,
+   "before_med": 11.0,
+   "gap_med": -3.5,
+   "gap_mean": -3.5,
+   "gap_ci": [
+    NaN,
+    NaN
+   ],
+   "ctrl_med": 0.0
+  },
+  "inter|3s+": {
+   "n": 3,
+   "old_med": 1.0,
+   "new_med": 4.0,
+   "before_med": -3.0,
+   "gap_med": 2.0,
+   "gap_mean": 0.8333333333333334,
+   "gap_ci": [
+    NaN,
+    NaN
+   ],
+   "ctrl_med": 0.0
+  },
+  "same|0-1s": {
+   "n": 192,
+   "old_med": -3.0,
+   "new_med": 3.0,
+   "before_med": -2.0,
+   "gap_med": 3.5,
+   "gap_mean": 3.5182291666666665,
+   "gap_ci": [
+    3.0,
+    4.0
+   ],
+   "ctrl_med": 0.0
+  },
+  "same|1-3s": {
+   "n": 127,
+   "old_med": -4.0,
+   "new_med": 4.0,
+   "before_med": -4.0,
+   "gap_med": 4.0,
+   "gap_mean": 4.755905511811024,
+   "gap_ci": [
+    3.5,
+    5.0
+   ],
+   "ctrl_med": 0.0
+  },
+  "same|3s+": {
+   "n": 154,
+   "old_med": -6.0,
+   "new_med": 5.0,
+   "before_med": -6.0,
+   "gap_med": 6.0,
+   "gap_mean": 6.386363636363637,
+   "gap_ci": [
+    5.5,
+    6.5
+   ],
+   "ctrl_med": 0.0
+  }
+ },
+ "after_corr": {
+  "n": 192,
+  "old_med": -0.5,
+  "new_med": 0.5,
+  "before_med": 0.5,
+  "profile": {
+   "-2": {
+    "old": 0.0,
+    "new": 0.5,
+    "n_old": 160,
+    "n_new": 141
+   },
+   "-1": {
+    "old": 0.0,
+    "new": 0.5,
+    "n_old": 192,
+    "n_new": 192
+   },
+   "1": {
+    "old": -0.5,
+    "new": 1.0,
+    "n_old": 192,
+    "n_new": 192
+   },
+   "2": {
+    "old": -0.5,
+    "new": 1.0,
+    "n_old": 188,
+    "n_new": 191
+   }
+  }
+ },
+ "counts": {
+  "candidate_moments": 568,
+  "case_A": 266,
+  "case_B": 302,
+  "by_act": {
+   "car": 310,
+   "subway": 214,
+   "walking": 24,
+   "home": 20
+  },
+  "stage1_n": 1949,
+  "stage1_pp_share": 0.18111852231913803,
+  "stage1_cand_share_intra": 0.07215939687668282,
+  "stage1_inter_n": 92
+ },
+ "elapsed_s": 1.5
+}

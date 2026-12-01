@@ -92,8 +92,8 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
-            android:text="속도 측정 (3초 다운로드)"
-            android:checked="false"
+            android:text="속도 측정"
+            android:checked="true"
             android:textSize="13sp" />
 
         <Spinner

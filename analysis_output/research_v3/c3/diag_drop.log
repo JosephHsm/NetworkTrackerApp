@@ -1,0 +1,24 @@
+=== other_band
+작업 5
+  joint_drop-other_band k3: 95s  (1.7분)
+  joint_drop-other_band k2: 113s  (2.0분)
+  joint_drop-other_band k1: 151s  (2.7분)
+  joint_drop-other_band k0: 152s  (2.7분)
+  joint_drop-other_band k4: 154s  (4.3분)
+끝
+=== act,speed
+작업 5
+  joint_drop-act+speed k3: 100s  (1.8분)
+  joint_drop-act+speed k2: 114s  (2.0분)
+  joint_drop-act+speed k1: 133s  (2.3분)
+  joint_drop-act+speed k0: 134s  (2.3분)
+  joint_drop-act+speed k4: 87s  (3.2분)
+끝
+=== other_band,act,speed
+작업 5
+  joint_drop-other_band+act+speed k3: 62s  (1.1분)
+  joint_drop-other_band+act+speed k2: 74s  (1.3분)
+  joint_drop-other_band+act+speed k0: 85s  (1.5분)
+  joint_drop-other_band+act+speed k1: 86s  (1.5분)
+  joint_drop-other_band+act+speed k4: 56s  (2.0분)
+끝

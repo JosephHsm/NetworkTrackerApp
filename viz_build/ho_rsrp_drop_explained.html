@@ -1,0 +1,975 @@
+<title>핸드오버 뒤 RSRP 하락의 정체</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 줄 답 → 숫자 3개 → 실제 사례 그림 → 근거 그림 3개 → 정리. 한 열, 폭 880px */
+:root {
+  --bg: #f6f7f9; --paper: #ffffff; --ink: #1b1f27; --ink-2: #5b6372; --rule: #dde1e8; --grid: #eceff3;
+  --old: #f47230; --new: #257de0; --aqua: #00b894; --neutral: #a3abb8; --app: #1b1f27; --gap: rgba(27,31,39,.06);
+  --hl: #fff4d6;
+  --f-head: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif;
+  --f-body: "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --paper: #1a1e26; --ink: #eceef2; --ink-2: #9aa3b2; --rule: #2c323d; --grid: #252a33;
+  --old: #e76624; --new: #338ced; --aqua: #00a888; --neutral: #6b7383; --app: #eceef2; --gap: rgba(255,255,255,.06);
+  --hl: #3a3214; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --paper: #1a1e26; --ink: #eceef2; --ink-2: #9aa3b2; --rule: #2c323d; --grid: #252a33;
+  --old: #e76624; --new: #338ced; --aqua: #00a888; --neutral: #6b7383; --app: #eceef2; --gap: rgba(255,255,255,.06);
+  --hl: #3a3214; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); line-height: 1.6; }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1 { font-family: var(--f-head); font-size: clamp(1.5rem, 3.6vw, 2.1rem); line-height: 1.25; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--f-head); font-size: 1.12rem; margin: 0 0 4px; text-wrap: balance; }
+.meta { color: var(--ink-2); font-size: .82rem; margin: 6px 0 0; }
+.answer { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; font-size: 1.06rem; }
+.answer b { background: var(--hl); padding: 0 3px; border-radius: 3px; }
+.answer ul { margin: 10px 0 0; padding-left: 1.2em; font-size: .95rem; color: var(--ink-2); }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.kpi { padding: 4px 2px; border-top: 2px solid var(--ink); }
+.kpi .v { font-family: var(--f-num); font-size: 1.9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: .85rem; color: var(--ink-2); }
+section.fig { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; min-width: 0; }
+.cap { color: var(--ink-2); font-size: .88rem; margin: 0 0 10px; }
+.note { font-size: .85rem; color: var(--ink-2); margin: 10px 0 0; }
+.note li { margin: 2px 0; }
+.chart { width: 100%; overflow-x: auto; }
+svg { display: block; width: 100%; height: auto; font-family: var(--f-body); }
+svg text { fill: var(--ink-2); font-size: 12px; }
+svg .t-ink { fill: var(--ink); }
+svg .num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.two > div { min-width: 0; }
+.sub { font-size: .9rem; font-weight: 700; margin: 0 0 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin: 0 0 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.ln { width: 18px; height: 0; border-top: 3px solid var(--app); display: inline-block; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.ring { width: 10px; height: 10px; border-radius: 50%; display: inline-block; box-sizing: border-box; }
+.wrapup { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; }
+.wrapup ul { margin: 6px 0 0; padding-left: 1.2em; }
+.wrapup li { margin: 4px 0; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font-size: .8rem; padding: 6px 9px; border-radius: 6px; max-width: 260px; line-height: 1.45; z-index: 20; }
+.hit { fill: transparent; cursor: default; }
+.hit:hover + .mark, .mark:hover { opacity: .85; }
+@media (max-width: 640px) { .two, .kpis { grid-template-columns: 1fr; } .kpi .v { font-size: 1.6rem; } }
+/* 12/01 추가분 */
+:root { --yel: #f2a600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --yel: #d28e05; } }
+:root[data-theme="dark"] { --yel: #d28e05; }
+.say { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--new); border-radius: 10px; padding: 16px 20px; }
+.say ol { margin: 8px 0 0; padding-left: 1.3em; }
+.say li { margin: 8px 0; }
+.say li b { background: var(--hl); padding: 0 3px; border-radius: 3px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; }
+.toc a { color: var(--ink); text-decoration: none; border: 1px solid var(--rule); background: var(--paper); border-radius: 999px; padding: 4px 12px; }
+.toc a:hover { border-color: var(--ink-2); }
+.part { font-family: var(--f-head); font-size: 1.35rem; margin: 18px 0 0; padding-top: 14px; border-top: 2px solid var(--ink); scroll-margin-top: 12px; }
+.part small { display: block; font-family: var(--f-body); font-size: .88rem; font-weight: 400; color: var(--ink-2); margin-top: 2px; }
+.q { font-size: .92rem; color: var(--ink-2); margin: 0; }
+.q b { color: var(--ink); }
+.box3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 4px; }
+.box3 > div { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; font-size: .86rem; }
+.box3 .h { font-weight: 700; margin-bottom: 2px; }
+table.st { width: 100%; border-collapse: collapse; font-size: .86rem; }
+table.st th, table.st td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.st th { color: var(--ink-2); font-weight: 500; font-size: .8rem; }
+.tag { display: inline-block; font-size: .75rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rule); white-space: nowrap; }
+.tag.ok { border-color: var(--aqua); }
+.tag.half { border-color: var(--yel); }
+.tag.no { border-color: var(--old); }
+.scene { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 12px; }
+.scene:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.scene h3 { font-size: .98rem; margin: 0 0 2px; }
+.scene .why { font-size: .86rem; margin: 6px 0 0; padding-left: 1.2em; }
+.scene .why li { margin: 2px 0; }
+@media (max-width: 640px) { .box3 { grid-template-columns: 1fr; } }
+.hb { display: grid; grid-template-columns: 210px 1fr 70px; align-items: center; gap: 4px 10px; font-size: .86rem; margin: 4px 0; }
+.hb .bar { height: 18px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.hb .v { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.hb .k small { display: block; color: var(--ink-2); font-size: .76rem; }
+.track { background: var(--grid); border-radius: 0 4px 4px 0; }
+table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) { .hb { grid-template-columns: 130px 1fr 56px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>핸드오버 뒤 RSRP가 떨어져 보이는 이유</h1>
+    <p class="meta">LG U+ LTE 측정 31세션 · 같은 주파수 핸드오버 1,894건 · 2026-12-01 분석</p>
+  </header>
+
+  <div class="say">
+    <h2>말로 설명할 때 (12/01 갱신)</h2>
+    <ol>
+      <li><b>핸드오버는 원래 셀이 급하게 약해지는 순간에 일어남.</b> 그래프는 "약해지기 전 원래 셀 값"과 "옮긴 뒤 새 셀 값"을 이어 그려서 떨어진 것처럼 보임. 같은 순간끼리 비교하면 새 셀이 더 센 경우가 대부분 → <a href="#p2">1부·2부</a></li>
+      <li><b>우리 앱 값은 모뎀 → 안드로이드 OS를 거쳐 나온 값.</b> 같은 셀이라도 이웃일 때 약 2.5 dB 낮게 나옴. 망이 받는 모뎀 값(공개 데이터)엔 이 차이 없음 → <a href="#p3">3부</a> (교수님 피드백 2번)</li>
+      <li><b>기지국 히스테리시스는 "이웃이 더 세야 옮김" 조건.</b> 약한 셀로 옮기게 만들지 않음. 같은 순간 비교에서 약한 셀로 간 건 7% 정도이고, 일부 셀 쌍에 몰려 있어서 셀 쌍별 설정일 가능성 → <a href="#p4">4부</a> (3번)</li>
+      <li><b>모델은 사실상 "망 핸드오버를 따라갈지, 미룰지" 정하는 모델.</b> 핑퐁은 98% 줄였지만, 따라갈 때 중앙값 7초 늦어서 신호 손해가 남 → <a href="#p5">5부</a> (1번·4번)</li>
+    </ol>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <a href="#p1">1부. 떨어져 보이는 현상 (그림 1~4)</a>
+    <a href="#p2">2부. 앱 v1.4로 다시 확인 (그림 5)</a>
+    <a href="#p3">3부. 앱 값 vs 모뎀 값 (그림 6)</a>
+    <a href="#p4">4부. 기지국 히스테리시스 (그림 7~8)</a>
+    <a href="#p5">5부. 모델은 왜 그렇게 판단했나 (그림 9~13)</a>
+    <a href="#p6">6부. 피드백 반영 현황</a>
+    <a href="#p7">7부. 남은 이슈와 진행 순서</a>
+    <a href="#p8">8부. 다시 돌린 결과 (미국 데이터 포함)</a>
+  </nav>
+
+  <h2 class="part" id="p1">1부. 핸드오버 뒤 RSRP가 떨어져 보이는 현상<small>11/30 작성분. 12/01 v1.4 확인 결과는 2부에 덧붙임</small></h2>
+
+  <div class="answer">
+    망이 더 약한 셀로 옮긴 게 아님. 앱이 셀 정보를 5초마다만 읽어서 <b>옮기기 직전 값이 평균 7초 전 값</b>임.
+    그 7초 사이에 원래 셀은 이미 크게 약해졌는데, 그래프는 "7초 전 좋던 값 → 옮긴 뒤 값"을 바로 이어 그려서 떨어진 것처럼 보임.
+    <ul>
+      <li>옮긴 직후(같은 순간)에 두 셀을 비교하면 새 셀이 더 센 경우가 대부분</li>
+      <li>추가로 같은 셀이라도 이웃 목록에 있을 때는 약 2 dB 낮게 찍힘 → 옮기기 직전 목표 셀이 더 약해 보이는 착시를 키움</li>
+      <li>(12/01 추가) 앱 v1.4 세션으로 다시 보니 직전 값이 3.5초 전으로 줄어도 절반이 떨어져 보임 → 시차만이 아니라 "핸드오버 순간 원래 셀이 급하게 떨어지는 것"이 함께 작용. 2부 참고</li>
+    </ul>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">52%</div><div class="l">옮긴 뒤 서빙 RSRP가 떨어져 보인 핸드오버 (986 / 1,894건)</div></div>
+    <div class="kpi"><div class="v">6.8초</div><div class="l">옮기기 직전 셀 정보가 실제 측정된 지 지난 시간 (중앙값). 1초 안쪽은 0.5%뿐</div></div>
+    <div class="kpi"><div class="v">69%</div><div class="l">떨어져 보인 건 중 옮긴 직후 실제로는 새 셀이 더 셌던 비율</div></div>
+  </div>
+
+  <section class="fig">
+    <h2>그림 1. 실제 사례: 2026-09-14 차량, 17:36:41 핸드오버 (PCI 396 → 355)</h2>
+    <p class="cap">리포트 그래프는 검은 선처럼 −73 → −80으로 떨어진 것처럼 그림. 그런데 −73은 17:36:34에 측정된 값이고, 그 뒤 7초 동안 측정이 없었음.</p>
+    <div class="legend">
+      <span><i class="ln"></i>리포트 그래프의 서빙 RSRP</span>
+      <span><i class="dot" style="background:var(--old)"></i>원래 셀 396</span>
+      <span><i class="dot" style="background:var(--new)"></i>새 셀 355</span>
+      <span><i class="ring" style="border:2px solid var(--ink-2)"></i>빈 원 = 이웃 목록에서 읽은 값</span>
+    </div>
+    <div class="chart"><svg id="f1" viewBox="0 0 820 330" role="img" aria-label="실제 핸드오버 사례 시간 그래프"></svg></div>
+    <ul class="note">
+      <li>옮긴 직후 같은 순간 비교: 새 셀 −80 vs 원래 셀 −87 (이웃 값 2 dB 보정해도 −85) → 망은 더 센 셀로 옮겼음</li>
+      <li>원래 셀은 측정 없는 7초 동안 −73 → 약 −85로 12 dB 정도 떨어짐</li>
+      <li>점선은 앞뒤 측정을 직선으로 이은 것. 그 사이 실제 모양은 모름</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 2. 직전 값이 오래될수록 "떨어져 보이는" 비율이 커짐</h2>
+    <p class="cap">핸드오버 직전 셀 정보가 실제 측정된 뒤 몇 초 지났는지로 나눔 (같은 주파수 1,894건)</p>
+    <div class="two">
+      <div><p class="sub">옮긴 뒤 RSRP가 떨어져 보인 비율</p><div class="chart"><svg id="f2a" viewBox="0 0 400 250" role="img" aria-label="직전 값 경과 시간별 떨어져 보인 비율"></svg></div></div>
+      <div><p class="sub">그 사이 원래 셀이 실제로 변한 정도 (중앙값)</p><div class="chart"><svg id="f2b" viewBox="0 0 400 250" role="img" aria-label="직전 값 경과 시간별 원래 셀 변화"></svg></div></div>
+    </div>
+    <ul class="note">
+      <li>2초 안쪽이면 30%만 떨어져 보임. 8~10초면 63%</li>
+      <li>원래 셀 변화 = 옮긴 직후 이웃 목록의 원래 셀 값(+2 dB 보정) − 직전 서빙 값</li>
+      <li>10초 넘는 건 수집이 끊긴 구간이 섞여 있어 경향이 흐려짐</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 3. 떨어져 보인 986건, 옮긴 직후 같은 순간에 비교하면</h2>
+    <p class="cap">새 서빙 값 vs 같은 행 이웃 목록의 원래 셀 값(+2 dB 보정). 차이 1 dB 미만은 "비슷함"</p>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--new)"></i>새 셀이 더 셈</span>
+      <span><i class="sw" style="background:var(--aqua)"></i>원래 셀이 목록에서 사라짐</span>
+      <span><i class="sw" style="background:var(--neutral)"></i>비슷함</span>
+      <span><i class="sw" style="background:var(--old)"></i>원래 셀이 더 셈</span>
+    </div>
+    <div class="chart"><svg id="f3" viewBox="0 0 820 92" role="img" aria-label="떨어져 보인 핸드오버의 직후 비교"></svg></div>
+    <p class="note">4건 중 3건은 망 판단이 맞았음. 나머지 19%는 이웃 값 측정 오차나 셀 정보 시차가 남아 있는 경우로 보임 (따로 확인 필요)</p>
+  </section>
+
+  <section class="fig">
+    <h2>그림 4. 이웃 값이 낮게 찍히는 건 폰(안드로이드) 쪽 문제로 보임</h2>
+    <p class="cap">같은 셀이 서빙일 때 값 − 이웃일 때 값. 핸드오버 앞뒤 두 측정이 거의 같은 시각인 건만 비교</p>
+    <div class="chart"><svg id="f4" viewBox="0 0 820 150" role="img" aria-label="서빙과 이웃 값 차이 비교"></svg></div>
+    <ul class="note">
+      <li>우리 폰: 두 측정 간격 1초 미만 50건 → 서빙일 때가 약 2 dB 높음. 간격이 길면 4~6 dB로 커지는데 대부분 시간차 때문</li>
+      <li>공개 데이터: 방글라데시 LTE 드라이브 테스트(전문 장비 XCAL-M, Galaxy S10). 폰이 망에 실제로 보낸 측정 보고 111건 → 차이 없음</li>
+      <li>공개 데이터에선 옮기기 직전 목표 셀이 +4 dB 셌음. 그 망 설정(A3 offset 1 dB + 히스테리시스 1 dB, TTT 320ms)과 맞음</li>
+      <li>한국 공공데이터: 통신 품질평가 속도 통계만 공개돼 있고 셀별 서빙·이웃 측정 원시 데이터는 못 찾음 → 교차검사 불가</li>
+    </ul>
+  </section>
+
+  <div class="wrapup">
+    <h2>정리</h2>
+    <ul>
+      <li>"옮긴 뒤 RSRP가 떨어져 보임" → 주원인은 5초 주기 수집으로 생긴 시차. 망이 잘못 옮긴 경우는 일부</li>
+      <li>"옮기기 직전 목표 셀이 더 약해 보임" → 시차 + 이웃 값이 약 2 dB 낮게 찍히는 것 두 가지가 겹친 결과</li>
+      <li>망이 받는 측정값(모뎀 보고)에는 2 dB 차이가 없어 보임 → 안드로이드 API가 주는 이웃 값 쪽 문제로 추정</li>
+      <li>할 일: 앱 v1.4(1초마다 셀 정보 갱신)로 새로 측정해서 직전 값 시차를 1초 안으로 줄여 다시 확인</li>
+      <li>할 일: 3차 연구 이웃 값 보정 +3 dB → +2 dB로 바꿀지 검토</li>
+      <li>(12/01 추가) v1.4는 이미 10/16·10/25 세션 3개에 적용돼 있었음 → 2부에서 확인. 시차를 줄여도 떨어져 보이는 비율은 그대로라 위 첫 줄은 "시차 + 핸드오버 순간 원래 셀 급락"으로 고쳐 읽기</li>
+    </ul>
+  </div>
+
+  <!-- ───────────── 2부 ───────────── -->
+  <h2 class="part" id="p2">2부. 앱 v1.4(1초 셀 정보 버퍼) 세션으로 다시 확인<small>10/16 지하철·도보, 10/25 차량 · 같은 주파수 핸드오버 174건</small></h2>
+  <p class="q"><b>물음:</b> 직전 값이 오래돼서 떨어져 보인 거라면, 셀 정보를 1초마다 읽는 v1.4에선 덜 떨어져 보여야 함. 정말 그런가?</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">7.2→3.5초</div><div class="l">핸드오버 직전 값이 측정된 뒤 지난 시간 (중앙값). v1.3 → v1.4로 절반이 됨</div></div>
+    <div class="kpi"><div class="v">52%→52%</div><div class="l">그런데 떨어져 보인 비율은 그대로. 직전 값이 2초 안쪽이어도 55%</div></div>
+    <div class="kpi"><div class="v">−7.5 dB</div><div class="l">떨어져 보인 90건에서 직전 값 이후 원래 셀이 실제로 떨어진 정도 (중앙값, 이웃 값 +2.5 보정)</div></div>
+  </div>
+
+  <section class="fig">
+    <h2>그림 5. 핸드오버는 원래 셀이 무너지는 순간에 일어남</h2>
+    <p class="cap">개념도. 숫자는 v1.4 떨어져 보인 90건의 중앙값으로 맞춤 (직전 값은 핸드오버 약 2초 전, 원래 셀은 그 사이 7.5 dB 하락, 같은 순간 새 셀이 1.5 dB 셈)</p>
+    <div class="legend">
+      <span><i class="ln"></i>리포트 그래프가 그리는 선</span>
+      <span><i class="sw" style="background:var(--old)"></i>원래 셀 (실제)</span>
+      <span><i class="sw" style="background:var(--new)"></i>새 셀 (실제)</span>
+    </div>
+    <div class="chart"><svg id="f5" viewBox="0 0 820 300" role="img" aria-label="핸드오버 순간 원래 셀 급락 개념도"></svg></div>
+    <ul class="note">
+      <li>망은 원래 셀이 약해져서 "이웃이 더 세다"는 조건이 맞을 때 옮김. 그래서 옮기는 순간은 늘 원래 셀이 떨어지고 있는 순간</li>
+      <li>그래프 앞 점은 떨어지기 전 원래 셀 값, 뒤 점은 새 셀 값 → 새 셀이 "지금의 원래 셀"보단 세도, "아까의 원래 셀"보단 약할 수 있음</li>
+      <li>같은 순간 비교에서 새 셀이 더 셈: v1.3 81%, v1.4 65%. v1.4는 174건·세션 3개(지하철 위주)라 아직 표본이 작음</li>
+      <li>v1.4도 원래 셀의 직전 값(prev_rsrp_dbm)은 1초 버퍼가 아니라 직전 행 값 → 앱에서 원래 셀 값도 1초 버퍼로 저장하면 더 정확히 볼 수 있음</li>
+    </ul>
+  </section>
+
+  <!-- ───────────── 3부 ───────────── -->
+  <h2 class="part" id="p3">3부. 앱에서 보는 값과 모뎀이 망에 보내는 값은 다른가<small>교수님 피드백 2번: "기지국과는 물리 계층에서 오가는데 우리는 OS 넘어 앱 계층에서 보니까 그 차이 아닐까"</small></h2>
+
+  <section class="fig">
+    <h2>그림 6. 값이 오가는 길은 두 갈래</h2>
+    <p class="cap">망은 위쪽 길(모뎀 측정 보고)로 핸드오버를 정하고, 우리는 아래쪽 길(안드로이드 API)로만 값을 봄</p>
+    <div class="chart"><svg id="f6a" viewBox="0 0 820 230" role="img" aria-label="모뎀 측정 보고와 앱 경로 비교 그림"></svg></div>
+    <p class="sub" style="margin-top:14px">같은 셀이 서빙일 때 값 − 이웃일 때 값 (핸드오버 앞뒤 측정이 1.5초 안인 93건)</p>
+    <div class="chart"><svg id="f6b" viewBox="0 0 820 330" role="img" aria-label="조건별 서빙 이웃 차이"></svg></div>
+    <ul class="note">
+      <li>대역·신호 세기·이동수단과 상관없이 2~3 dB로 거의 일정함 (세기 −80 이상은 19건뿐이라 4.0은 흔들림이 큼)</li>
+      <li>이웃 값이 늦게 갱신돼서 생긴 차이도 아님: 연속 측정에서 값이 그대로인 비율 서빙 10% · 이웃 11%로 같음</li>
+      <li>망이 받는 모뎀 값(공개 데이터)에는 차이가 없음 → OS·앱 쪽 경로에서 이웃 값이 일정하게 낮게 나오는 것으로 봄</li>
+      <li>한계: 공개 데이터는 폰(S10)·통신사·나라가 다름. 확정하려면 같은 폰에서 모뎀 로그(QXDM, MobileInsight 등, 루팅 필요)와 앱 값을 같이 찍어 봐야 함</li>
+    </ul>
+  </section>
+
+  <!-- ───────────── 4부 ───────────── -->
+  <h2 class="part" id="p4">4부. 기지국 히스테리시스 때문에 약한 셀로 넘어가나<small>교수님 피드백 3번: "기지국이 히스테리시스 같은 걸 넣어 놔서 이런 현상이 생기나"</small></h2>
+
+  <section class="fig">
+    <h2>그림 7. 히스테리시스·TTT는 "새 셀이 확실히 더 셀 때까지 기다림"</h2>
+    <p class="cap">개념도. LTE A3 조건: 이웃 &gt; 서빙 + offset + 히스테리시스, 이 상태가 TTT 동안 유지되면 핸드오버</p>
+    <div class="chart"><svg id="f7" viewBox="0 0 820 290" role="img" aria-label="A3 히스테리시스 개념도"></svg></div>
+    <ul class="note">
+      <li>히스테리시스와 TTT는 핸드오버를 조금 늦출 뿐이고, 옮기는 순간 새 셀은 서빙보다 offset+히스테리시스만큼 더 셈</li>
+      <li>그래서 히스테리시스로는 "약한 셀로 넘어가는" 현상이 생기지 않음</li>
+      <li>약한 셀로 넘어가는 건 망이 다른 기준을 쓸 때: A4(이웃이 절대 기준만 넘으면 이동, 주로 다른 주파수·부하 분산용), 셀 쌍별 offset</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 8. 실제 망 설정과 핸드오버 순간 값을 연결해 보면</h2>
+    <p class="cap">핸드오버 순간 목표 셀이 서빙보다 약했던 비율. 공개 데이터는 핸드오버 명령 1초 안의 모뎀 측정 보고 기준, 우리는 핸드오버 직후 같은 행 비교(이웃 값 +2 보정, 3 dB 이상 약하면 약함)</p>
+    <div class="chart"><svg id="f8" viewBox="0 0 820 200" role="img" aria-label="설정별 약한 셀 이동 비율"></svg></div>
+    <ul class="note">
+      <li>공개 데이터 A3 설정(offset 1 dB + 히스테리시스 1 dB, TTT 320ms): 150건 중 약한 셀로 간 건 0건, 목표가 중앙값 +4 dB 셈</li>
+      <li>우리 데이터: 같은 순간 새 셀이 중앙값 +3 dB 셈, 79%가 새 셀이 더 셈 → A3 기준 2~3 dB 정도 설정과 맞음</li>
+      <li>우리 데이터의 약한 셀 이동 7%(93건): 같은 셀 쌍에서 또 약하게 넘어간 비율 17% (평소 7%) → 일부 셀 쌍에 별도 설정이 걸려 있을 가능성. LG U+ 설정값은 공개 안 돼 있어 확인 못 함</li>
+      <li>이때 원래 셀은 중앙값 −86 dBm으로 약하지 않았음 → 신호가 약해서 급하게 옮긴 경우는 아님</li>
+    </ul>
+  </section>
+
+  <!-- ───────────── 5부 ───────────── -->
+  <h2 class="part" id="p5">5부. 모델은 왜 그렇게 판단했나<small>교수님 피드백 1번(대표 장면 따라가기)·4번(상황 나누기), 랩 토의(상황별로 결과가 잘 나오나)</small></h2>
+  <p class="q"><b>읽는 법:</b> 모델 = 3차 연구 DQN(구성 A). 5분할 각 회차의 시험 세션에서 실제 망 핸드오버 1,987건마다 "모델은 그 셀에 언제·어떻게 갔나"를 봄. <b>30초 손해</b> = 핸드오버 뒤 30초 동안 (망이 붙은 셀 RSRP − 모델이 고른 셀 RSRP) 평균. 0이면 망과 같고, 클수록 모델 쪽이 약함</p>
+
+  <section class="fig">
+    <h2>그림 9. 망 핸드오버 1,987건, 모델은 이렇게 했음</h2>
+    <div class="box3">
+      <div><div class="h">따라감</div>같이 이동 · 늦게 따라감 · 버티다 강제 이동 · 주파수 간(규칙상 그대로)</div>
+      <div><div class="h">다른 데서 만남</div>합류(다른 셀에서 버티다 망이 옮길 때 맞춰짐) · 모델이 먼저 가 있음</div>
+      <div><div class="h">안 따라감</div>건너뜀(그다음 셀로 바로) · 핑퐁 피함(망이 갔다 오는 동안 머묾)</div>
+    </div>
+    <div class="two">
+      <div><p class="sub">건수</p><div class="chart"><svg id="f9a" viewBox="0 0 400 330" role="img" aria-label="케이스별 건수"></svg></div></div>
+      <div><p class="sub">30초 손해 (dB, 평균)</p><div class="chart"><svg id="f9b" viewBox="0 0 400 330" role="img" aria-label="케이스별 30초 손해"></svg></div></div>
+    </div>
+    <ul class="note">
+      <li>손해는 거의 "늦게 따라감(중앙값 7.2초 늦음, 4건 중 1건은 11.6초 넘게)"과 "버티다 강제 이동(중앙값 10초 뒤)"에서 나옴</li>
+      <li>강제 이동 = 원래 셀이 앱 이웃 목록에서 빠져서 재생 환경이 어쩔 수 없이 옮긴 것</li>
+      <li>모델이 망이 안 한 이동을 스스로 한 건 712건 중 55건뿐 → 모델은 새 길을 찾기보다 "망을 언제 따라갈지"를 정함</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 10. 대표 장면 다섯 개</h2>
+    <p class="cap">위 줄 = 망이 붙어 있던 셀, 아래 줄 = 모델이 고른 셀. 같은 색 = 같은 셀. ● 옮김 결정, ○ 머묾 결정, 옆 숫자 = 점수 차이(옮김 − 머묾, +면 옮기는 쪽, 0 근처면 거의 동점)</p>
+    <div id="scenes"></div>
+  </section>
+
+  <section class="fig">
+    <h2>그림 11. 후보 셀이 얼마나 세야 옮기나</h2>
+    <p class="cap">모델 결정 2,413번을 "후보 − 지금 셀" 차이로 나눠서 옮김을 고른 비율</p>
+    <div class="chart"><svg id="f11" viewBox="0 0 820 230" role="img" aria-label="차이별 옮김 비율"></svg></div>
+    <ul class="note">
+      <li>차이가 클수록 잘 옮김. 망 A3 기준(약 3 dB)보다 훨씬 보수적: 5 dB 넘어도 4번 중 1번만 옮김</li>
+      <li>후보가 최근 떠난 셀이면 몇 dB가 세도 한 번도 안 옮김(0%) → 핑퐁이 98% 줄어든 이유</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 12. 판단을 가장 많이 흔든 입력</h2>
+    <p class="cap">결정마다 입력 하나를 "보통 값"(전체 중앙값)으로 바꿨을 때 점수 차이가 바뀐 크기의 평균. 클수록 그 입력에 많이 기댐</p>
+    <div class="chart"><svg id="f12" viewBox="0 0 820 330" role="img" aria-label="입력별 영향"></svg></div>
+    <ul class="note">
+      <li>신호 차이(이웃−지금 셀)보다 "다른 대역 이웃 정보"에 훨씬 많이 기댐. 이동수단·속도도 비슷한 수준</li>
+      <li>늦게 따라감 케이스의 결정 37%가 점수 차이 0.3 미만(거의 동점) → 동점 근처에서 신호와 상관없는 입력이 결정을 가름 → 지연이 들쭉날쭉(5~24초)</li>
+      <li>한 번 미루면 다음 결정은 다음 행(5초 뒤)에서야 가능 → 미룰 때마다 5초씩 늦어짐 (데이터 구조 한계)</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 13. 상황별로 나눠 보면 (쉬운 상황 vs 어려운 상황)</h2>
+    <p class="cap">망 핸드오버를 옮긴 직후 같은 순간 비교로 나눔. 손해가 −면 모델이 망보다 센 셀에 있었음</p>
+    <div class="two">
+      <div><p class="sub">모델이 그 셀로 따라간 비율</p><div class="chart"><svg id="f13a" viewBox="0 0 400 270" role="img" aria-label="상황별 따라간 비율"></svg></div></div>
+      <div><p class="sub">30초 손해 (dB, 평균)</p><div class="chart"><svg id="f13b" viewBox="0 0 400 270" role="img" aria-label="상황별 손해"></svg></div></div>
+    </div>
+    <ul class="note">
+      <li>쉬운 상황(새 셀이 분명히 셈)에서 손해가 가장 큼(1.27 dB): 따라가긴 하는데 늦게 따라감</li>
+      <li>망이 약한 셀로 옮긴 상황에선 안 따라가서 오히려 이득(−0.42 dB)</li>
+      <li>핑퐁 상황은 26%만 따라가고 손해는 0.53 dB → 핸드오버를 아끼는 대가가 작음</li>
+      <li>이동수단별로 따로 학습한 모델도 결과가 거의 같음(점수 차량 .671 vs 통합 .666, 지하철 .541 vs .528) → 상황 나눠 학습하는 것보다 "늦게 따라감"을 줄이는 게 먼저</li>
+    </ul>
+  </section>
+
+  <!-- ───────────── 6부 ───────────── -->
+  <h2 class="part" id="p6">6부. 피드백 반영 현황</h2>
+  <section class="fig">
+    <table class="st">
+      <thead><tr><th style="width:26%">항목</th><th style="width:12%">상태</th><th>한 것</th><th style="width:28%">남은 것</th></tr></thead>
+      <tbody>
+        <tr><td>교수님 1. 모델 판단이 타당한가 (장면 따라가기)</td><td><span class="tag ok">했음</span></td><td>망 핸드오버 1,987건을 케이스 9개로 나눔, 대표 장면 5개, 판단 이유(그림 9~12)</td><td>다른 대역 이웃·이동수단 입력 빼고 다시 학습해서 늦게 따라감이 줄어드는지</td></tr>
+        <tr><td>교수님 2. 측정 불일치 (물리 계층 vs 앱 계층, 수집 주기)</td><td><span class="tag ok">했음</span></td><td>앱 값 서빙/이웃 차이 약 2.5 dB 일정, 모뎀 값엔 없음(그림 6). v1.4로 시차 영향 다시 봄(그림 5)</td><td>같은 폰 모뎀 로그와 앱 값 나란히 찍기 · 앱에서 원래 셀 값도 1초 버퍼로 저장</td></tr>
+        <tr><td>교수님 3. 핸드오버 원리 (히스테리시스·A3·TTT)</td><td><span class="tag ok">했음</span></td><td>공개 데이터 망 설정과 HO 순간 값 연결 → 히스테리시스로는 약한 셀 이동 안 생김(그림 7~8)</td><td>LG U+ 설정값은 확인 불가</td></tr>
+        <tr><td>교수님 4. 시나리오 나누기 (쉬운/어려운 경우)</td><td><span class="tag ok">했음</span></td><td>직후 같은 순간 비교로 상황 6개 + 모델 케이스 9개(그림 3, 9, 13)</td><td>-</td></tr>
+        <tr><td>랩 토의 1. 이웃 값 깎여 보이는 현상 공공데이터로 교차검사</td><td><span class="tag half">일부</span></td><td>방글라데시 공개 데이터(모뎀 측정 보고)로 확인(그림 4, 6). 한국 공공데이터엔 셀별 원시 값 없음</td><td>미국 공개 데이터(아래) 추가 검토</td></tr>
+        <tr><td>랩 토의 2. 모델이 상황을 어떻게 나누나, 상황별 결과</td><td><span class="tag ok">했음</span></td><td>상황별 따라감·손해(그림 13), 이동수단별 따로 학습 비교</td><td>-</td></tr>
+        <tr><td>속도 측정(v1.3) 연구에 쓰기</td><td><span class="tag no">데이터 없음</span></td><td>v1.3 이후 세션 3개 모두 속도 측정 칸이 비어 있음 (실제로 측정 안 됨)</td><td>속도 측정 켜고 새로 측정 → 핸드오버 케이스별 속도 비교</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ───────────── 7부 ───────────── -->
+  <h2 class="part" id="p7">7부. 남은 이슈와 진행 순서 (12/01)<small>측정을 더 돌리기 전에 연구 구조부터 확정 → 그다음 새 앱으로 측정</small></h2>
+  <section class="fig">
+    <h2>이슈별 상태</h2>
+    <table class="st">
+      <thead><tr><th style="width:24%">이슈</th><th style="width:11%">상태</th><th>어떻게 됐나</th><th style="width:30%">해결 방법</th></tr></thead>
+      <tbody>
+        <tr><td>① 핸드오버 직전 값이 오래됨 (행이 5초마다)</td><td><span class="tag half">일부</span></td><td>v1.4 1초 버퍼로 7.2초 → 3.5초. 그래도 행은 5초 간격</td><td>앱 v1.5: 1초마다 서빙·이웃 행 기록 (지금 코드 수정)</td></tr>
+        <tr><td>② 원래 셀의 직전 값이 1초 버퍼에 없음</td><td><span class="tag no">미해결</span></td><td>prev_rsrp_dbm은 직전 행 값 → 핸드오버 순간 원래 셀이 얼마나 떨어졌는지 바로 못 봄</td><td>①이 해결되면 같이 해결 (1초 전 행에 서빙 값이 있음)</td></tr>
+        <tr><td>③ 같은 셀이 이웃일 때 약 2.5 dB 낮게 나옴</td><td><span class="tag half">원인만 좁힘</span></td><td>앱(OS) 경로 쪽 일정한 차이로 봄. 연구 재생 환경은 +3 dB 보정 중</td><td>연구 보정값 +3 → +2.5로 다시 실행. 원인 확정은 모뎀 로그 필요(루팅, 보류)</td></tr>
+        <tr><td>④ 모델 결정이 5초마다만 가능 → 한 번 미루면 5초 늦음</td><td><span class="tag no">미해결</span></td><td>늦게 따라감(중앙 7.2초)·손해의 큰 부분</td><td>1초 데이터가 들어오면 결정도 1초마다. 지금 데이터로는 v1.4 세션 3개만 가능</td></tr>
+        <tr><td>⑤ 강제 이동 (원래 셀이 이웃 목록에서 빠짐)</td><td><span class="tag no">미해결</span></td><td>463번, 버티다 강제 이동 손해 1.35 dB</td><td>1초 데이터면 빠지는 순간이 정확해짐. 재생 환경 규칙은 그대로 두고 비교</td></tr>
+        <tr><td>⑥ 모델이 신호보다 다른 대역 이웃·이동수단에 기댐</td><td><span class="tag no">미실행</span></td><td>동점 근처 결정을 신호와 상관없는 입력이 가름</td><td>입력 빼고 다시 학습 (지금 데이터로 가능)</td></tr>
+        <tr><td>⑦ 약한 셀 이동 7%가 일부 셀 쌍에 몰림</td><td><span class="tag half">확인 불가</span></td><td>셀 쌍별 설정 가능성. LG U+ 설정값 비공개</td><td>미국 공개 데이터에서 셀 쌍별 설정이 있는지 확인</td></tr>
+        <tr><td>⑧ 공개 데이터 교차검사</td><td><span class="tag half">진행 중</span></td><td>방글라데시 완료. 미국 데이터(3개 통신사, 측정 보고·망 설정·핸드오버 포함) 받는 중</td><td>안전하게 열어서 역할 차이·설정별 HO 순간 값 다시 확인</td></tr>
+        <tr><td>⑨ 속도 측정 데이터 없음</td><td><span class="tag no">미해결</span></td><td>v1.3 기능은 있었지만 실제로 측정 안 됨</td><td>앱 v1.5: 1초마다 속도 기록 (지금 코드 수정)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="fig">
+    <h2>진행 순서</h2>
+    <div class="box3">
+      <div><div class="h">1. 지금 데이터로 연구 다시</div>보정값 +2.5 dB(③), 입력 빼고 학습(⑥), 미국 데이터 교차검사(⑦⑧) → 연구 구조 확정</div>
+      <div><div class="h">2. 앱 v1.5</div>1초마다 서빙·이웃 기록, 1초마다 속도(①②⑨). 짧게 시험 측정해서 데이터·배터리 확인</div>
+      <div><div class="h">3. 본 측정</div>확정된 구조로 새로 측정 → 결정 1초 간격으로 다시 실행(④⑤)</div>
+    </div>
+  </section>
+
+  <!-- ───────────── 8부 ───────────── -->
+  <h2 class="part" id="p8">8부. 다시 돌린 결과 (12/01 밤)<small>7부 진행 순서 1단계: 지금 데이터로 할 수 있는 것 먼저</small></h2>
+
+  <div class="say">
+    <h2>한 줄씩</h2>
+    <ol>
+      <li><b>미국 공개 데이터(통신사 3곳, 핸드오버 3,579건)도 방글라데시와 같은 결론.</b> A3로 옮긴 같은 주파수 핸드오버에서 목표가 약했던 건 0.4%, 모뎀 값에선 서빙/이웃 차이도 거의 없음(+0.3 dB)</li>
+      <li><b>모뎀 값으로 보면 "옮긴 뒤 떨어져 보임"이 23%뿐.</b> 우리 앱은 52% → 우리 쪽 떨어져 보임의 절반 이상은 앱 경로·수집 방식 때문</li>
+      <li><b>보정값 +3 → +2.5 dB로 바꿔도 결과 거의 같음.</b> 결론 안 바뀜</li>
+      <li><b>다른 대역 이웃·이동수단·속도 입력을 빼고 학습해도 결과 같음.</b> 이 입력들은 "늦게 따라감"의 원인이 아님 → 원인은 5초 결정 간격 쪽으로 좁혀짐</li>
+    </ol>
+  </div>
+
+  <section class="fig">
+    <h2>그림 14. 공개 데이터 두 곳 vs 우리 데이터</h2>
+    <p class="cap">공개 데이터는 모뎀이 망에 보낸 값(XCAL 로그), 우리는 안드로이드 앱 값</p>
+    <p class="sub">옮긴 뒤 서빙 RSRP가 떨어져 보인 비율 (같은 주파수)</p>
+    <div class="hb"><div class="k">우리 앱 v1.3<small>직전 값 중앙 7.2초 전, 1,720건</small></div><div class="track"><div class="bar" style="width:52%;background:var(--old)"></div></div><div class="v">52%</div></div>
+    <div class="hb"><div class="k">우리 앱 v1.4<small>직전 값 중앙 3.5초 전, 174건</small></div><div class="track"><div class="bar" style="width:52%;background:var(--old)"></div></div><div class="v">52%</div></div>
+    <div class="hb"><div class="k">미국 모뎀 값<small>1초 전 vs 1초 뒤, 2,818건</small></div><div class="track"><div class="bar" style="width:23%;background:var(--new)"></div></div><div class="v">23%</div></div>
+    <p class="sub" style="margin-top:16px">옮기는 순간 목표 셀이 3 dB 이상 약했던 비율 (같은 주파수)</p>
+    <div class="hb"><div class="k">우리 데이터<small>직후 같은 순간 비교, 1,349건</small></div><div class="track"><div class="bar" style="width:7%;background:var(--old)"></div></div><div class="v">7%</div></div>
+    <div class="hb"><div class="k">방글라데시 (A3)<small>측정 보고, 150건</small></div><div class="track"><div class="bar" style="width:0%;background:var(--new)"></div></div><div class="v">0%</div></div>
+    <div class="hb"><div class="k">미국 (A3)<small>측정 보고, 2,496건</small></div><div class="track"><div class="bar" style="width:0.4%;background:var(--new)"></div></div><div class="v">0.4%</div></div>
+    <p class="sub" style="margin-top:16px">같은 셀이 서빙일 때 − 이웃일 때 (새 셀, 앞뒤 1초 안)</p>
+    <div class="hb"><div class="k">우리 앱<small>93건</small></div><div class="track"><div class="bar" style="width:50%;background:var(--old)"></div></div><div class="v">+2.5 dB</div></div>
+    <div class="hb"><div class="k">미국 모뎀 값<small>2,688건</small></div><div class="track"><div class="bar" style="width:6%;background:var(--new)"></div></div><div class="v">+0.3 dB</div></div>
+    <div class="hb"><div class="k">방글라데시 모뎀 값<small>111건</small></div><div class="track"><div class="bar" style="width:0%;background:var(--new)"></div></div><div class="v">−1.1 dB</div></div>
+    <ul class="note">
+      <li>미국 망 설정: A3 offset 3~5 dB + 히스테리시스 1 dB, TTT 80~640 ms (AT&amp;T·Verizon 3 dB, T-Mobile 4~5 dB). 옮기는 순간 목표가 중앙값 5~7 dB 셈</li>
+      <li>미국에서도 약한 셀로 가는 건 다른 주파수 A5(절대 기준) 핸드오버뿐: AT&amp;T 94%, T-Mobile 30%, Verizon 21%가 약한 셀</li>
+      <li>우리 7%는 공개 데이터 A3보다 훨씬 많음 → 앱 값 차이·시차가 남아 있거나, LG U+가 일부 셀 쌍에 다른 기준을 쓰는 것. 미국에서도 약한 이동은 같은 셀 쌍에서 되풀이(11%, 평소 0.4%)</li>
+      <li>미국 데이터: Zenodo 23677824 trip2(2023-05, 1,064회 주행, CC BY 4.0). 원본은 pickle이라 허용 목록 방식으로 열어 LTE 칸만 꺼냄</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>표 1. 보정값을 바꿔 다시 실행 (이슈 ③)</h2>
+    <p class="cap">DQN 구성 A, 5회차 평균. +3은 주 실험, +2.5는 이번 실행. 설정은 +3에서 고른 것 그대로</p>
+    <table class="st">
+      <thead><tr><th>이웃 값 보정</th><th>핸드오버 감소</th><th>핑퐁 감소</th><th>RSRP 손해</th><th>강제 이동</th></tr></thead>
+      <tbody>
+        <tr><td>0 dB</td><td class="n">29.6%</td><td class="n">96.0%</td><td class="n">0.76 dB</td><td class="n">61</td></tr>
+        <tr><td><b>+2.5 dB (측정값)</b></td><td class="n">33.1%</td><td class="n">96.6%</td><td class="n">0.43 dB</td><td class="n">79</td></tr>
+        <tr><td>+3 dB (주 실험)</td><td class="n">35.9%</td><td class="n">98.0%</td><td class="n">0.47 dB</td><td class="n">93</td></tr>
+        <tr><td>+5 dB</td><td class="n">35.1%</td><td class="n">96.5%</td><td class="n">−0.01 dB</td><td class="n">101</td></tr>
+      </tbody>
+    </table>
+    <ul class="note"><li>+2.5와 +3은 거의 같음 → 주 실험 결론 그대로. PPO·SAC, 구성 D도 같은 경향</li></ul>
+  </section>
+
+  <section class="fig">
+    <h2>표 2. 입력을 빼고 다시 학습 (이슈 ⑥)</h2>
+    <p class="cap">DQN 구성 A, 같은 시험 세션. 늦게 따라감 = 망 핸드오버 중 판단으로 늦게 따라간 비율</p>
+    <table class="st">
+      <thead><tr><th>입력</th><th>핸드오버 감소</th><th>RSRP 손해</th><th>늦게 따라감</th><th>지연 중앙값</th><th>동점 결정</th></tr></thead>
+      <tbody>
+        <tr><td>원래 (모든 입력)</td><td class="n">36.2%</td><td class="n">0.47 dB</td><td class="n">22.6%</td><td class="n">7.2초</td><td class="n">29%</td></tr>
+        <tr><td>다른 대역 이웃 뺌</td><td class="n">36.5%</td><td class="n">0.49 dB</td><td class="n">22.3%</td><td class="n">7.4초</td><td class="n">29%</td></tr>
+        <tr><td>이동수단·속도 뺌</td><td class="n">35.3%</td><td class="n">0.40 dB</td><td class="n">23.0%</td><td class="n">7.6초</td><td class="n">28%</td></tr>
+        <tr><td>셋 다 뺌</td><td class="n">35.7%</td><td class="n">0.43 dB</td><td class="n">22.2%</td><td class="n">7.8초</td><td class="n">30%</td></tr>
+      </tbody>
+    </table>
+    <ul class="note">
+      <li>빼도 다 비슷함 → 이 입력들은 동점일 때 어느 쪽으로 기울지만 정할 뿐, 늦게 따라가는 원인이 아님</li>
+      <li>지연 7초 ≈ 결정 기회(5초마다 행) 1~2번 → 원인은 결정 간격(이슈 ④). 1초 데이터에서 다시 봐야 함</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>이슈 상태 갱신</h2>
+    <table class="st">
+      <thead><tr><th style="width:30%">이슈</th><th style="width:14%">상태</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td>③ 이웃 값 2.5 dB 차이</td><td><span class="tag ok">확인</span></td><td>보정값 +2.5로 다시 돌려도 결론 같음. 원인은 앱 경로 쪽(공개 데이터 두 곳 모뎀 값엔 차이 없음)</td></tr>
+        <tr><td>⑥ 모델이 신호 아닌 입력에 기댐</td><td><span class="tag ok">확인</span></td><td>빼도 결과 같음 → 원인 아님. 늦게 따라감은 ④(결정 간격)로 좁혀짐</td></tr>
+        <tr><td>⑦ 약한 셀 이동 7%</td><td><span class="tag half">일부</span></td><td>공개 데이터 A3에선 0~0.4% → 우리 7%는 앱 값 차이·시차가 남았거나 LG U+의 다른 기준. 1초 데이터로 다시 확인</td></tr>
+        <tr><td>⑧ 공개 데이터 교차검사</td><td><span class="tag ok">완료</span></td><td>방글라데시 + 미국 3개 통신사 모두 같은 결론</td></tr>
+        <tr><td>①②④⑤⑨</td><td><span class="tag half">앱 v1.5 대기</span></td><td>1초 행·1초 속도 코드 수정, 빌드 통과. 시험 측정 필요</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const tip = document.getElementById("tip");
+  function el(svg, tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+  function hover(node, html) {
+    node.addEventListener("mousemove", ev => {
+      tip.innerHTML = html; tip.hidden = false;
+      const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+      tip.style.left = x + "px"; tip.style.top = (ev.clientY + 14) + "px";
+    });
+    node.addEventListener("mouseleave", () => { tip.hidden = true; });
+  }
+
+  // ── 그림 1: 실제 사례 ──
+  (function () {
+    const s = document.getElementById("f1");
+    const L = 56, R = 800, T = 16, B = 290;
+    const x = t => L + (t - 30) / (46 - 30) * (R - L);      // 17:36:30 ~ 17:36:46
+    const yy = v => T + (v - (-60)) / (-92 - (-60)) * (B - T);
+    // 측정 없는 구간
+    el(s, "rect", { x: x(34), y: T, width: x(41) - x(34), height: B - T, fill: "var(--gap)" });
+    el(s, "text", { x: (x(34) + x(41)) / 2, y: T + 16, "text-anchor": "middle", class: "t-ink" }, "이 7초 동안 셀 측정값 없음");
+    // 격자
+    for (let v = -60; v >= -90; v -= 10) {
+      el(s, "line", { x1: L, x2: R, y1: yy(v), y2: yy(v), stroke: "var(--grid)", "stroke-width": 1 });
+      el(s, "text", { x: L - 8, y: yy(v) + 4, "text-anchor": "end", class: "num" }, v);
+    }
+    el(s, "text", { x: 10, y: T + 4 }, "dBm");
+    for (let t = 30; t <= 46; t += 2) {
+      el(s, "text", { x: x(t), y: B + 18, "text-anchor": "middle", class: "num" }, "36:" + String(t).padStart(2, "0"));
+    }
+    // 핸드오버 시각
+    el(s, "line", { x1: x(41), x2: x(41), y1: T, y2: B, stroke: "var(--ink-2)", "stroke-dasharray": "2 3" });
+    el(s, "text", { x: x(41) + 6, y: B - 8, class: "t-ink" }, "핸드오버 17:36:41");
+    // 셀별 점선 (앞뒤 측정 직선 연결)
+    el(s, "line", { x1: x(34), y1: yy(-73), x2: x(41), y2: yy(-87), stroke: "var(--old)", "stroke-width": 2, "stroke-dasharray": "5 4" });
+    el(s, "line", { x1: x(34), y1: yy(-76), x2: x(41), y2: yy(-80), stroke: "var(--new)", "stroke-width": 2, "stroke-dasharray": "5 4" });
+    // 리포트 그래프 선: 행 시각(17:36:39, :41, :44)에 찍힘
+    el(s, "polyline", { points: [[x(39), yy(-73)], [x(41), yy(-80)], [x(44), yy(-80)]].map(p => p.join(",")).join(" "),
+      fill: "none", stroke: "var(--app)", "stroke-width": 3, "stroke-linejoin": "round" });
+    el(s, "text", { x: x(39) - 6, y: yy(-73) - 10, "text-anchor": "end", class: "t-ink" }, "그래프엔 36:39에 −73으로 찍힘");
+    el(s, "text", { x: x(44) + 4, y: yy(-80) - 10, class: "t-ink" }, "−80 (떨어져 보임)");
+    // 측정 점
+    const pts = [
+      { t: 34, v: -73, c: "--old", fill: true, h: "원래 셀 396 · 서빙 값 −73 dBm<br>실제 측정 17:36:34 (행은 17:36:39에 기록, 5초 묵음)" },
+      { t: 34, v: -76, c: "--new", fill: false, h: "새 셀 355 · 이웃 값 −76 dBm<br>측정 17:36:34" },
+      { t: 41, v: -80, c: "--new", fill: true, h: "새 셀 355 · 서빙 값 −80 dBm<br>측정 17:36:41 (핸드오버 행, 0.005초 묵음)" },
+      { t: 41, v: -87, c: "--old", fill: false, h: "원래 셀 396 · 이웃 값 −87 dBm (+2 보정 시 −85)<br>측정 17:36:41" },
+    ];
+    for (const p of pts) {
+      const c = el(s, "circle", { cx: x(p.t), cy: yy(p.v), r: 6, fill: p.fill ? `var(${p.c})` : "var(--paper)",
+        stroke: p.fill ? "var(--paper)" : `var(${p.c})`, "stroke-width": p.fill ? 2 : 2.5 });
+      const hit = el(s, "circle", { cx: x(p.t), cy: yy(p.v), r: 14, class: "hit" });
+      hover(hit, p.h);
+    }
+    el(s, "text", { x: x(34) - 10, y: yy(-73) + 4, "text-anchor": "end", class: "num" }, "−73");
+    el(s, "text", { x: x(34) - 10, y: yy(-76) + 14, "text-anchor": "end", class: "num" }, "−76");
+    el(s, "text", { x: x(41) - 10, y: yy(-80) + 16, "text-anchor": "end", class: "num" }, "−80");
+    el(s, "text", { x: x(41) + 10, y: yy(-87) + 4, class: "num" }, "−87");
+  })();
+
+  // ── 막대 공통 ──
+  function bars(id, data, opt) {
+    const s = document.getElementById(id);
+    const L = 44, R = 390, T = 14, B = 206;
+    const lo = opt.min, hi = opt.max;
+    const yy = v => T + (hi - v) / (hi - lo) * (B - T);
+    for (const v of opt.ticks) {
+      el(s, "line", { x1: L, x2: R, y1: yy(v), y2: yy(v), stroke: v === 0 ? "var(--ink-2)" : "var(--grid)", "stroke-width": 1 });
+      el(s, "text", { x: L - 6, y: yy(v) + 4, "text-anchor": "end", class: "num" }, v + opt.unit);
+    }
+    const bw = (R - L) / data.length;
+    data.forEach((d, i) => {
+      const x0 = L + i * bw + 6, w = bw - 12;
+      const y0 = yy(0), y1 = yy(d.v);
+      const top = Math.min(y0, y1), h = Math.max(Math.abs(y1 - y0), 1);
+      const r = Math.min(4, w / 2);
+      // 바깥 끝만 둥글게 (기준선 쪽은 각지게)
+      const up = d.v >= 0;
+      const path = up
+        ? `M${x0},${y0} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + w - r} Q${x0 + w},${top} ${x0 + w},${top + r} V${y0} Z`
+        : `M${x0},${y0} V${top + h - r} Q${x0},${top + h} ${x0 + r},${top + h} H${x0 + w - r} Q${x0 + w},${top + h} ${x0 + w},${top + h - r} V${y0} Z`;
+      el(s, "path", { d: path, fill: `var(${opt.color})`, class: "mark" });
+      el(s, "text", { x: x0 + w / 2, y: up ? top - 6 : top + h + 14, "text-anchor": "middle", class: "num t-ink" }, (d.v > 0 && opt.unit === " dB" ? "+" : "") + d.v + opt.unit.trim());
+      el(s, "text", { x: x0 + w / 2, y: B + 18, "text-anchor": "middle" }, d.k);
+      el(s, "text", { x: x0 + w / 2, y: B + 33, "text-anchor": "middle", class: "num", "font-size": "10" }, "n=" + d.n);
+      const hit = el(s, "rect", { x: L + i * bw, y: T, width: bw, height: B - T, class: "hit" });
+      hover(hit, `직전 값 ${d.k} 묵음 · ${d.n}건<br>${opt.tip(d)}`);
+    });
+  }
+  const bins = [
+    { k: "0~2초", n: 105, p: 30, d: -1 }, { k: "2~4초", n: 317, p: 44, d: -2 }, { k: "4~6초", n: 328, p: 54, d: -5 },
+    { k: "6~8초", n: 417, p: 58, d: -6 }, { k: "8~10초", n: 275, p: 63, d: -6 }, { k: "10초+", n: 452, p: 49, d: -5 },
+  ];
+  bars("f2a", bins.map(b => ({ k: b.k, n: b.n, v: b.p })), { min: 0, max: 80, ticks: [0, 20, 40, 60, 80], unit: "%", color: "--new",
+    tip: d => `옮긴 뒤 RSRP가 떨어져 보임 ${d.v}%` });
+  bars("f2b", bins.map(b => ({ k: b.k, n: b.n, v: b.d })), { min: -8, max: 0, ticks: [0, -2, -4, -6, -8], unit: " dB", color: "--old",
+    tip: d => `원래 셀 변화 중앙값 ${d.v} dB` });
+
+  // ── 그림 3: 100% 누적 막대 ──
+  (function () {
+    const s = document.getElementById("f3");
+    const L = 8, R = 812, y0 = 10, h = 40, total = 986;
+    const segs = [
+      { k: "새 셀이 더 셈", n: 676, c: "--new" }, { k: "원래 셀이 목록에서 사라짐", n: 53, c: "--aqua" },
+      { k: "비슷함", n: 70, c: "--neutral" }, { k: "원래 셀이 더 셈", n: 187, c: "--old" },
+    ];
+    let x = L;
+    segs.forEach((g, i) => {
+      const w = (R - L) * g.n / total;
+      const gap = i < segs.length - 1 ? 2 : 0;
+      el(s, "rect", { x: x, y: y0, width: Math.max(w - gap, 1), height: h, rx: (i === 0 || i === segs.length - 1) ? 4 : 0, fill: `var(${g.c})`, class: "mark" });
+      const pct = Math.round(g.n / total * 100);
+      if (w > 60) el(s, "text", { x: x + w / 2, y: y0 + h + 20, "text-anchor": "middle", class: "num t-ink" }, `${pct}% (${g.n})`);
+      else el(s, "text", { x: x + w / 2, y: y0 + h + 36, "text-anchor": "middle", class: "num" }, `${pct}%`);
+      const hit = el(s, "rect", { x: x, y: y0, width: w, height: h, class: "hit" });
+      hover(hit, `${g.k}<br>${g.n}건 · ${pct}%`);
+      x += w;
+    });
+  })();
+
+  // ── 그림 4: 점 + 95% 구간 ──
+  (function () {
+    const s = document.getElementById("f4");
+    const L = 230, R = 800, T = 14;
+    const xx = v => L + (v + 3) / (6 + 3) * (R - L);     // -3 ~ +6 dB
+    for (let v = -3; v <= 6; v++) {
+      el(s, "line", { x1: xx(v), x2: xx(v), y1: T, y2: 112, stroke: v === 0 ? "var(--ink-2)" : "var(--grid)", "stroke-width": 1 });
+      el(s, "text", { x: xx(v), y: 130, "text-anchor": "middle", class: "num" }, (v > 0 ? "+" : "") + v);
+    }
+    el(s, "text", { x: R, y: 146, "text-anchor": "end" }, "서빙일 때 − 이웃일 때 (dB)");
+    const rows = [
+      { k: "우리 폰 (LG U+, 안드로이드 API)", v: 2.1, lo: 1.4, hi: 2.8, n: 50, c: "--old" },
+      { k: "공개 데이터 (모뎀이 망에 보낸 값)", v: -1.1, lo: -1.6, hi: -0.7, n: 111, c: "--new" },
+    ];
+    rows.forEach((r, i) => {
+      const y = T + 26 + i * 46;
+      el(s, "text", { x: L - 14, y: y + 4, "text-anchor": "end", class: "t-ink" }, r.k);
+      el(s, "line", { x1: xx(r.lo), x2: xx(r.hi), y1: y, y2: y, stroke: `var(${r.c})`, "stroke-width": 2, "stroke-linecap": "round" });
+      el(s, "circle", { cx: xx(r.v), cy: y, r: 7, fill: `var(${r.c})`, stroke: "var(--paper)", "stroke-width": 2 });
+      el(s, "text", { x: xx(r.hi) + 10, y: y + 4, class: "num t-ink" }, (r.v > 0 ? "+" : "") + r.v.toFixed(1) + " dB");
+      const hit = el(s, "rect", { x: L, y: y - 18, width: R - L, height: 36, class: "hit" });
+      hover(hit, `${r.k}<br>${r.n}건 · ${(r.v > 0 ? "+" : "") + r.v.toFixed(1)} dB (95% 구간 ${r.lo} ~ ${r.hi})`);
+    });
+  })();
+})();
+</script>
+
+<script>
+/* 12/01 추가 그림 5~13 */
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const tip = document.getElementById("tip");
+  function el(svg, tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+  function hover(node, html) {
+    node.addEventListener("mousemove", ev => {
+      tip.innerHTML = html; tip.hidden = false;
+      const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+      tip.style.left = x + "px"; tip.style.top = (ev.clientY + 14) + "px";
+    });
+    node.addEventListener("mouseleave", () => { tip.hidden = true; });
+  }
+  const sg = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
+  // 가로 막대 (기준선 0에서 바깥 끝만 둥글게)
+  function hbar(s, x0, x1, y, h, color) {
+    const r = Math.min(4, Math.abs(x1 - x0) / 2, h / 2);
+    const right = x1 >= x0, a = Math.min(x0, x1), b = Math.max(x0, x1);
+    const d = right
+      ? `M${a},${y} H${b - r} Q${b},${y} ${b},${y + r} V${y + h - r} Q${b},${y + h} ${b - r},${y + h} H${a} Z`
+      : `M${b},${y} H${a + r} Q${a},${y} ${a},${y + r} V${y + h - r} Q${a},${y + h} ${a + r},${y + h} H${b} Z`;
+    return el(s, "path", { d, fill: color, class: "mark" });
+  }
+
+  // ── 그림 5: 개념도 ──
+  (function () {
+    const s = document.getElementById("f5");
+    const L = 56, R = 800, T = 18, B = 256;
+    const x = t => L + (t + 6) / 10 * (R - L);           // −6 ~ +4 초
+    const y = v => T + (-74 - v) / 18 * (B - T);           // −74 ~ −92
+    for (let v = -76; v >= -92; v -= 4) {
+      el(s, "line", { x1: L, x2: R, y1: y(v), y2: y(v), stroke: "var(--grid)" });
+      el(s, "text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", class: "num" }, "−" + Math.abs(v));
+    }
+    el(s, "text", { x: 8, y: T + 2 }, "dBm");
+    for (let t = -6; t <= 4; t += 2) el(s, "text", { x: x(t), y: B + 20, "text-anchor": "middle", class: "num" }, t === 0 ? "핸드오버" : (t > 0 ? "+" : "") + t + "초");
+    el(s, "rect", { x: x(-2), y: T, width: x(0) - x(-2), height: B - T, fill: "var(--gap)" });
+    el(s, "text", { x: (x(-2) + x(0)) / 2, y: T + 16, "text-anchor": "middle", class: "t-ink" }, "이 2초 사이 원래 셀 −7.5 dB");
+    el(s, "line", { x1: x(0), x2: x(0), y1: T, y2: B, stroke: "var(--ink-2)", "stroke-dasharray": "2 3" });
+    // 실제 곡선 (개념)
+    const old = [[-6, -79.6], [-4, -79.8], [-2, -80], [-1.2, -81.5], [-0.6, -84], [0, -87.5], [1, -89.5], [2, -91], [4, -91.5]];
+    const nw = [[-6, -91], [-4, -90], [-2, -88.5], [-1, -87.3], [0, -86], [1, -85], [2, -84.3], [4, -83.5]];
+    const path = pts => pts.map((p, i) => (i ? "L" : "M") + x(p[0]) + "," + y(p[1])).join(" ");
+    el(s, "path", { d: path(old), fill: "none", stroke: "var(--old)", "stroke-width": 2 });
+    el(s, "path", { d: path(nw), fill: "none", stroke: "var(--new)", "stroke-width": 2 });
+    el(s, "text", { x: x(4) - 4, y: y(-91.5) + 16, "text-anchor": "end", fill: "var(--ink)" }, "원래 셀");
+    el(s, "text", { x: x(4) - 4, y: y(-83.5) - 8, "text-anchor": "end", fill: "var(--ink)" }, "새 셀");
+    // 그래프 선
+    el(s, "polyline", { points: `${x(-2)},${y(-80)} ${x(0)},${y(-86)}`, fill: "none", stroke: "var(--app)", "stroke-width": 3 });
+    const P = [
+      { t: -2, v: -80, c: "--old", h: "그래프 앞 점: 원래 셀 −80 (핸드오버 약 2초 전 행)" },
+      { t: 0, v: -86, c: "--new", h: "그래프 뒤 점: 새 셀 −86 (핸드오버 행)<br>그래프만 보면 6 dB 떨어진 것처럼 보임" },
+      { t: 0, v: -87.5, c: "--old", hollow: true, h: "같은 순간 원래 셀 −87.5 (이웃 값 +2.5 보정)<br>새 셀이 1.5 dB 더 셈 → 망 판단은 맞음" },
+    ];
+    for (const p of P) {
+      el(s, "circle", { cx: x(p.t), cy: y(p.v), r: 6, fill: p.hollow ? "var(--paper)" : `var(${p.c})`, stroke: p.hollow ? `var(${p.c})` : "var(--paper)", "stroke-width": p.hollow ? 2.5 : 2 });
+      hover(el(s, "circle", { cx: x(p.t), cy: y(p.v), r: 14, class: "hit" }), p.h);
+    }
+    el(s, "text", { x: x(-2) - 10, y: y(-80) - 10, "text-anchor": "end", class: "t-ink" }, "그래프 앞 점 −80");
+    el(s, "text", { x: x(0) + 12, y: y(-86) - 16, class: "t-ink" }, "그래프 뒤 점 −86 (떨어져 보임)");
+    el(s, "text", { x: x(0) + 10, y: y(-87.5) + 16, class: "num" }, "같은 순간 원래 셀 −87.5");
+  })();
+
+  // ── 그림 6a: 두 갈래 경로 ──
+  (function () {
+    const s = document.getElementById("f6a");
+    function box(x, y, w, h, t1, t2, strong) {
+      el(s, "rect", { x, y, width: w, height: h, rx: 8, fill: "var(--paper)", stroke: strong ? "var(--ink)" : "var(--rule)", "stroke-width": strong ? 1.5 : 1 });
+      el(s, "text", { x: x + w / 2, y: y + h / 2 - (t2 ? 3 : -4), "text-anchor": "middle", class: "t-ink", "font-weight": 700 }, t1);
+      if (t2) el(s, "text", { x: x + w / 2, y: y + h / 2 + 15, "text-anchor": "middle", "font-size": 11 }, t2);
+    }
+    function arrow(x1, y1, x2, y2, color, label, ly) {
+      el(s, "line", { x1, y1, x2, y2, stroke: color, "stroke-width": 2 });
+      const a = Math.atan2(y2 - y1, x2 - x1), k = 8;
+      el(s, "path", { d: `M${x2},${y2} L${x2 - k * Math.cos(a - .45)},${y2 - k * Math.sin(a - .45)} L${x2 - k * Math.cos(a + .45)},${y2 - k * Math.sin(a + .45)} Z`, fill: color });
+      if (label) el(s, "text", { x: (x1 + x2) / 2, y: ly, "text-anchor": "middle", class: "t-ink", "font-size": 11.5 }, label);
+    }
+    box(20, 80, 130, 64, "폰 모뎀", "신호를 직접 측정", true);
+    box(330, 10, 160, 56, "기지국(망)", "핸드오버 결정", true);
+    box(330, 156, 160, 56, "안드로이드 OS", "getAllCellInfo");
+    box(660, 156, 140, 56, "우리 앱", "CSV 행 기록");
+    arrow(150, 98, 328, 40, "var(--new)", "", 0);
+    el(s, "text", { x: 196, y: 100, class: "t-ink", "font-size": 11.5 }, "측정 보고 (조건 맞으면 바로, 0.1~0.3초)");
+    el(s, "text", { x: 196, y: 116, "font-size": 11 }, "→ 서빙·이웃 값 차이 없음 (공개 데이터)");
+    arrow(150, 128, 328, 184, "var(--old)", "", 0);
+    arrow(490, 184, 658, 184, "var(--old)", "", 0);
+    el(s, "text", { x: 574, y: 176, "text-anchor": "middle", class: "t-ink", "font-size": 11.5 }, "5초마다 행 (v1.4: 1초 버퍼)");
+    el(s, "text", { x: 574, y: 206, "text-anchor": "middle", "font-size": 11 }, "이웃 값 약 2.5 dB 낮게");
+    el(s, "text", { x: 500, y: 40, class: "t-ink", "font-size": 12 }, "← 망이 보는 값");
+    el(s, "text", { x: 660, y: 140, class: "t-ink", "font-size": 12 }, "↓ 우리가 보는 값");
+  })();
+
+  // ── 그림 6b: 점 + 구간 ──
+  (function () {
+    const s = document.getElementById("f6b");
+    const L = 250, R = 760, T = 10;
+    const xx = v => L + (v + 3) / 9 * (R - L);
+    const rows = [
+      { k: "전체", v: 2.5, lo: 2.0, hi: 3.0, n: 93, g: 1 },
+      { k: "대역 B1", v: 3.0, n: 55 }, { k: "대역 B7", v: 2.5, n: 34 },
+      { k: "세기 −100~−90", v: 2.0, n: 28 }, { k: "세기 −90~−80", v: 2.5, n: 41 }, { k: "세기 −80 이상", v: 4.0, n: 19 },
+      { k: "차량", v: 3.0, n: 56 }, { k: "지하철", v: 2.5, n: 35 },
+      { k: "RSRQ도 같은 차이 (dB)", v: 1.5, lo: 1.0, hi: 1.5, n: 93 },
+      { k: "공개 데이터 (모뎀 → 망)", v: -1.1, lo: -1.6, hi: -0.7, n: 111, pub: 1 },
+    ];
+    const rh = 27, yb = T + rows.length * rh + 6;
+    for (let v = -3; v <= 6; v++) {
+      el(s, "line", { x1: xx(v), x2: xx(v), y1: T, y2: yb, stroke: v === 0 ? "var(--ink-2)" : "var(--grid)" });
+      el(s, "text", { x: xx(v), y: yb + 16, "text-anchor": "middle", class: "num" }, sg(v));
+    }
+    el(s, "text", { x: R, y: yb + 32, "text-anchor": "end" }, "서빙일 때 − 이웃일 때 (dB)");
+    rows.forEach((r, i) => {
+      const y = T + i * rh + 14, c = r.pub ? "var(--new)" : "var(--old)";
+      el(s, "text", { x: L - 14, y: y + 4, "text-anchor": "end", class: r.g || r.pub ? "t-ink" : "" }, r.k);
+      if (r.lo !== undefined) el(s, "line", { x1: xx(r.lo), x2: xx(r.hi), y1: y, y2: y, stroke: c, "stroke-width": 2, "stroke-linecap": "round" });
+      el(s, "circle", { cx: xx(r.v), cy: y, r: 6, fill: c, stroke: "var(--paper)", "stroke-width": 2 });
+      el(s, "text", { x: Math.max(xx(r.v), r.hi !== undefined ? xx(r.hi) : 0) + 12, y: y + 4, class: "num" }, sg(r.v) + "  (n=" + r.n + ")");
+      hover(el(s, "rect", { x: 0, y: y - rh / 2, width: R, height: rh, class: "hit" }), `${r.k}<br>${r.n}건 · 중앙값 ${sg(r.v)} dB` + (r.lo !== undefined ? ` (95% 구간 ${r.lo} ~ ${r.hi})` : ""));
+    });
+  })();
+
+  // ── 그림 7: A3 개념도 ──
+  (function () {
+    const s = document.getElementById("f7");
+    const L = 56, R = 800, T = 16, B = 246;
+    const x = t => L + t / 10 * (R - L);
+    const y = v => T + (-76 - v) / 20 * (B - T);
+    for (let v = -78; v >= -94; v -= 4) {
+      el(s, "line", { x1: L, x2: R, y1: y(v), y2: y(v), stroke: "var(--grid)" });
+      el(s, "text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", class: "num" }, "−" + Math.abs(v));
+    }
+    el(s, "text", { x: 8, y: T + 2 }, "dBm");
+    for (let t = 0; t <= 10; t += 2) el(s, "text", { x: x(t), y: B + 20, "text-anchor": "middle", class: "num" }, t + "초");
+    const serv = t => -80 - 1.2 * t;            // 서빙: 꾸준히 약해짐
+    const nb = t => -92 + 1.3 * t;              // 이웃: 세짐
+    const OFF = 2;                              // offset + 히스테리시스
+    const tc = (-80 - -92 + OFF) / 2.5;         // 이웃 = 서빙 + 2 되는 시각
+    const ttt = 0.64, tho = tc + ttt;
+    const cross = (-80 - -92) / 2.5;
+    el(s, "rect", { x: x(tc), y: T, width: x(tho) - x(tc), height: B - T, fill: "var(--gap)" });
+    el(s, "text", { x: x(tho) + 6, y: T + 14, class: "t-ink" }, "TTT 동안 조건 유지 → 핸드오버");
+    const line = (f, a, b) => `M${x(a)},${y(f(a))} L${x(b)},${y(f(b))}`;
+    el(s, "path", { d: line(t => serv(t) + OFF, 0, 10), fill: "none", stroke: "var(--old)", "stroke-width": 1.5, "stroke-dasharray": "5 4" });
+    el(s, "path", { d: line(serv, 0, 10), fill: "none", stroke: "var(--old)", "stroke-width": 2 });
+    el(s, "path", { d: line(nb, 0, 10), fill: "none", stroke: "var(--new)", "stroke-width": 2 });
+    el(s, "text", { x: x(0.2), y: y(serv(0.2)) + 18, fill: "var(--ink)" }, "서빙 셀");
+    el(s, "text", { x: x(0.2), y: y(serv(0.2) + OFF) - 8, fill: "var(--ink)" }, "서빙 + offset + 히스테리시스 (넘어야 하는 선)");
+    el(s, "text", { x: x(0.2), y: y(nb(0.2)) - 8, fill: "var(--ink)" }, "이웃 셀");
+    el(s, "line", { x1: x(cross), x2: x(cross), y1: y(serv(cross)) - 6, y2: B, stroke: "var(--ink-2)", "stroke-dasharray": "2 3" });
+    el(s, "text", { x: x(cross) - 6, y: B - 8, "text-anchor": "end" }, "두 셀이 같아짐 (아직 안 옮김)");
+    el(s, "line", { x1: x(tho), x2: x(tho), y1: y(nb(tho)), y2: B, stroke: "var(--ink)", "stroke-width": 1.5 });
+    el(s, "line", { x1: x(tho) + 10, x2: x(tho) + 10, y1: y(nb(tho)), y2: y(serv(tho)), stroke: "var(--ink)", "stroke-width": 1.5 });
+    el(s, "text", { x: x(tho) + 16, y: (y(nb(tho)) + y(serv(tho))) / 2 + 4, class: "t-ink" }, "옮기는 순간 새 셀이 " + (nb(tho) - serv(tho)).toFixed(1) + " dB 더 셈");
+    el(s, "circle", { cx: x(tho), cy: y(nb(tho)), r: 6, fill: "var(--new)", stroke: "var(--paper)", "stroke-width": 2 });
+    el(s, "circle", { cx: x(tho), cy: y(serv(tho)), r: 6, fill: "var(--old)", stroke: "var(--paper)", "stroke-width": 2 });
+  })();
+
+  // ── 그림 8: 설정별 약한 셀 이동 비율 ──
+  (function () {
+    const s = document.getElementById("f8");
+    const L = 300, R = 740, T = 10, rh = 50;
+    const xx = v => L + v / 100 * (R - L);
+    const rows = [
+      { k: "공개 데이터 · A3 + 히스테리시스", s: "같은 주파수, 150건", v: 0, c: "--new" },
+      { k: "공개 데이터 · A4 (절대 기준)", s: "주로 다른 주파수, 42건", v: 68, c: "--old" },
+      { k: "우리 데이터 · 같은 순간 비교", s: "3 dB 이상 약함, 1,349건", v: 7, c: "--neutral" },
+    ];
+    const yb = T + rows.length * rh;
+    for (let v = 0; v <= 100; v += 25) {
+      el(s, "line", { x1: xx(v), x2: xx(v), y1: T, y2: yb, stroke: v === 0 ? "var(--ink-2)" : "var(--grid)" });
+      el(s, "text", { x: xx(v), y: yb + 16, "text-anchor": "middle", class: "num" }, v + "%");
+    }
+    rows.forEach((r, i) => {
+      const y = T + i * rh + 10;
+      el(s, "text", { x: L - 14, y: y + 10, "text-anchor": "end", class: "t-ink" }, r.k);
+      el(s, "text", { x: L - 14, y: y + 26, "text-anchor": "end", "font-size": 11 }, r.s);
+      if (r.v > 0) hbar(s, xx(0), xx(r.v), y + 4, 24, `var(${r.c})`);
+      el(s, "text", { x: xx(r.v) + 8, y: y + 21, class: "num t-ink" }, r.v + "%");
+      hover(el(s, "rect", { x: 0, y: y - 6, width: R, height: rh, class: "hit" }), `${r.k}<br>${r.s}<br>목표 셀이 더 약했던 비율 ${r.v}%`);
+    });
+  })();
+
+  // ── 그림 9: 케이스 ──
+  const cases = [
+    { k: "늦게 따라감", n: 449, l: 1.14 }, { k: "건너뜀", n: 412, l: 0.75 }, { k: "합류", n: 322, l: 0.36 },
+    { k: "같이 이동", n: 307, l: 0.49 }, { k: "버티다 강제 이동", n: 236, l: 1.35 }, { k: "주파수 간", n: 93, l: 0.15 },
+    { k: "모델이 먼저", n: 73, l: 0.38 }, { k: "핑퐁 피함", n: 63, l: 0.0 }, { k: "기타 (안 따라감)", n: 32, l: 1.52 },
+  ];
+  function rowsChart(id, data, opt) {
+    const s = document.getElementById(id);
+    const L = opt.L || 120, R = 360, T = 6, rh = opt.rh || 34;
+    const lo = opt.min, hi = opt.max, xx = v => L + (v - lo) / (hi - lo) * (R - L);
+    const yb = T + data.length * rh;
+    for (const v of opt.ticks) {
+      el(s, "line", { x1: xx(v), x2: xx(v), y1: T, y2: yb, stroke: v === 0 ? "var(--ink-2)" : "var(--grid)" });
+      el(s, "text", { x: xx(v), y: yb + 16, "text-anchor": "middle", class: "num" }, opt.fmt(v));
+    }
+    data.forEach((d, i) => {
+      const y = T + i * rh, v = opt.val(d), c = opt.color(d);
+      el(s, "text", { x: L - 10, y: y + rh / 2 + 4, "text-anchor": "end", class: "t-ink" }, d.k);
+      if (opt.dot) {
+        el(s, "line", { x1: xx(0), x2: xx(v), y1: y + rh / 2, y2: y + rh / 2, stroke: c, "stroke-width": 2 });
+        el(s, "circle", { cx: xx(v), cy: y + rh / 2, r: 6, fill: c, stroke: "var(--paper)", "stroke-width": 2 });
+      } else if (v !== 0) hbar(s, xx(0), xx(v), y + 7, rh - 14, c);
+      el(s, "text", { x: Math.max(xx(v), xx(0)) + 10, y: y + rh / 2 + 4, class: "num" }, opt.lab(d));
+      hover(el(s, "rect", { x: 0, y, width: 400, height: rh, class: "hit" }), opt.tip(d));
+    });
+  }
+  const caseTip = d => `${d.k}<br>${d.n}건 (${(d.n / 1987 * 100).toFixed(1)}%) · 30초 손해 ${d.l.toFixed(2)} dB`;
+  const lossColor = d => d.l >= 1 ? "var(--old)" : "var(--new)";
+  rowsChart("f9a", cases, { min: 0, max: 600, ticks: [0, 200, 400, 600], fmt: v => v, val: d => d.n, color: () => "var(--neutral)", lab: d => d.n + " (" + Math.round(d.n / 1987 * 100) + "%)", tip: caseTip });
+  rowsChart("f9b", cases, { min: 0, max: 1.6, ticks: [0, 0.5, 1, 1.5], fmt: v => v, val: d => d.l, color: lossColor, lab: d => d.l.toFixed(2), tip: caseTip, dot: true });
+
+  // ── 그림 10: 장면 ──
+  const scenes = [
+    { title: "① 핑퐁 피함 · 9/29 차량 19:07:01", tag: "망 30초 안에 6번 오감 → 모델 0번, 손해 0.1 dB",
+      net: [[-20, 154], [-8.4, 69], [-3.8, 154], [0, 69], [2.7, 154], [18.7, 69], [23.0, 154]], model: [[-20, 154]],
+      dec: [[-3.8, 0, -0.83], [-1.3, 0, -0.81], [2.7, 0, -0.88], [3.7, 0, -0.88], [8.7, 0, -0.96]],
+      why: ["69가 4~5 dB 세 보였지만 다섯 번 모두 머묾, 점수 차이 −0.8~−0.96으로 꽤 확실함", "이유: 154에 60초 넘게 안정적으로 있었고, 69의 RSRQ가 나빴음(후보 RSRQ가 가장 큰 이유)"] },
+    { title: "② 합류 · 9/25 차량 16:39:47", tag: "최근 떠난 셀로는 안 돌아감 → 15초 동안 약한 셀에 머묾",
+      net: [[-20, 286], [0, 332], [23.1, 324]], model: [[-20, 286], [-16.9, 363], [0, 332], [23.1, 324]],
+      dec: [[-16.9, 1, 0.68], [-11.9, 0, -1.07], [-6.9, 0, -0.69], [-1.9, 0, -0.77], [23.1, 1, 0.73]],
+      why: ["모델은 286 → 363으로 옮겼는데 망은 286에 그대로 있음", "그 뒤 286이 6~9 dB 셌는데도 세 번 연속 머묾. 이유 1순위 = \"후보가 최근 떠난 셀\"(점수 −1.6~−2.7)", "그사이 모델 셀은 −101까지 약해짐. 망이 332로 옮기는 순간 모델도 332로 맞춰짐(강제 이동) → 핑퐁은 막았지만 손해를 감수"] },
+    { title: "③ 늦게 따라감 · 10/16 지하철 17:55:36", tag: "7.2초 늦게 따라감, 거의 동점에서 결정",
+      net: [[-17.9, 461], [-11.6, 444], [-9.9, 461], [-7.9, 444], [0, 451], [11.8, 491], [23.9, 496]], model: [[-17.9, 461], [-7.9, 444], [7.2, 451], [22.2, 491], [27.2, 496]],
+      dec: [[-9.9, 0, -0.96], [-7.9, 1, 0.44], [-2.8, 0, -2.49], [7.2, 1, 0.05], [17.2, 0, -0.04], [27.2, 1, 0.69]],
+      why: ["망이 451로 옮긴 직후 모델은 444(−88)에 머묾 → 7.2초 뒤 451(−74)로 옮김", "옮길 때 점수 차이 +0.05, 바로 다음 결정(491로 갈지)도 −0.04 → 거의 동점", "동점 근처에서는 이동수단·대역 같은 신호와 상관없는 입력이 결정을 가름"] },
+    { title: "④ 버티다 강제 이동 · 10/16 지하철 18:05:52", tag: "후보가 11 dB 셌는데 머묾 → 9초 뒤 강제 이동, 손해 1.25 dB",
+      net: [[-17.5, 483], [0, 482], [16.4, 2], [36.3 > 30 ? 30 : 36.3, 399]], model: [[-17.5, 483], [9.0, 482], [24.0, 2]],
+      dec: [[0, 0, -0.59], [24.0, 1, 1.49]],
+      why: ["망이 옮긴 순간 후보 482가 11 dB 더 셌는데 머묾(점수 차이 −0.59)", "이유: 다른 대역 이웃 정보, 원래 셀에 56초 머문 시간", "9초 뒤 원래 셀이 앱 이웃 목록에서 사라져서 강제 이동 → 신호 차이가 이렇게 큰데 안 옮긴 건 합리적이지 않음"] },
+    { title: "⑤ 건너뜀 · 10/01 차량 14:13:12", tag: "망 1.4초 사이 2번 → 모델 1번, 손해 0.75 dB",
+      net: [[-20, 31], [0, 83], [1.4, 247]], model: [[-20, 31], [10.3, 247]],
+      dec: [[0, 0, -0.62], [0.2, 0, -0.61]],
+      why: ["망은 31 → 83 → 247로 1.4초 사이 두 번 옮김", "모델은 31에 머묾(그때 가장 센 후보는 다른 셀 398로 +10 dB, 점수 차이 −0.6), 10초 뒤 31이 목록에서 사라져서 247로 한 번에 감", "핸드오버 하나를 줄였고 그 대가로 10초 동안 약한 셀"] },
+  ];
+  const PAL = ["--new", "--old", "--aqua", "--yel", "--neutral"];
+  const host = document.getElementById("scenes");
+  for (const sc of scenes) {
+    const div = document.createElement("div");
+    div.className = "scene";
+    div.innerHTML = `<h3>${sc.title}</h3><p class="cap" style="margin:0 0 6px">${sc.tag}</p>`;
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 820 150"); s.setAttribute("role", "img"); s.setAttribute("aria-label", sc.title);
+    const wrap = document.createElement("div"); wrap.className = "chart"; wrap.appendChild(s); div.appendChild(wrap);
+    const ul = document.createElement("ul"); ul.className = "why";
+    for (const w of sc.why) { const li = document.createElement("li"); li.textContent = w; ul.appendChild(li); }
+    div.appendChild(ul);
+    host.appendChild(div);
+    const L = 60, R = 800, x = t => L + (t + 20) / 50 * (R - L);
+    const order = [];
+    for (const seq of [sc.net, sc.model]) for (const [, c] of seq) if (!order.includes(c)) order.push(c);
+    const col = c => `var(${PAL[order.indexOf(c) % PAL.length]})`;
+    for (let t = -20; t <= 30; t += 10) {
+      el(s, "line", { x1: x(t), x2: x(t), y1: 8, y2: 128, stroke: t === 0 ? "var(--ink-2)" : "var(--grid)", "stroke-dasharray": t === 0 ? "2 3" : "" });
+      el(s, "text", { x: x(t), y: 144, "text-anchor": "middle", class: "num" }, t === 0 ? "망 핸드오버" : (t > 0 ? "+" : "") + t + "초");
+    }
+    function lane(seq, y, h, name) {
+      el(s, "text", { x: L - 10, y: y + h / 2 + 4, "text-anchor": "end", class: "t-ink" }, name);
+      seq.forEach(([t0, c], i) => {
+        const t1 = i + 1 < seq.length ? seq[i + 1][0] : 30;
+        const a = x(Math.max(t0, -20)), b = x(Math.min(t1, 30));
+        const w = Math.max(b - a - 2, 1);
+        el(s, "rect", { x: a, y, width: w, height: h, rx: 3, fill: col(c), class: "mark" });
+        if (w > 30) el(s, "text", { x: a + 6, y: y + h / 2 + 4, fill: "#fff", "font-size": 11.5, "font-weight": 700, class: "num" }, c);
+        hover(el(s, "rect", { x: a, y, width: w, height: h, class: "hit" }), `${name}: 셀 ${c}<br>${t0 <= -20 ? "−20초 전부터" : (t0 > 0 ? "+" : "") + t0 + "초부터"} ${t1 >= 30 ? "끝까지" : (t1 > 0 ? "+" : "") + t1 + "초까지"}`);
+      });
+    }
+    lane(sc.net, 10, 26, "망");
+    lane(sc.model, 46, 26, "모델");
+    // 결정 표시
+    sc.dec.forEach(([t, a, g], i) => {
+      const yy = 96 + (i % 2) * 16;
+      el(s, "line", { x1: x(t), x2: x(t), y1: 74, y2: yy - 6, stroke: "var(--rule)" });
+      el(s, "circle", { cx: x(t), cy: yy, r: 5, fill: a ? "var(--ink)" : "var(--paper)", stroke: "var(--ink)", "stroke-width": 1.5 });
+      el(s, "text", { x: x(t) + 8, y: yy + 4, class: "num", "font-size": 11 }, (g > 0 ? "+" : "−") + Math.abs(g).toFixed(2));
+      hover(el(s, "circle", { cx: x(t), cy: yy, r: 11, class: "hit" }), `${(t > 0 ? "+" : "") + t}초 결정: ${a ? "옮김" : "머묾"}<br>점수 차이(옮김−머묾) ${(g > 0 ? "+" : "−") + Math.abs(g).toFixed(2)}`);
+    });
+  }
+
+  // ── 그림 11: 차이별 옮김 비율 ──
+  (function () {
+    const s = document.getElementById("f11");
+    const L = 70, R = 800, T = 14, B = 180;
+    const d = [{ k: "3~5 dB", n: 978, v: 14 }, { k: "5~7 dB", n: 588, v: 25 }, { k: "7~10 dB", n: 480, v: 39 }, { k: "10~15 dB", n: 258, v: 58 }, { k: "15 dB 이상", n: 109, v: 84 }];
+    const y = v => T + (100 - v) / 100 * (B - T);
+    for (let v = 0; v <= 100; v += 25) {
+      el(s, "line", { x1: L, x2: R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--ink-2)" : "var(--grid)" });
+      el(s, "text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", class: "num" }, v + "%");
+    }
+    const bw = (R - L) / d.length;
+    d.forEach((b, i) => {
+      const x0 = L + i * bw + 24, w = bw - 48, top = y(b.v), r = 4;
+      el(s, "path", { d: `M${x0},${B} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + w - r} Q${x0 + w},${top} ${x0 + w},${top + r} V${B} Z`, fill: "var(--new)", class: "mark" });
+      el(s, "text", { x: x0 + w / 2, y: top - 6, "text-anchor": "middle", class: "num t-ink" }, b.v + "%");
+      el(s, "text", { x: x0 + w / 2, y: B + 18, "text-anchor": "middle" }, "후보가 " + b.k + " 셈");
+      el(s, "text", { x: x0 + w / 2, y: B + 34, "text-anchor": "middle", class: "num", "font-size": 10 }, "n=" + b.n);
+      hover(el(s, "rect", { x: L + i * bw, y: T, width: bw, height: B - T, class: "hit" }), `후보가 ${b.k} 셀 때 · 결정 ${b.n}번<br>옮김 ${b.v}% (최근 떠난 셀이면 0%)`);
+    });
+  })();
+
+  // ── 그림 12: 입력별 영향 ──
+  (function () {
+    const imp = [["다른 대역 이웃 정보", .501], ["후보 RSRQ", .27], ["지금 셀 SINR", .233], ["이동수단", .225], ["속도", .214], ["지금 대역", .213], ["지금 셀 RSRQ", .208], ["지금 셀 RSRP", .176], ["후보가 최근 떠난 셀인지", .151], ["이웃 − 지금 셀 차이", .15], ["지금 셀에 머문 시간", .148], ["셀 정보 묵은 정도", .147]];
+    const s = document.getElementById("f12");
+    const L = 220, R = 740, T = 4, rh = 25, xx = v => L + v / .6 * (R - L);
+    const yb = T + imp.length * rh;
+    for (const v of [0, .2, .4, .6]) {
+      el(s, "line", { x1: xx(v), x2: xx(v), y1: T, y2: yb, stroke: v === 0 ? "var(--ink-2)" : "var(--grid)" });
+      el(s, "text", { x: xx(v), y: yb + 16, "text-anchor": "middle", class: "num" }, v.toFixed(1));
+    }
+    const sig = ["이웃 − 지금 셀 차이", "지금 셀 RSRP", "후보 RSRQ", "지금 셀 RSRQ", "지금 셀 SINR"];
+    imp.forEach(([k, v], i) => {
+      const y = T + i * rh;
+      el(s, "text", { x: L - 10, y: y + rh / 2 + 4, "text-anchor": "end", class: "t-ink" }, k);
+      hbar(s, xx(0), xx(v), y + 5, rh - 10, sig.includes(k) ? "var(--new)" : "var(--old)");
+      el(s, "text", { x: xx(v) + 8, y: y + rh / 2 + 4, class: "num" }, v.toFixed(2));
+      hover(el(s, "rect", { x: 0, y, width: R, height: rh, class: "hit" }), `${k}<br>점수 차이 변화 평균 ${v.toFixed(2)}`);
+    });
+    el(s, "rect", { x: 560, y: yb - 60, width: 12, height: 12, rx: 3, fill: "var(--new)" });
+    el(s, "text", { x: 578, y: yb - 50 }, "신호 세기·품질");
+    el(s, "rect", { x: 560, y: yb - 40, width: 12, height: 12, rx: 3, fill: "var(--old)" });
+    el(s, "text", { x: 578, y: yb - 30 }, "그 밖의 입력");
+  })();
+
+  // ── 그림 13: 상황별 ──
+  const sit = [
+    { k: "새 셀이 분명히 셈", n: 674, f: 69, l: 1.27 }, { k: "비슷한 세기", n: 482, f: 40, l: 0.70 },
+    { k: "핑퐁", n: 513, f: 26, l: 0.53 }, { k: "원래 셀 사라짐", n: 125, f: 90, l: 0.45 },
+    { k: "주파수 간", n: 93, f: 100, l: 0.15 }, { k: "새 셀이 약함", n: 100, f: 39, l: -0.42 },
+  ];
+  const sitTip = d => `${d.k} · ${d.n}건<br>따라감 ${d.f}% · 30초 손해 ${d.l.toFixed(2)} dB`;
+  rowsChart("f13a", sit, { L: 130, rh: 38, min: 0, max: 100, ticks: [0, 50, 100], fmt: v => v + "%", val: d => d.f, color: () => "var(--neutral)", lab: d => d.f + "%", tip: sitTip });
+  rowsChart("f13b", sit, { L: 130, rh: 38, min: -0.6, max: 1.5, ticks: [-0.5, 0, 0.5, 1, 1.5], fmt: v => v, val: d => d.l, color: d => d.l < 0 ? "var(--aqua)" : d.l >= 1 ? "var(--old)" : "var(--new)", lab: d => (d.l > 0 ? "" : "") + d.l.toFixed(2), tip: sitTip, dot: true });
+})();
+</script>

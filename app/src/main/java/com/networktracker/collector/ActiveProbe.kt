@@ -87,6 +87,13 @@ class ActiveProbe(context: Context) {
         const val SPEEDTEST_BYTE_CAP = 2_000L * 1024 * 1024  // 2 GB — 지속 부하 한도와 따로 센다
         /** 핸드오버 측정은 직전 측정이 끝나고 이만큼 지나야 한다 — 핑퐁 때 연달아 받지 않도록. */
         private const val HANDOVER_MIN_GAP_MS = 10_000L
+
+        /**
+         * v1.5 1초 연속 속도: 페이싱 없는 다운로드를 끊지 않고 흘리고, 매 행에 직전 1초 동안 받은 양을 기록한다.
+         * 매초 새로 3초 측정을 시작하는 방식은 TCP 느린 시작(~0.5초)에 묻혀 1초 단위 값이 안 나온다.
+         * 데이터 소모 = 망 속도 그대로 (50 Mbps면 시간당 약 22GB) → 세션 한도에서 멈춘다.
+         */
+        const val CONT_BYTE_CAP = 10_000L * 1024 * 1024   // 10 GB
     }
 
     /** 속도 측정 한 번의 결과. 실패하면 mbps가 null이고 error에 이유가 남는다. */
@@ -133,10 +140,20 @@ class ActiveProbe(context: Context) {
 
     private val dlRate = RateWindow()
     private val ulRate = RateWindow()
+    private val contRate = RateWindow()
 
     /** 최근 1초 실제 수신/송신 속도 (Mbps). 부하가 꺼져 있으면 null. */
     val lastDlMbps: Double? get() = if (dlEnabled) dlRate.mbps() else null
     val lastUlMbps: Double? get() = if (ulEnabled) ulRate.mbps() else null
+
+    // ── v1.5 1초 연속 속도 ──
+    @Volatile private var contEnabled = false
+    @Volatile private var contThread: Thread? = null
+    @Volatile var contBytesUsed = 0L; private set
+    @Volatile var contStatus = "꺼짐"; private set
+    private var contFail = 0
+    /** 최근 1초 동안 페이싱 없이 받은 양 (Mbps). 끊겨 있던 1초면 0. 꺼져 있거나 한도 도달이면 null. */
+    val lastSpeed1sMbps: Double? get() = if (contEnabled && contBytesUsed < CONT_BYTE_CAP) contRate.mbps() else null
 
     // RTT와 부하는 서로 다른 스레드에서 돈다. 한 스레드를 공유하면 부하 루프가 RTT tick을 막아,
     // 하필 "부하가 걸린 순간"의 지연이 측정에서 빠진다. 다운로드와 업로드도 서로 막지 않게 나눈다.
@@ -161,12 +178,19 @@ class ActiveProbe(context: Context) {
         }
     }
 
-    /** @param speedTestIntervalMs 0이면 속도 측정을 하지 않는다 */
-    fun start(collectIntervalMs: Long, downloadEnabled: Boolean, uploadEnabled: Boolean, speedTestIntervalMs: Long = 0L) {
+    /**
+     * @param speedTestIntervalMs 0이면 정기 속도 측정(3초)을 하지 않는다
+     * @param continuousSpeed true면 1초 연속 속도를 잰다 (이때는 정기 속도 측정을 같이 돌리지 않는다)
+     */
+    fun start(collectIntervalMs: Long, downloadEnabled: Boolean, uploadEnabled: Boolean,
+              speedTestIntervalMs: Long = 0L, continuousSpeed: Boolean = false) {
         if (running) return
         running = true
         dlEnabled = downloadEnabled
         ulEnabled = uploadEnabled
+        contEnabled = continuousSpeed
+        contBytesUsed = 0L; contFail = 0; contRate.reset()
+        contStatus = if (continuousSpeed) "연결 중" else "꺼짐"
         intervalMs = collectIntervalMs
         probeBytesUsed = 0L
         lastRttMs = null
@@ -201,7 +225,9 @@ class ActiveProbe(context: Context) {
         if (uploadEnabled) {
             ulThread = Thread({ steadyLoop(down = false) }, "ActiveProbe-UL").also { it.start() }
         }
-        if (speedTestIntervalMs > 0) {
+        if (continuousSpeed) {
+            contThread = Thread({ continuousLoop() }, "ActiveProbe-1s").also { it.start() }
+        } else if (speedTestIntervalMs > 0) {
             stThread = Thread({ speedTestLoop(speedTestIntervalMs) }, "ActiveProbe-ST").also { it.start() }
         }
     }
@@ -215,12 +241,67 @@ class ActiveProbe(context: Context) {
         rttThread = null; rttHandler = null
         // 부하 루프는 running=false를 보고 스스로 빠져나온다. 소켓 읽기/쓰기에 걸려 있을 수 있어
         // 인터럽트로 깨우되, 타임아웃이 있으므로 끝을 기다리지는 않는다.
-        dlThread?.interrupt(); ulThread?.interrupt(); stThread?.interrupt()
-        dlThread = null; ulThread = null; stThread = null
+        dlThread?.interrupt(); ulThread?.interrupt(); stThread?.interrupt(); contThread?.interrupt()
+        dlThread = null; ulThread = null; stThread = null; contThread = null
     }
 
-    /** 화면 표시용 세 줄 요약. */
-    fun statusText(): String = "RTT: $rttStatus\nDL : $dlStatus\nUL : $ulStatus\nST : $stStatus"
+    /** 화면 표시용 요약. */
+    fun statusText(): String =
+        "RTT: $rttStatus\nDL : $dlStatus\nUL : $ulStatus\n" +
+        (if (contEnabled) "1초 속도: $contStatus" else "ST : $stStatus")
+
+    /**
+     * 1초 연속 속도 루프. 큰 덩어리를 페이싱 없이 받고, 끝나거나 끊기면 바로 다시 연결한다.
+     * 핸드오버로 전송이 멈추면 그동안 contRate가 0으로 떨어진다 — 그 자체가 기록할 값이다.
+     */
+    private fun continuousLoop() {
+        val buf = ByteArray(64 * 1024)
+        while (running) {
+            if (contBytesUsed >= CONT_BYTE_CAP) {
+                contStatus = "중지 — 세션 한도 ${CONT_BYTE_CAP / 1_073_741_824}GB 도달"
+                return
+            }
+            val net = cellular()
+            if (net == null) {
+                contStatus = "실패 — ${noNetworkReason()}"
+                if (!sleepMs(1_000L)) return
+                continue
+            }
+            runCatching {
+                val conn = net.openConnection(URL(SPEEDTEST_URL)) as HttpURLConnection
+                conn.connectTimeout = IO_TIMEOUT_MS
+                conn.readTimeout = IO_TIMEOUT_MS
+                conn.useCaches = false
+                try {
+                    val code = conn.responseCode
+                    if (code != HttpURLConnection.HTTP_OK) {
+                        contFail++
+                        contStatus = "실패 — HTTP $code (끊김 ${contFail}회)"
+                        sleepMs(1_000L)
+                        return@runCatching
+                    }
+                    conn.inputStream.use { input ->
+                        while (running && contBytesUsed < CONT_BYTE_CAP) {
+                            val n = input.read(buf)
+                            if (n < 0) break
+                            contBytesUsed += n
+                            contRate.add(n.toLong())
+                            contStatus = String.format(Locale.US, "정상 %.1f Mbps (끊김 %d회, %.2fGB 사용 / 한도 %dGB)",
+                                contRate.mbps(), contFail, contBytesUsed / 1_073_741_824.0, CONT_BYTE_CAP / 1_073_741_824)
+                        }
+                    }
+                } finally {
+                    conn.disconnect()
+                }
+            }.onFailure { e ->
+                if (!running) return
+                contFail++
+                contStatus = "재연결 — ${e.javaClass.simpleName}: ${e.message} (끊김 ${contFail}회)"
+                Log.w(TAG, "1초 연속 속도 끊김", e)
+                sleepMs(300L)
+            }
+        }
+    }
 
     // ── 측정 구현 ─────────────────────────────────────────────────────────────
 

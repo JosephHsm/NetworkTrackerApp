@@ -111,7 +111,11 @@ data class NetworkRecord(
 
     // ── v1.4 핸드오버 행에만: prev_neighbors_json이 몇 ms 전에 측정된 목록인가 ──────
     // 1초 버퍼에서 왔으면 대개 1초 안쪽, 버퍼가 비어 직전 tick 목록을 썼으면 수 초.
-    val prevNeighborsAgeMs: Long? = null
+    val prevNeighborsAgeMs: Long? = null,
+
+    // ── v1.5 1초 연속 속도: 직전 1초 동안 페이싱 없는 다운로드로 받은 양 (Mbps), 매 행 ──────
+    // 전송이 끊긴 1초(핸드오버 등)는 0. 기능이 꺼져 있거나 세션 한도에 닿으면 빈칸.
+    val speed1sMbps: Double? = null
 ) {
     fun toCsvRow(): String {
         val dt           = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date(timestamp))
@@ -202,7 +206,8 @@ data class NetworkRecord(
             append(speedtestMs       ?: "");              append(',')
             append(speedtestTtfbMs   ?: "");              append(',')
             append(speedtestReason);                      append(',')
-            append(prevNeighborsAgeMs ?: "")
+            append(prevNeighborsAgeMs ?: "");             append(',')
+            append(speed1sMbps?.let { fmt("%.3f", it) } ?: "")
         }
     }
 
@@ -233,6 +238,7 @@ data class NetworkRecord(
             "anchor_station,anchor_lat,anchor_lon," +
             "wifi_scan_json,prev_neighbors_json," +
             "speedtest_dl_mbps,speedtest_bytes,speedtest_ms,speedtest_ttfb_ms,speedtest_reason," +
-            "prev_neighbors_age_ms"
+            "prev_neighbors_age_ms," +
+            "speed_1s_mbps"
     }
 }
