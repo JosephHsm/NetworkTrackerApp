@@ -5,6 +5,7 @@ python -B analysis/research_v3/run_policies.py --mode hp          # 예측 없�
 python -B analysis/research_v3/run_policies.py --mode main        # A·B·C·D × Double DQN·PPO·SAC × 5회차 × 반복 5
 python -B analysis/research_v3/run_policies.py --mode aux         # 2단계 방법 비교 · SINR 벌점
 python -B analysis/research_v3/run_policies.py --mode s2          # 다른 주파수 이동 (참고용)
+python -B analysis/research_v3/run_policies.py --mode seq --seeds 3  # 판단 모델에 60초 시계열 직접 입력 (구성 A·D)
 python -B analysis/research_v3/run_policies.py --mode corr        # 보정값 민감도 (RV3_CORR=0/2/4/5로 실행, 설정은 --hp_from c3)
 결과: analysis_output/research_v3/<보정값>/policy/{mode}.jsonl (aux는 aux_runs.jsonl, 작업마다 한 줄, 중단 후 다시 돌리면 끝난 작업은 건너뜀)
 """
@@ -279,6 +280,16 @@ def jobs_for(a):
                     for seed in range(a.seeds):
                         J.append(dict(mode="grid", k=k, policy=pol, config=cfgn, risk=r, signal=x, hp=hp,
                                       seed=seed, epochs=a.epochs))
+    elif a.mode == "seq":       # 판단 모델에 60초 시계열을 직접 넣으면? (구성 A·D, 주 실험과 같은 설정·대표 예측기)
+        R1, R2 = reps(1), reps(2)
+        for k in folds:
+            rr, sg = R1[k]["representative"], R2[k]["representative"]
+            for pol in a.policies:
+                hp = chosen_hp(k, pol, tag=a.tag, hp_from=a.hp_from)
+                for cfgn, r, sgn in (("A", None, None), ("D", rr, sg)):
+                    for seed in range(a.seeds):
+                        J.append(dict(k=k, policy=pol, hp=hp, epochs=a.epochs, mode="seq", seq=True,
+                                      config=cfgn, risk=r, signal=sgn, seed=seed))
     elif a.mode in ("main", "aux", "s2", "corr"):
         R1, R2 = reps(1), reps(2)
         for k in folds:
@@ -311,7 +322,7 @@ def jobs_for(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", required=True, choices=["baselines", "hp", "main", "aux", "s2", "corr", "grid"])
+    ap.add_argument("--mode", required=True, choices=["baselines", "hp", "main", "aux", "s2", "corr", "grid", "seq"])
     ap.add_argument("--folds", type=int, nargs="+", default=list(range(C.N_FOLDS)))
     ap.add_argument("--seeds", type=int, default=None)
     ap.add_argument("--epochs", type=int, default=30)
