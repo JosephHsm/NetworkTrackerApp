@@ -65,7 +65,9 @@ class MainActivity : AppCompatActivity() {
 
     // 속도 측정 간격 옵션 (표시명 → ms)
     private val speedTestOptions = listOf(
-        "1초마다 (연속, 시간당 수십 GB)" to SPEED_1S,   // v1.5 기본: 다운로드를 계속 흘리며 매 행 1초 속도
+        "새 셀마다 + 10초마다 (3초 측정)" to 10_000L,   // v1.7 기본: 핸드오버 직후 + 같은 셀에서 10초 간격
+        "새 셀마다 + 5초마다 (3초 측정)" to 5_000L,
+        "1초마다 (연속, 시간당 수십 GB)" to SPEED_1S,   // v1.5: 다운로드를 계속 흘리며 매 행 1초 속도
         "30초마다" to 30_000L,
         "60초마다" to 60_000L,
         "2분마다"  to 120_000L
@@ -123,7 +125,7 @@ class MainActivity : AppCompatActivity() {
             android.R.layout.simple_spinner_dropdown_item,
             speedTestOptions.map { it.first }
         )
-        spinnerSpeedTest.setSelection(0)  // 기본 1초 연속 (v1.5)
+        spinnerSpeedTest.setSelection(0)  // 기본 새 셀 + 10초 (v1.7)
 
         csvLogger = CsvLogger(this)
 

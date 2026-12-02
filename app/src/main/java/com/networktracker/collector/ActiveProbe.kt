@@ -84,9 +84,15 @@ class ActiveProbe(context: Context) {
         /** 한 번에 요청하는 양 — 3초 안에 다 받으면(≥130 Mbps) 거기서 끝난다. */
         private const val SPEEDTEST_REQ_BYTES = 50_000_000L
         private const val SPEEDTEST_URL = "https://speed.cloudflare.com/__down?bytes=$SPEEDTEST_REQ_BYTES"
-        const val SPEEDTEST_BYTE_CAP = 2_000L * 1024 * 1024  // 2 GB — 지속 부하 한도와 따로 센다
+        const val SPEEDTEST_BYTE_CAP = 10_000L * 1024 * 1024 // 10 GB (v1.7, 5초 모드는 50 Mbps에서 시간당 약 13GB) — 지속 부하 한도와 따로 센다
         /** 핸드오버 측정은 직전 측정이 끝나고 이만큼 지나야 한다 — 핑퐁 때 연달아 받지 않도록. */
         private const val HANDOVER_MIN_GAP_MS = 10_000L
+        /**
+         * v1.7 짧은 간격(SHORT_INTERVAL_MS 이하) 모드: 새 셀마다 재고, 같은 셀에 머무는 동안은 정기 간격으로 계속 잰다.
+         * 이때는 핸드오버 최소 간격을 1초로 줄이고, 측정 도중 셀이 바뀌었으면 끝나자마자 새 셀을 다시 잰다.
+         */
+        private const val SHORT_INTERVAL_MS = 10_000L
+        private const val HANDOVER_MIN_GAP_SHORT_MS = 1_000L
 
         /**
          * v1.5 1초 연속 속도: 페이싱 없는 다운로드를 끊지 않고 흘리고, 매 행에 직전 1초 동안 받은 양을 기록한다.
@@ -463,6 +469,8 @@ class ActiveProbe(context: Context) {
         if (!sleepMs(10_000L)) return
         var reason = "interval"
         var lastEnd = 0L
+        val shortMode = intervalMs <= SHORT_INTERVAL_MS
+        val hoGapMs = if (shortMode) HANDOVER_MIN_GAP_SHORT_MS else HANDOVER_MIN_GAP_MS
         while (running) {
             val t0 = System.currentTimeMillis()
             if (speedTestBytesUsed >= SPEEDTEST_BYTE_CAP) {
@@ -492,15 +500,18 @@ class ActiveProbe(context: Context) {
             if (net != null) onSpeedTestDone?.invoke(result)
 
             // 다음 측정까지 기다린다. 기다리는 동안 핸드오버 요청이 오면 바로 깬다.
-            // 측정 중에 쌓인 요청(측정 도중의 핸드오버)은 버린다 — 그 셀은 이미 방금 쟀다.
+            // 측정 중에 쌓인 요청(측정 도중의 핸드오버): 긴 간격 모드는 버린다 — 그 셀은 이미 방금 쟀다.
+            // 짧은 간격 모드(v1.7)는 방금 측정이 두 셀에 걸쳤으므로 새 셀을 바로 다시 잰다.
+            val hoDuringTest = stRequests.poll() != null
             stRequests.clear()
+            if (shortMode && hoDuringTest) { reason = "handover"; continue }
             reason = "interval"
             val due = t0 + intervalMs
             while (running) {
                 val left = due - System.currentTimeMillis()
                 if (left <= 0) break
                 val req = try { stRequests.poll(left, TimeUnit.MILLISECONDS) } catch (e: InterruptedException) { return }
-                if (req != null && System.currentTimeMillis() - lastEnd >= HANDOVER_MIN_GAP_MS) { reason = req; break }
+                if (req != null && System.currentTimeMillis() - lastEnd >= hoGapMs) { reason = req; break }
             }
         }
     }

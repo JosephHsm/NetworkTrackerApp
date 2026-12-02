@@ -41,7 +41,7 @@ class NetworkLoggingService : Service() {
         private const val REWAKE_RETRY_MS = 3_000L
         private const val REWAKE_MAX_TRY  = 3
         const val DEFAULT_INTERVAL   = 1_000L   // v1.5: 1초마다 서빙·이웃 행 기록 (v1.4까지 5초)
-        private const val CELL_REFRESH_MS = 1_000L   // 셀 정보 갱신 요청 간격 (v1.4 1초 버퍼)
+        private const val CELL_REFRESH_MS = 300L     // 셀 정보 갱신 요청 간격 (v1.7 0.3초 시험, v1.4~1.6 1초)
         private const val CELLINFO_MIN_GAP_MS = 200L // v1.5 새 셀 정보 행 사이 최소 간격
         private const val CHANNEL_ID = "nt_channel"
         private const val NOTIF_ID   = 1001
