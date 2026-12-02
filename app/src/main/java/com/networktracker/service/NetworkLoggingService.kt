@@ -1,7 +1,13 @@
 package com.networktracker.service
 
 import android.app.*
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.PowerManager
+import androidx.core.content.ContextCompat
+import com.networktracker.ui.PocketActivity
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -29,6 +35,11 @@ class NetworkLoggingService : Service() {
         /** v1.5: true면 페이싱 없는 다운로드를 계속 흘리고 매 행에 직전 1초 속도를 기록한다. */
         const val EXTRA_SPEED_1S     = "speed_1s_enabled"
         const val EXTRA_STATION_NAME = "station_name"
+        /** v1.6: true면 측정 중 화면이 꺼질 때 주머니 모드(검은 화면)로 다시 켠다 */
+        const val EXTRA_KEEP_SCREEN  = "keep_screen_on"
+        private const val REWAKE_DELAY_MS = 1_000L   // 화면 꺼짐 감지 후 다시 켜기까지
+        private const val REWAKE_RETRY_MS = 3_000L
+        private const val REWAKE_MAX_TRY  = 3
         const val DEFAULT_INTERVAL   = 1_000L   // v1.5: 1초마다 서빙·이웃 행 기록 (v1.4까지 5초)
         private const val CELL_REFRESH_MS = 1_000L   // 셀 정보 갱신 요청 간격 (v1.4 1초 버퍼)
         private const val CELLINFO_MIN_GAP_MS = 200L // v1.5 새 셀 정보 행 사이 최소 간격
@@ -42,6 +53,8 @@ class NetworkLoggingService : Service() {
         @Volatile var lastRecord: NetworkRecord? = null
         /** 능동 프로브 상태(RTT/DL 두 줄) — 화면에 그대로 표시해 프로브가 도는지 바로 확인한다. */
         @Volatile var probeStatus: String = ""
+        /** v1.6 이번 세션에서 꺼진 화면을 다시 켠 횟수 (화면 표시용) */
+        @Volatile var screenRewakes = 0
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -55,6 +68,49 @@ class NetworkLoggingService : Service() {
     // 익명 앵커 순번 — 세션 내 "stop_1", "stop_2", ... 로 기록
     private var anchorSeq = 0
 
+    // ── v1.6 화면 꺼짐 대응 ──
+    // 안드로이드는 화면이 꺼지면 셀 정보를 10초에 한 번만 새로 준다(켜짐 2초). 측정 중 화면이 꺼지면
+    // (화면 자동 꺼짐이든 전원 버튼이든) 1초 뒤 주머니 모드 화면을 띄워 다시 켠다.
+    private var keepScreen = false
+    private var rewakeTry = 0
+    private lateinit var power: PowerManager
+    private var receiverOn = false
+
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            when (i.action) {
+                Intent.ACTION_SCREEN_OFF -> if (isRunning && keepScreen) {
+                    rewakeTry = 0
+                    handler.removeCallbacks(rewake)
+                    handler.postDelayed(rewake, REWAKE_DELAY_MS)
+                }
+                Intent.ACTION_SCREEN_ON -> handler.removeCallbacks(rewake)
+            }
+        }
+    }
+
+    private val rewake: Runnable = object : Runnable {
+        override fun run() {
+            if (!isRunning || !keepScreen || power.isInteractive) return
+            rewakeTry++
+            // 1) 화면 켜기 — 잠깐만 잡는다. 켜진 뒤에는 주머니 모드 화면이 FLAG_KEEP_SCREEN_ON으로 유지한다.
+            runCatching {
+                @Suppress("DEPRECATION")
+                power.newWakeLock(
+                    PowerManager.SCREEN_DIM_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP or PowerManager.ON_AFTER_RELEASE,
+                    "NetworkTracker:rewake"
+                ).acquire(3_000L)
+            }
+            // 2) 잠금 화면 위에 검은 화면 — 백그라운드에서 화면을 띄우려면 '다른 앱 위에 표시' 허용이 필요하다
+            runCatching {
+                startActivity(Intent(this@NetworkLoggingService, PocketActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            }
+            screenRewakes++
+            if (rewakeTry < REWAKE_MAX_TRY) handler.postDelayed(this, REWAKE_RETRY_MS)
+        }
+    }
+
     /** 프로브 결과를 collector에 주입하고 수집·기록한다. 모든 수집 경로가 이 함수를 거친다. */
     private fun doCollect(trigger: String) {
         collector.collectTrigger = trigger
@@ -62,6 +118,7 @@ class NetworkLoggingService : Service() {
         collector.externalDlMbps = probe.lastDlMbps
         collector.externalUlMbps = probe.lastUlMbps
         collector.externalSpeed1sMbps = probe.lastSpeed1sMbps
+        collector.externalScreenOn = power.isInteractive
         val record = collector.collect()
         csvLogger.log(record)
         // 셀이 바뀐 행이면 새 셀에서 바로 속도를 잰다 — 즉시 수집(API 31+)이든 정기 수집이든 같은 경로.
@@ -95,6 +152,7 @@ class NetworkLoggingService : Service() {
         collector = NetworkDataCollector(this)
         csvLogger = CsvLogger(this)
         probe     = ActiveProbe(this)
+        power     = getSystemService(Context.POWER_SERVICE) as PowerManager
         createNotificationChannel()
     }
 
@@ -148,6 +206,7 @@ class NetworkLoggingService : Service() {
         val probeUlEnabled = intent.getBooleanExtra(EXTRA_PROBE_UL, false)
         val speedTestMs    = intent.getLongExtra(EXTRA_SPEEDTEST_MS, 0L)
         val speed1s        = intent.getBooleanExtra(EXTRA_SPEED_1S, false)
+        keepScreen         = intent.getBooleanExtra(EXTRA_KEEP_SCREEN, true)
 
         // Android 14+: 위치형 FGS는 위치 권한이 없으면 startForeground가 SecurityException을 던진다.
         // 앱이 죽지 않도록 잡아서 서비스를 정상 종료하되, 조용히 실패하면 사용자는 버튼이
@@ -169,6 +228,13 @@ class NetworkLoggingService : Service() {
         recordCount = 0
         anchorSeq   = 0
         lastRecord  = null
+        screenRewakes = 0
+        if (keepScreen && !receiverOn) {
+            ContextCompat.registerReceiver(this, screenReceiver,
+                IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) },
+                ContextCompat.RECEIVER_NOT_EXPORTED)
+            receiverOn = true
+        }
 
         collector.startLocationUpdates()
         collector.startTelephonyListener()
@@ -228,6 +294,8 @@ class NetworkLoggingService : Service() {
         probeStatus = ""
         handler.removeCallbacks(tick)
         handler.removeCallbacks(cellRefresh)
+        handler.removeCallbacks(rewake)
+        if (receiverOn) { runCatching { unregisterReceiver(screenReceiver) }; receiverOn = false }
         collector.onCellChangeDetected = null
         collector.onNewCellInfo = null
         probe.onSpeedTestStart = null

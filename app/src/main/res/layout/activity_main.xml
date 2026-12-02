@@ -109,6 +109,22 @@
         android:textSize="11sp"
         android:paddingBottom="8dp" />
 
+    <!-- v1.6 주머니 모드: 측정 중 화면이 꺼지면 검은 화면으로 다시 켠다 -->
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switch_keep_screen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="화면 꺼지면 다시 켜기 (주머니 모드)"
+        android:checked="true"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="화면이 꺼지면 폰이 셀 정보를 10초에 한 번만 준다(켜짐 2초). 측정 중 화면이 꺼지면 1초 뒤 검은 화면으로 다시 켠다. 검은 화면은 2초 길게 누르면 해제. '다른 앱 위에 표시' 허용 필요."
+        android:textSize="11sp"
+        android:paddingBottom="8dp" />
+
     <!-- 지하 구간 수동 역 태그 (로깅 중에만 활성) -->
     <LinearLayout
         android:layout_width="match_parent"

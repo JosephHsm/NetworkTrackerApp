@@ -115,7 +115,11 @@ data class NetworkRecord(
 
     // ── v1.5 1초 연속 속도: 직전 1초 동안 페이싱 없는 다운로드로 받은 양 (Mbps), 매 행 ──────
     // 전송이 끊긴 1초(핸드오버 등)는 0. 기능이 꺼져 있거나 세션 한도에 닿으면 빈칸.
-    val speed1sMbps: Double? = null
+    val speed1sMbps: Double? = null,
+
+    // ── v1.6 행을 쓸 때 화면이 켜져 있었나 (PowerManager.isInteractive) ──────
+    // 안드로이드는 화면이 꺼지면 셀 정보를 10초에 한 번만 새로 준다 (켜짐 2초). 분석에서 구간을 가르는 데 쓴다.
+    val screenOn: Boolean? = null
 ) {
     fun toCsvRow(): String {
         val dt           = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date(timestamp))
@@ -207,7 +211,8 @@ data class NetworkRecord(
             append(speedtestTtfbMs   ?: "");              append(',')
             append(speedtestReason);                      append(',')
             append(prevNeighborsAgeMs ?: "");             append(',')
-            append(speed1sMbps?.let { fmt("%.3f", it) } ?: "")
+            append(speed1sMbps?.let { fmt("%.3f", it) } ?: ""); append(',')
+            append(screenOn ?: "")
         }
     }
 
@@ -239,6 +244,7 @@ data class NetworkRecord(
             "wifi_scan_json,prev_neighbors_json," +
             "speedtest_dl_mbps,speedtest_bytes,speedtest_ms,speedtest_ttfb_ms,speedtest_reason," +
             "prev_neighbors_age_ms," +
-            "speed_1s_mbps"
+            "speed_1s_mbps," +
+            "screen_on"
     }
 }

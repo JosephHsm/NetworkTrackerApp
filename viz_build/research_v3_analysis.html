@@ -141,6 +141,7 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
     <a href="#p8">8부. 다시 돌린 결과 (미국 데이터 포함)</a>
     <a href="#p9">9부. 조합별 결과 · 모델이 줄인 핸드오버 중 부정적 핸드오버는</a>
     <a href="#p10">10부. 보상 방식 비교 (신호만 · 부정적 핸드오버만)</a>
+    <a href="#p11">11부. 1초 기록 새 측정으로 다시 확인 (12/02)</a>
   </nav>
 
   <h2 class="part" id="p1">1부. 핸드오버 뒤 RSRP가 떨어져 보이는 현상<small>11/30 작성분. 12/01 v1.4 확인 결과는 2부에 덧붙임</small></h2>
@@ -152,6 +153,7 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
       <li>옮긴 직후(같은 순간)에 두 셀을 비교하면 새 셀이 더 센 경우가 대부분</li>
       <li>추가로 같은 셀이라도 이웃 목록에 있을 때는 약 2 dB 낮게 찍힘 → 옮기기 직전 목표 셀이 더 약해 보이는 착시를 키움</li>
       <li>(12/01 추가) 앱 v1.4 세션으로 다시 보니 직전 값이 3.5초 전으로 줄어도 절반이 떨어져 보임 → 시차만이 아니라 "핸드오버 순간 원래 셀이 급하게 떨어지는 것"이 함께 작용. 2부 참고</li>
+      <li>(12/02 추가) 앱 v1.5(1초 기록)로 새로 측정해 보니 떨어져 보인 비율 52% → 10%. 남은 2건도 원래 셀이 실제로 급락한 경우 → <a href="#p11">11부</a></li>
     </ul>
   </div>
 
@@ -774,6 +776,61 @@ table.st td.n { font-family: var(--f-num); font-variant-numeric: tabular-nums; w
       <li>확인: 같은 코드로 망의 궤적을 돌리면 부정적 핸드오버 1,101건 → 9부 판정 1,099건과 거의 같음</li>
     </ul>
   </section>
+
+  <h2 class="part" id="p11">11부. 앱 v1.5(1초 기록)로 새로 측정해 다시 확인 (12/02)<small>12/02 아침 도보 13분 · 차량 6분 · 같은 주파수 핸드오버 21건 (도보 10, 차량 11)</small></h2>
+  <p class="q"><b>물음:</b> 1부 원인이 "셀 정보를 늦게 읽어서 생긴 시차"가 맞다면, 1초마다 기록하는 앱에선 떨어져 보이는 핸드오버가 거의 없어야 함. 정말 그런가?</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">52%→10%</div><div class="l">옮긴 뒤 서빙 RSRP가 떨어져 보인 핸드오버. 21건 중 2건</div></div>
+    <div class="kpi"><div class="v">90%</div><div class="l">옮긴 직후 같은 순간에 비교하면 새 셀이 더 셈 (20건 중 18건, 이웃 값 +2.5 보정). v1.3 81%, v1.4 65%</div></div>
+    <div class="kpi"><div class="v">2초</div><div class="l">폰이 새 셀 정보를 주는 실제 간격 (화면 켜짐). 화면 꺼짐이면 10초</div></div>
+  </div>
+
+  <section class="fig">
+    <h2>그림 18. 앱 버전별 비교</h2>
+    <p class="cap">같은 주파수 핸드오버만. "직전 값"은 리포트 그래프가 옮기기 전 점으로 쓰는 값</p>
+    <div class="hb"><div class="k">v1.3 (5초 기록)<small>31세션 · 1,720건</small></div><div class="track"><div class="bar" style="width:52.1%;background:var(--old)"></div></div><div class="v">52%</div></div>
+    <div class="hb"><div class="k">v1.4 (5초 기록 + 1초 버퍼)<small>3세션 · 174건</small></div><div class="track"><div class="bar" style="width:51.7%;background:var(--old)"></div></div><div class="v">52%</div></div>
+    <div class="hb"><div class="k">v1.5 (1초 기록)<small>2세션 · 21건</small></div><div class="track"><div class="bar" style="width:9.5%;background:var(--new)"></div></div><div class="v">10%</div></div>
+    <p class="cap" style="margin-top:4px">막대 = 떨어져 보인 비율</p>
+    <table class="st" style="margin-top:10px">
+      <tr><th></th><th>v1.3</th><th>v1.4</th><th>v1.5</th></tr>
+      <tr><td>행 기록 간격</td><td class="n">5초</td><td class="n">5초</td><td class="n">1초</td></tr>
+      <tr><td>폰이 새 셀 정보를 준 간격 (중앙값)</td><td class="n">5.6초</td><td class="n">4.0초</td><td class="n">2.0초 (화면 꺼짐 10.3초)</td></tr>
+      <tr><td>직전 값이 측정된 뒤 핸드오버까지 (중앙값)</td><td class="n">7.3초</td><td class="n">3.5초</td><td class="n">차량 3.0초 · 도보 11.3초</td></tr>
+      <tr><td>떨어져 보임</td><td class="n">52%</td><td class="n">52%</td><td class="n">10% (2/21)</td></tr>
+      <tr><td>같은 순간 새 셀이 더 셈</td><td class="n">81%</td><td class="n">65%</td><td class="n">90%</td></tr>
+    </table>
+    <ul class="note">
+      <li>v1.5는 1초마다 기록하지만 폰(안드로이드)이 셀 정보를 화면 켜짐 2초, 꺼짐 10초에 한 번만 새로 줌 → 1초 행 두 개 중 하나는 같은 측정 반복</li>
+      <li>도보 06:50~06:59는 화면이 꺼져 있어 10초 간격. 걸음이 느려 신호 변화가 작아서 떨어져 보인 건은 없었음</li>
+      <li>차량은 화면이 켜져 있어 거의 내내 2초 간격</li>
+    </ul>
+  </section>
+
+  <section class="fig">
+    <h2>그림 19. 떨어져 보인 2건은 원래 셀이 실제로 급락한 경우</h2>
+    <p class="cap">둘 다 12/02 차량. 원래 셀 "지금" 값은 옮긴 직후 이웃 목록에 찍힌 값 +2.5 dB 보정</p>
+    <table class="st">
+      <tr><th>시각 (PCI)</th><th>원래 셀 직전</th><th>원래 셀 지금</th><th>새 셀 지금</th><th>정리</th></tr>
+      <tr><td class="n">07:07:55 (101 → 7)</td><td class="n">−75</td><td class="n">−85.5</td><td class="n">−83</td><td>원래 셀이 2.7초 사이 10.5 dB 떨어짐. 같은 순간엔 새 셀이 2.5 dB 셈</td></tr>
+      <tr><td class="n">07:08:38 (272 → 46)</td><td class="n">−70</td><td class="n">−85.5</td><td class="n">−77</td><td>원래 셀이 1.3초 사이 15.5 dB 떨어짐. 같은 순간엔 새 셀이 8.5 dB 셈</td></tr>
+    </table>
+    <ul class="note">
+      <li>2부 그림 5와 같은 경우: 원래 셀이 무너지는 순간 망이 옮김 → 망이 약한 셀로 간 게 아님</li>
+    </ul>
+  </section>
+
+  <div class="wrapup">
+    <h2>정리</h2>
+    <ul>
+      <li>셀 정보를 2초 간격으로 기록하니 떨어져 보이는 현상 대부분 사라짐 → 1부 원인(기록 시차)이 맞았음</li>
+      <li>남은 2건은 원래 셀 급락 (2부) → 망 판단은 정상</li>
+      <li>(21건뿐이라 측정 더 해서 다시 확인 필요)</li>
+      <li>(화면 꺼지면 10초 간격으로 돌아감 → 앱 v1.6에서 측정 중 화면 꺼지면 다시 켜도록 수정, 실기기 확인 전)</li>
+      <li>(같은 셀이 이웃일 때 낮게 찍히는 차이 2.5 dB는 이번엔 확인 못 함. 직전·직후 셀 정보가 1초 안에 찍힌 핸드오버 0건)</li>
+    </ul>
+  </div>
 </div>
 <div id="tip" hidden></div>
 

@@ -7,6 +7,8 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.net.Uri
+import android.provider.Settings
 import android.widget.*
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -35,6 +37,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var switchProbeUl: SwitchCompat
     private lateinit var switchSpeedTest: SwitchCompat
     private lateinit var spinnerSpeedTest: Spinner
+    private lateinit var switchKeepScreen: SwitchCompat
     private lateinit var etStation: EditText
     private lateinit var btnTagStation: Button
 
@@ -100,6 +103,7 @@ class MainActivity : AppCompatActivity() {
         switchProbeUl   = findViewById(R.id.switch_probe_ul)
         switchSpeedTest = findViewById(R.id.switch_speedtest)
         spinnerSpeedTest = findViewById(R.id.spinner_speedtest)
+        switchKeepScreen = findViewById(R.id.switch_keep_screen)
         etStation       = findViewById(R.id.et_station)
         btnTagStation   = findViewById(R.id.btn_tag_station)
 
@@ -177,10 +181,12 @@ class MainActivity : AppCompatActivity() {
         switchProbeUl.isEnabled   = !running
         switchSpeedTest.isEnabled = !running
         spinnerSpeedTest.isEnabled = !running
+        switchKeepScreen.isEnabled = !running
         btnTagStation.isEnabled   = running   // 역 태그는 로깅 중에만 의미 있음
 
         if (running) {
-            tvStatus.text   = "● 로깅 중 | 기록 수: ${NetworkLoggingService.recordCount}"
+            tvStatus.text   = "● 로깅 중 | 기록 수: ${NetworkLoggingService.recordCount}" +
+                (if (NetworkLoggingService.screenRewakes > 0) " | 화면 다시 켬 ${NetworkLoggingService.screenRewakes}회" else "")
             tvFilePath.text = "파일: ${NetworkLoggingService.activeFile?.name ?: "-"}"
 
             // 서비스가 방금 기록한 레코드를 그대로 보여준다. UI가 직접 collect()하면
@@ -270,6 +276,15 @@ class MainActivity : AppCompatActivity() {
         if (!hasLocationPermission() || !hasPhoneStatePermission()) {
             requestNeededPermissions(); return
         }
+        // 주머니 모드는 백그라운드에서 검은 화면을 띄워야 해서 '다른 앱 위에 표시' 허용이 필요하다.
+        // 허용 전에는 시작하지 않고 설정 화면으로 보낸다 (스위치를 끄면 허용 없이 시작 가능).
+        if (switchKeepScreen.isChecked && !Settings.canDrawOverlays(this)) {
+            Toast.makeText(this, "주머니 모드: '다른 앱 위에 표시'를 허용한 뒤 다시 시작해 주세요", Toast.LENGTH_LONG).show()
+            runCatching {
+                startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+            }
+            return
+        }
         val tag = activityOptions.getOrNull(spinnerActivity.selectedItemPosition)?.second ?: "unknown"
         val interval = intervalOptions.getOrNull(spinnerInterval.selectedItemPosition)?.second
             ?: NetworkLoggingService.DEFAULT_INTERVAL
@@ -278,6 +293,7 @@ class MainActivity : AppCompatActivity() {
             putExtra(NetworkLoggingService.EXTRA_ACTIVITY_TAG, tag)
             putExtra(NetworkLoggingService.EXTRA_PROBE_DL,     switchProbeDl.isChecked)
             putExtra(NetworkLoggingService.EXTRA_PROBE_UL,     switchProbeUl.isChecked)
+            putExtra(NetworkLoggingService.EXTRA_KEEP_SCREEN,  switchKeepScreen.isChecked)
             val stMs = if (switchSpeedTest.isChecked)
                 speedTestOptions.getOrNull(spinnerSpeedTest.selectedItemPosition)?.second ?: SPEED_1S
             else 0L
