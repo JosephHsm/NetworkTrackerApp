@@ -65,7 +65,20 @@ def band_of(earfcn: int) -> int:
     return 0
 
 
+# 12/19 사용자 확인: 파일 이름의 이동수단 라벨이 틀린 세션 (원본 파일 이름은 그대로 둔다)
+# ACTS에 "ktx"·"mixed"를 넣는 건 새 데이터로 다시 학습할 때 한다 (지금 넣으면 기존 학습 모델의 입력 크기가 바뀜)
+ACT_OVERRIDE = {
+    "network_log_20261203_062847_other.csv": "ktx",
+    "network_log_20261206_113409_subway.csv": "ktx",
+    "network_log_20261202_190315_unknown.csv": "subway",
+    "network_log_20261205_134050_unknown.csv": "mixed",   # 차량 + 도보
+}
+
+
 def activity(path: str) -> str:
+    name = os.path.basename(path)
+    if name in ACT_OVERRIDE:
+        return ACT_OVERRIDE[name]
     for a in ACTS:
         if path.endswith(f"_{a}.csv"):
             return a

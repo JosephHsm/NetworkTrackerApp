@@ -52,3 +52,9 @@ analysis_output/research_v3/*.log
 analysis_output/research_v3/*/*_log*.txt
 analysis_output/research_v3/_tmp/
 viz_build/.vs/
+
+# 4차 연구: 캐시·학습된 모델·실행 로그는 다시 만들 수 있어 올리지 않는다
+analysis_output/research_v4/*/cache/
+analysis_output/research_v4/*/pred*/**/*.pkl
+analysis_output/research_v4/*/diag/runs/
+analysis_output/research_v4/*/*.log

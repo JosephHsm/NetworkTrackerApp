@@ -1,0 +1,84 @@
+{
+ "mean": {
+  "dqn/ho": {
+   "loss": 0.465,
+   "neg_red": 0.75,
+   "ho": 253.6,
+   "self": 161.0,
+   "forced": 92.6,
+   "forced_share": 0.361
+  },
+  "dqn/neg": {
+   "loss": 0.871,
+   "neg_red": 0.802,
+   "ho": 228.8,
+   "self": 99.2,
+   "forced": 129.6,
+   "forced_share": 0.563
+  },
+  "dqn/signal": {
+   "loss": -0.284,
+   "neg_red": 0.194,
+   "ho": 375.4,
+   "self": 311.4,
+   "forced": 64.0,
+   "forced_share": 0.17
+  },
+  "ppo/ho": {
+   "loss": 0.85,
+   "neg_red": 0.863,
+   "ho": 218.8,
+   "self": 87.2,
+   "forced": 131.6,
+   "forced_share": 0.606
+  },
+  "ppo/neg": {
+   "loss": 0.992,
+   "neg_red": 0.862,
+   "ho": 213.8,
+   "self": 72.8,
+   "forced": 141.0,
+   "forced_share": 0.659
+  },
+  "ppo/signal": {
+   "loss": -0.3,
+   "neg_red": 0.174,
+   "ho": 380.2,
+   "self": 316.8,
+   "forced": 63.4,
+   "forced_share": 0.167
+  },
+  "sac/ho": {
+   "loss": 0.424,
+   "neg_red": 0.772,
+   "ho": 253.6,
+   "self": 160.0,
+   "forced": 93.6,
+   "forced_share": 0.368
+  },
+  "sac/neg": {
+   "loss": 1.016,
+   "neg_red": 0.863,
+   "ho": 214.6,
+   "self": 74.6,
+   "forced": 140.0,
+   "forced_share": 0.66
+  },
+  "sac/signal": {
+   "loss": -0.296,
+   "neg_red": 0.18,
+   "ho": 378.2,
+   "self": 314.8,
+   "forced": 63.4,
+   "forced_share": 0.167
+  }
+ },
+ "folds_neg_loss_gt_ho": {
+  "dqn": "5/5",
+  "ppo": "4/5",
+  "sac": "5/5"
+ },
+ "corr_dloss_dforced": 0.905,
+ "lambda_off_share": 0.567,
+ "note": "neg 방식에서 강제 이동(원래 셀이 목록에서 사라져 옮김)은 판정상 '원래 셀 사라짐 = 필요'라 벌점 0, 기존 방식의 강제 이동 벌점 +3도 없음. 신호 벌점은 손해 1 dB 허용선을 넘어야 켜짐."
+}

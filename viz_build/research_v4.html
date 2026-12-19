@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4차 연구 · 새 측정 데이터와 12/19 피드백 반영</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --paper: #ffffff; --ink: #1b1f27; --ink-2: #5b6372; --rule: #dde1e8; --grid: #eceff3;
+  --old: #f47230; --new: #257de0; --aqua: #00b894; --neutral: #a3abb8; --yel: #f2a600; --hl: #fff4d6;
+  --f-head: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif;
+  --f-body: "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #12151b; --paper: #1a1e26; --ink: #eceef2; --ink-2: #9aa3b2; --rule: #2c323d; --grid: #252a33;
+  --old: #e76624; --new: #338ced; --aqua: #00a888; --neutral: #6b7383; --yel: #d28e05; --hl: #3a3214; color-scheme: dark } }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); line-height: 1.6; margin: 0; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 20px; }
+h1 { font-family: var(--f-head); font-size: clamp(1.5rem, 3.6vw, 2rem); line-height: 1.25; margin: 0; }
+h2 { font-family: var(--f-head); font-size: 1.1rem; margin: 0 0 6px; }
+h3 { font-size: .95rem; margin: 14px 0 4px; }
+.meta { color: var(--ink-2); font-size: .82rem; margin: 6px 0 0; }
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; min-width: 0; }
+.answer { border-left: 4px solid var(--new); }
+.answer li { margin: 6px 0; }
+.answer b, .hlb { background: var(--hl); padding: 0 3px; border-radius: 3px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; }
+.toc a { color: var(--ink); text-decoration: none; border: 1px solid var(--rule); background: var(--paper); border-radius: 999px; padding: 4px 12px; }
+.part { font-family: var(--f-head); font-size: 1.3rem; margin: 14px 0 0; padding-top: 12px; border-top: 2px solid var(--ink); scroll-margin-top: 12px; }
+.part small { display: block; font-family: var(--f-body); font-size: .88rem; font-weight: 400; color: var(--ink-2); margin-top: 2px; }
+.cap { color: var(--ink-2); font-size: .88rem; margin: 0 0 10px; }
+.note { font-size: .85rem; color: var(--ink-2); margin: 10px 0 0; padding-left: 1.2em; }
+.note li { margin: 3px 0; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { color: var(--ink-2); font-weight: 500; }
+td.n, th.n { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { background: var(--hl); }
+.tag { display: inline-block; font-size: .75rem; border-radius: 4px; padding: 0 6px; border: 1px solid var(--rule); white-space: nowrap; }
+.tag.done { border-color: var(--aqua); color: var(--aqua); }
+.tag.next { border-color: var(--new); color: var(--new); }
+.tag.later { color: var(--ink-2); }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { border-top: 2px solid var(--ink); padding-top: 4px; }
+.kpi .v { font-family: var(--f-num); font-size: 1.6rem; font-weight: 500; }
+.kpi .l { font-size: .82rem; color: var(--ink-2); }
+svg { display: block; width: 100%; height: auto; font-family: var(--f-body); }
+svg text { fill: var(--ink-2); font-size: 12px; }
+svg .ink { fill: var(--ink); }
+svg .num { font-family: var(--f-num); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--ink-2); margin: 0 0 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; vertical-align: -1px; margin-right: 5px; }
+.redo { border: 1px dashed var(--old); border-radius: 8px; padding: 8px 12px; font-size: .86rem; margin-top: 10px; }
+.redo b { color: var(--old); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 680px) { .two, .kpis { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="meta"><a href="index.html">← 첫 화면</a></p>
+  <h1>4차 연구 · 새 측정 데이터와 12/19 피드백 반영</h1>
+  <p class="meta">12/19 작성 · 계속 이어서 씀 · 코드 <code>analysis/research_v3/diag_dwell.py</code>, <code>diag_case2.py</code>, <code>diag_reward_why.py</code> · 결과 <code>analysis_output/research_v3/c3/diag/</code></p>
+</header>
+
+<div class="card answer">
+  <h2>요약 (12/19)</h2>
+  <ul>
+    <li><b>새 측정 12개 세션</b>(9.8시간, 핸드오버 2,256건)을 넣었습니다. 행은 0.5초마다 찍히지만 폰이 셀 값을 새로 주는 간격은 <b>약 2.1초</b>라, 0.3초로 더 자주 기록해도 같은 값만 반복됩니다.</li>
+    <li><b>한 셀에 머문 시간</b>(짧은 핑퐁을 걸러낸 뒤) 중앙값은 새 데이터 <b>10.5초</b>, 기존 데이터 13.8초입니다. 차량 16초, 지하철 12초, KTX 9초입니다. 예측 기준 시간을 이 값으로 잡으면 20~30초보다 <b>10~15초</b>가 맞습니다.</li>
+    <li><b>케이스 ②에서 모델이 먼저 옮긴 이유</b>: 두 셀의 원래 값은 같았고(보정 +3 dB로 딱 3 dB 차이), 결정을 민 건 신호 차이가 아니라 <b>속도(72 km/h)와 묵은 셀 정보(5초 전 값)</b>였습니다.</li>
+    <li><b>부정적 핸드오버만 벌점 줬을 때 손해가 커진 이유</b>: 이상 케이스가 아니라 보상 설계의 빈틈입니다. 이 방식에선 <b>강제 이동이 공짜</b>(판정상 "필요")라 모델이 셀이 사라질 때까지 버티는 쪽을 배웠습니다. 손해 증가와 강제 이동 증가의 상관 0.91.</li>
+    <li>다음: 기존 5초 데이터와 새 데이터를 함께 학습하고 새 데이터로 평가합니다. 결정 1초 간격, 신호와 부정적 핸드오버를 함께 보는 보상, 예측 범위 10·20·30초 비교.</li>
+  </ul>
+</div>
+
+<nav class="toc">
+  <a href="#p0">0. 새 데이터</a><a href="#p1">1. 피드백과 진행 순서</a><a href="#p2">2. 머문 시간 (피드백 7)</a>
+  <a href="#p3">3. 케이스 ② (피드백 1)</a><a href="#p4">4. 보상과 손해 (피드백 2)</a><a href="#p5">5. 다음 학습 설계</a>
+</nav>
+
+<!-- ───────── 0 ───────── -->
+<h2 class="part" id="p0">0. 새 측정 데이터 (12/02 ~ 12/13)<small>앱 v1.6 · 화면 켜짐 유지 · 82컬럼(마지막에 screen_on 추가)</small></h2>
+<div class="kpis">
+  <div class="kpi"><div class="v">12</div><div class="l">세션 (잘못 누른 1분 미만 6개 삭제)</div></div>
+  <div class="kpi"><div class="v">9.8h</div><div class="l">측정 시간 (기존 33세션 15.1h)</div></div>
+  <div class="kpi"><div class="v">2,256</div><div class="l">핸드오버 (핑퐁 452)</div></div>
+  <div class="kpi"><div class="v">2.1s</div><div class="l">셀 값이 실제로 새로 들어오는 간격</div></div>
+</div>
+<div class="card">
+  <table>
+    <tr><th>세션</th><th>이동수단</th><th class="n">시간(분)</th><th class="n">핸드오버</th><th class="n">핑퐁</th><th>비고</th></tr>
+    <tr><td>12/02 19:03</td><td>지하철</td><td class="n">26.6</td><td class="n">90</td><td class="n">11</td><td>파일명 unknown. GPS 18%만 잡힘(지하)</td></tr>
+    <tr><td>12/03 06:28</td><td>KTX</td><td class="n">171.8</td><td class="n">785</td><td class="n">176</td><td>파일명 other. 최고 246 km/h</td></tr>
+    <tr><td>12/03 10:03</td><td>차량</td><td class="n">23.4</td><td class="n">42</td><td class="n">5</td><td></td></tr>
+    <tr><td>12/03 16:03</td><td>차량</td><td class="n">25.1</td><td class="n">47</td><td class="n">16</td><td></td></tr>
+    <tr><td>12/03 21:53</td><td>차량</td><td class="n">14.9</td><td class="n">31</td><td class="n">8</td><td></td></tr>
+    <tr><td>12/04 10:57</td><td>차량</td><td class="n">4.8</td><td class="n">10</td><td class="n">3</td><td></td></tr>
+    <tr><td>12/04 20:27</td><td>차량</td><td class="n">17.3</td><td class="n">16</td><td class="n">2</td><td></td></tr>
+    <tr><td>12/05 11:51</td><td>차량</td><td class="n">38.6</td><td class="n">115</td><td class="n">42</td><td></td></tr>
+    <tr><td>12/05 13:40</td><td>차량+도보</td><td class="n">66.5</td><td class="n">73</td><td class="n">25</td><td>파일명 unknown. 섞여 있어 이동수단별 비교에서는 따로 둠</td></tr>
+    <tr><td>12/06 10:15</td><td>차량</td><td class="n">29.5</td><td class="n">115</td><td class="n">43</td><td></td></tr>
+    <tr><td>12/06 11:34</td><td>KTX</td><td class="n">138.1</td><td class="n">817</td><td class="n">105</td><td>파일명 subway. 최고 292 km/h</td></tr>
+    <tr><td>12/13 16:14</td><td>지하철</td><td class="n">32.6</td><td class="n">115</td><td class="n">16</td><td></td></tr>
+  </table>
+  <ul class="note">
+    <li>이동수단 라벨은 원본 파일 이름을 바꾸지 않고 코드(<code>common.ACT_OVERRIDE</code>)에서 고칩니다.</li>
+    <li>행은 0.5초 간격(1초 주기 행 + 셀 정보 콜백 행 + 속도 측정 행)이지만, RSRP·RSRQ·이웃 목록이 실제로 바뀌는 간격은 중앙값 2.1초입니다(세션 3개 확인). 안드로이드가 셀 정보를 이 간격으로만 새로 줍니다.</li>
+    <li>그래서 피드백 "0.3초마다 보기"는 기록 간격이 아니라 <span class="hlb">모델이 결정하는 간격을 5초 → 1초(또는 새 값이 들어올 때마다)</span>로 바꾸는 것으로 반영합니다.</li>
+  </ul>
+</div>
+
+<!-- ───────── 1 ───────── -->
+<h2 class="part" id="p1">1. 12/19 피드백과 진행 순서</h2>
+<div class="card">
+  <table>
+    <tr><th>#</th><th>피드백</th><th>어떻게 반영</th><th>상태</th></tr>
+    <tr><td>1</td><td>케이스 ②만 왜 먼저 넘어갔나</td><td>그 결정의 입력을 하나씩 바꿔 분해 (3번 항목)</td><td><span class="tag done">12/19 완료</span></td></tr>
+    <tr><td>2</td><td>부정적 핸드오버만 줄이랬더니 평균 손해가 커짐</td><td>기존 실험 결과를 회차·모델별로 다시 봄 (4번 항목)</td><td><span class="tag done">12/19 완료</span></td></tr>
+    <tr><td>3</td><td>신호 세기와 부정적 핸드오버를 같이 줄이기</td><td>신호를 허용선이 아니라 보상에 직접 넣고, 강제 이동에도 비용</td><td><span class="tag next">학습 준비</span></td></tr>
+    <tr><td>4</td><td>0.3초마다 보기</td><td>폰 한계가 2.1초라 결정 간격을 1초로</td><td><span class="tag next">학습 준비</span></td></tr>
+    <tr><td>5</td><td>예측을 20~30초 뒤 망 전체로</td><td>10·20·30초 비교, 예측 대상을 후보 셀 전체로</td><td><span class="tag next">학습 준비</span></td></tr>
+    <tr><td>6</td><td>모델이 예측을 더 잘 쓰게</td><td>예측 이득이 기준 넘을 때만 옮기게 하거나 보상 계산에 사용</td><td><span class="tag later">설계</span></td></tr>
+    <tr><td>7</td><td>한 셀에 머문 시간 분포, 짧은 핑퐁 거르기, 중간값을 예측 기준으로</td><td>2번 항목</td><td><span class="tag done">12/19 완료</span></td></tr>
+    <tr><td>8</td><td>사이트 정리, 교수님이 보기 좋게</td><td>결과가 나온 뒤 첫 화면과 요약 정리</td><td><span class="tag later">마지막</span></td></tr>
+  </table>
+  <div class="redo"><b>새 데이터로 다시 학습한 뒤 반드시 다시 할 것:</b> 1·2·7번. 같은 현상이 또 일어나는지, 원인을 새로 학습한 모델로 다시 진단하고, 머문 시간 분포도 새 데이터 기준으로 다시 그립니다. 이번 결과는 기존 모델(5초 데이터 학습)과 지금까지의 데이터 기준입니다.</div>
+</div>
+
+<!-- ───────── 2 ───────── -->
+<h2 class="part" id="p2">2. 한 셀에 얼마나 머무나 (피드백 7)<small>서빙 셀(주파수, PCI)이 바뀔 때까지 시간 · 세션 처음·끝과 15초 넘는 수집 공백에 걸린 구간은 뺌 · 집 세션 뺌</small></h2>
+<div class="card">
+  <h2>그림 1. 머문 시간 히스토그램 (새 데이터)</h2>
+  <p class="cap">짧은 핑퐁 거르기 = A → B → A에서 B에 10초 이하로 머물렀으면 B를 잠깐 다녀온 것으로 보고 A에 계속 있던 것으로 합침</p>
+  <div class="legend"><span><i class="sw" style="background:var(--neutral)"></i>거르기 전 (2,262구간)</span><span><i class="sw" style="background:var(--new)"></i>짧은 핑퐁 거른 뒤 (1,772구간)</span></div>
+  <svg id="f1" viewBox="0 0 860 260"></svg>
+  <ul class="note">
+    <li>거르기 전 중앙값 7.7초 → 거른 뒤 <b>10.5초</b>. 5초 이하 구간이 39% → 27%로 줄어듦.</li>
+    <li>거르는 기준을 5초·30초로 바꿔도 중앙값 10.0초·10.4초로 거의 같음 → 기준 선택에 민감하지 않음.</li>
+  </ul>
+</div>
+<div class="card">
+  <h2>표 1. 이동수단별 머문 시간 (짧은 핑퐁 거른 뒤, 초)</h2>
+  <table>
+    <tr><th>데이터</th><th>이동수단</th><th class="n">구간 수</th><th class="n">25%</th><th class="n">중앙값</th><th class="n">75%</th><th class="n">5초 이하</th></tr>
+    <tr class="hl"><td>새 (0.5초 행)</td><td>전체</td><td class="n">1,772</td><td class="n">4.5</td><td class="n">10.5</td><td class="n">20.2</td><td class="n">27%</td></tr>
+    <tr><td></td><td>차량</td><td class="n">261</td><td class="n">5.4</td><td class="n">15.9</td><td class="n">44.0</td><td class="n">24%</td></tr>
+    <tr><td></td><td>지하철</td><td class="n">173</td><td class="n">9.2</td><td class="n">12.2</td><td class="n">17.2</td><td class="n">4%</td></tr>
+    <tr><td></td><td>KTX</td><td class="n">1,290</td><td class="n">3.7</td><td class="n">9.1</td><td class="n">17.5</td><td class="n">32%</td></tr>
+    <tr><td></td><td>차량+도보</td><td class="n">38</td><td class="n">23.4</td><td class="n">86.7</td><td class="n">122.6</td><td class="n">8%</td></tr>
+    <tr><td></td><td>도보</td><td class="n">10</td><td class="n">33.5</td><td class="n">51.8</td><td class="n">110.9</td><td class="n">0%</td></tr>
+    <tr class="hl"><td>기존 (5초 행)</td><td>전체</td><td class="n">1,617</td><td class="n">9.4</td><td class="n">13.8</td><td class="n">30.1</td><td class="n">12%</td></tr>
+    <tr><td></td><td>차량</td><td class="n">876</td><td class="n">10.0</td><td class="n">19.8</td><td class="n">40.1</td><td class="n">11%</td></tr>
+    <tr><td></td><td>지하철</td><td class="n">703</td><td class="n">8.0</td><td class="n">11.6</td><td class="n">17.3</td><td class="n">13%</td></tr>
+    <tr><td></td><td>도보</td><td class="n">38</td><td class="n">20.1</td><td class="n">51.3</td><td class="n">106.1</td><td class="n">0%</td></tr>
+  </table>
+  <ul class="note">
+    <li>기존 데이터는 행이 5초 간격이라 5초보다 짧게 머문 셀이 잘 안 잡힘 → 새 데이터의 5초 이하 비율(27%)이 더 높은 건 대부분 이 차이. 두 데이터를 섞어 비교하지 않음.</li>
+    <li>새 데이터는 KTX가 1,290구간(73%)이라 전체 중앙값이 짧게 나옴. 차량·지하철만 보면 12~16초.</li>
+    <li>속도별(새 데이터): 10 km/h 미만 30.6초, 10~40 km/h 14.2초, 40 km/h 이상은 8.6~9.8초로 비슷함.</li>
+    <li><span class="hlb">예측 기준 시간</span>: 중앙값 기준으로는 약 10~15초. 교수님 제안(20~30초)과 같이 10·20·30초를 모두 돌려 비교합니다.</li>
+  </ul>
+</div>
+
+<!-- ───────── 3 ───────── -->
+<h2 class="part" id="p3">3. 케이스 ②: 모델은 왜 먼저 넘어갔나 (피드백 1)<small>3차 연구 분석 그림 10 ② · 9/25 차량 · DQN 구성 A, 회차 0 (그림 10과 같은 모델)</small></h2>
+<div class="card">
+  <h2>옮긴 순간 (16:39:30, 망 핸드오버 16.9초 전)</h2>
+  <table>
+    <tr><th></th><th>지금 셀 286</th><th>후보 363</th></tr>
+    <tr><td>RSRP</td><td class="n">−96 dBm</td><td class="n">−93 dBm (이웃 값 −96 + 보정 3)</td></tr>
+    <tr><td>차이</td><td colspan="2"><b class="hlb">보정 후 딱 3.0 dB = 원래 값은 같음</b> · 망은 286에 그대로 있음</td></tr>
+    <tr><td>그 밖</td><td colspan="2">속도 72 km/h · 셀 정보 5초 전 값 · 286에 20초 머묾 · 최근 30초 핸드오버 1번 · 점수 차이(옮김 − 머묾) +0.68</td></tr>
+  </table>
+  <h2 style="margin-top:16px">그림 2. 이 결정을 민 입력</h2>
+  <p class="cap">입력 묶음을 하나씩 전체 결정의 중앙값으로 바꿨을 때 점수 차이가 얼마나 줄어드나. + = 옮기는 쪽으로 밀었음, − = 머무는 쪽</p>
+  <svg id="f2" viewBox="0 0 860 300"></svg>
+  <ul class="note">
+    <li>신호 차이(이웃 − 지금 셀) 자체는 −0.07로 거의 영향 없음.</li>
+    <li>가장 큰 건 <b>속도 +0.96</b>, 그다음 <b>셀 정보가 묵은 정도 +0.54</b>, 지금 셀이 약한 편 +0.43, 다른 대역 이웃 +0.41. 후보 RSRQ가 나빠서 −0.35만큼 머무는 쪽으로 당김.</li>
+    <li>모델이 "빠르게 달리고, 셀 정보가 오래됐고, 지금 셀이 약하면 옮긴다"는 습관을 배운 것으로 보입니다. 이번엔 틀렸습니다.</li>
+  </ul>
+</div>
+<div class="card">
+  <h2>옮긴 뒤</h2>
+  <table>
+    <tr><th class="n">옮긴 뒤</th><th>모델 셀 363</th><th>286 (최근 떠난 셀)</th><th>결정</th></tr>
+    <tr><td class="n">5초</td><td class="n">−96</td><td class="n">−90</td><td>머묾</td></tr>
+    <tr><td class="n">10초</td><td class="n">−101</td><td class="n">−92</td><td>머묾</td></tr>
+    <tr><td class="n">15초</td><td class="n">−100</td><td class="n">−94</td><td>머묾</td></tr>
+  </table>
+  <ul class="note">
+    <li>363은 옮긴 직후부터 286보다 6~9 dB 약했지만, 286은 "최근 떠난 셀"이라 돌아가지 않음(핑퐁 회피 습관). 망이 332로 옮길 때 같이 맞춰짐.</li>
+  </ul>
+  <h2 style="margin-top:16px">표 2. 평소엔 얼마나 자주 옮기나 (전체 회차, 최근 떠난 셀이 아닌 후보)</h2>
+  <table>
+    <tr><th>후보 − 지금 셀 (보정 후)</th><th class="n">2~3 dB</th><th class="n">3~4</th><th class="n">4~5</th><th class="n">5~7</th><th class="n">7~10</th><th class="n">10 이상</th></tr>
+    <tr><td>옮긴 비율</td><td class="n hlb">12%</td><td class="n">18%</td><td class="n">26%</td><td class="n">31%</td><td class="n">47%</td><td class="n">72%</td></tr>
+  </table>
+  <ul class="note">
+    <li>3 dB 근처(2.5~3.5 dB) 결정 558번 중 옮긴 건 12%. 옮긴 결정은 머문 결정보다 지금 셀이 약하고(중앙값 −88 vs −85), 빠르고(13 vs 5 km/h), 최근 핸드오버가 많았음(1 vs 0번).</li>
+    <li>12/01에는 "속도·이동수단 입력을 빼도 전체 결과는 같다"고 봤습니다. 전체 평균으로는 맞지만, 이런 개별 결정에서는 속도가 1순위였습니다.</li>
+    <li>1초 결정에서는 "셀 정보가 묵음"이 크게 줄어들어 이런 결정도 줄어들 것으로 예상합니다.</li>
+  </ul>
+  <div class="redo"><b>다시 확인:</b> 새로 학습한 모델에서도 모델이 혼자 먼저 옮기는 결정이 나오는지, 그때 무엇이 결정을 미는지.</div>
+</div>
+
+<!-- ───────── 4 ───────── -->
+<h2 class="part" id="p4">4. 부정적 핸드오버만 벌점 줬더니 손해가 커진 이유 (피드백 2)<small>3차 연구 분석 그림 17의 실험(모델 3개 × 구성 A × 5회차, 시드 0) 결과를 다시 봄 · 새로 학습하지 않음</small></h2>
+<div class="card">
+  <h2>이상 케이스인가: 아님</h2>
+  <p>회차별로 보면 손해가 기존 방식보다 커진 회차가 <b class="hlb">DQN 5/5, SAC 5/5, PPO 4/5</b>입니다. 한두 세션 때문이 아니라 늘 그렇습니다.</p>
+  <h2 style="margin-top:14px">그림 3. 모델 핸드오버를 스스로 옮김 / 강제 이동으로 나누면</h2>
+  <p class="cap">강제 이동 = 머물던 셀이 이웃 목록에서 사라져 어쩔 수 없이 옮긴 것. 회차 평균</p>
+  <div class="legend"><span><i class="sw" style="background:var(--new)"></i>스스로 옮김</span><span><i class="sw" style="background:var(--old)"></i>강제 이동</span></div>
+  <svg id="f3" viewBox="0 0 860 250"></svg>
+  <table style="margin-top:8px">
+    <tr><th>모델</th><th>보상</th><th class="n">스스로 옮김</th><th class="n">강제 이동</th><th class="n">강제 이동 몫</th><th class="n">부정적 HO 감소</th><th class="n">RSRP 손해</th></tr>
+    <tr><td>DQN</td><td>기존</td><td class="n">161</td><td class="n">93</td><td class="n">36%</td><td class="n">75%</td><td class="n">0.47 dB</td></tr>
+    <tr class="hl"><td></td><td>부정적만</td><td class="n">99</td><td class="n">130</td><td class="n">56%</td><td class="n">80%</td><td class="n">0.87 dB</td></tr>
+    <tr><td>SAC</td><td>기존</td><td class="n">160</td><td class="n">94</td><td class="n">37%</td><td class="n">77%</td><td class="n">0.42 dB</td></tr>
+    <tr class="hl"><td></td><td>부정적만</td><td class="n">75</td><td class="n">140</td><td class="n">66%</td><td class="n">86%</td><td class="n">1.02 dB</td></tr>
+    <tr><td>PPO</td><td>기존</td><td class="n">87</td><td class="n">132</td><td class="n">61%</td><td class="n">86%</td><td class="n">0.85 dB</td></tr>
+    <tr class="hl"><td></td><td>부정적만</td><td class="n">73</td><td class="n">141</td><td class="n">66%</td><td class="n">86%</td><td class="n">0.99 dB</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>왜 이렇게 됐나: 목표 함수의 빈틈</h2>
+  <ol>
+    <li><b>강제 이동이 공짜</b>: 부정적 핸드오버 판정(3차 분석 그림 17-1)에서 원래 셀이 사라져 옮긴 건 3번 "원래 셀 사라짐 = 필요"로 판정돼 벌점 0. 기존 방식에 있던 강제 이동 벌점 +3도 이 방식엔 없음.</li>
+    <li>그래서 <b>스스로 옮기지 말고 셀이 사라질 때까지 버티는 것</b>이 벌점을 피하는 가장 쉬운 길이 됨. 스스로 옮기면 그 핸드오버가 나중에 "이득 작음·잠깐 들른 셀"로 판정될 위험이 있지만, 강제 이동은 그 위험이 없음.</li>
+    <li><b>신호 벌점은 거의 안 켜짐</b>: 신호 손해가 허용선(평균 1 dB)을 넘어야 λ가 커지는 방식. 기존·부정적 방식 실행의 57%에서 λ가 0 → 1 dB 안쪽 손해는 비용 0.</li>
+    <li>학습 중 가장 좋았던 시점을 고르는 기준도 "부정적 핸드오버 감소율"뿐이라 손해는 보지 않음.</li>
+  </ol>
+  <p>회차·모델별로 짝지어 보면 <b class="hlb">손해 증가와 강제 이동 증가의 상관 0.91</b>. 모델은 받은 보상에는 맞게 움직였고, 보상이 원래 목표(신호를 크게 잃지 않으면서 불필요한 핸드오버만 줄이기)와 어긋나 있었습니다.</p>
+  <ul class="note">
+    <li>이 결과가 피드백 3번(신호와 부정적 핸드오버를 함께 줄이기)의 설계 근거가 됩니다 → 5번 항목.</li>
+  </ul>
+  <div class="redo"><b>다시 확인:</b> 새 보상·새 데이터로 학습한 뒤에도 손해가 강제 이동에서 오는지, 강제 이동 몫이 줄었는지.</div>
+</div>
+
+<!-- ───────── 5 ───────── -->
+<h2 class="part" id="p5">5. 다음 학습 설계 (피드백 3·4·5·6)<small>12/19 계획 · 진행하면서 이 아래에 결과를 이어 씀</small></h2>
+<div class="card">
+  <table>
+    <tr><th>무엇</th><th>어떻게</th></tr>
+    <tr><td>데이터</td><td>기존 5초 데이터(31세션)와 새 데이터(12세션)를 <b>함께 학습</b>. 평가는 <b>새 데이터 기준</b>(기존 데이터 점수는 참고). 시험 세션은 날짜 단위로 분리. 입력에 "측정 간격"을 넣어 두 데이터를 구분.</td></tr>
+    <tr><td>결정 간격 (4)</td><td>5초 행마다 → <b>1초마다</b>. 새 값이 2초마다 들어오므로 그 사이 결정은 같은 값으로 하되 "셀 정보 묵은 정도"를 입력으로 둠.</td></tr>
+    <tr><td>보상 (3)</td><td>부정적 핸드오버 벌점 + <b>신호 손해를 보상에 직접</b>(허용선 없이 dB·초 비용) + <b>강제 이동 비용</b>. 신호 가중치 w를 여러 값으로 바꿔 "핸드오버 감소 vs 신호 손해" 곡선을 그림.</td></tr>
+    <tr><td>예측 범위 (5)</td><td>10·20·30초. 머문 시간 중앙값(10~15초) 기준과 교수님 제안을 같이 확인. 예측 대상을 서빙 셀 하나가 아니라 <b>후보 셀 전체</b>(몇 초 뒤 어느 셀이 가장 셀지)로 넓힘.</td></tr>
+    <tr><td>예측 연결 (6)</td><td>지금은 예측값을 입력에 더했을 뿐이라 차이 1~2%p. 예측 이득이 기준을 넘을 때만 옮길 수 있게 막는 방식, 보상 계산에 예측값을 쓰는 방식을 비교 (설계 후 진행).</td></tr>
+  </table>
+</div>
+
+<p class="meta">이 페이지는 4차 연구 진행 기록으로 계속 이어 씁니다.</p>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(p, tag, a, txt) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; p.appendChild(e); return e; }
+
+// 그림 1: 히스토그램 (구간별 막대 두 개)
+(function () {
+  const s = document.getElementById("f1");
+  const labs = ["0–2", "2–5", "5–10", "10–15", "15–20", "20–30", "30–45", "45–60", "60–90", "90–120", "120–180", "180–300", "300+"];
+  const a = [407, 464, 461, 313, 179, 170, 112, 56, 51, 26, 17, 3, 3];
+  const b = [213, 268, 353, 306, 185, 174, 107, 59, 52, 27, 23, 2, 3];
+  const L = 50, R = 850, T = 10, B = 210, max = 500, n = labs.length, w = (R - L) / n;
+  const y = v => B - v / max * (B - T);
+  for (const v of [0, 100, 200, 300, 400, 500]) { el(s, "line", { x1: L, x2: R, y1: y(v), y2: y(v), stroke: "var(--grid)" }); el(s, "text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", class: "num" }, v); }
+  labs.forEach((l, i) => {
+    const x = L + i * w;
+    el(s, "rect", { x: x + w * .12, y: y(a[i]), width: w * .36, height: B - y(a[i]), fill: "var(--neutral)", rx: 2 });
+    el(s, "rect", { x: x + w * .52, y: y(b[i]), width: w * .36, height: B - y(b[i]), fill: "var(--new)", rx: 2 });
+    el(s, "text", { x: x + w / 2, y: B + 16, "text-anchor": "middle", class: "num" }, l);
+  });
+  el(s, "text", { x: (L + R) / 2, y: B + 36, "text-anchor": "middle" }, "머문 시간 (초)");
+  el(s, "text", { x: 12, y: T + 4 }, "구간 수");
+})();
+
+// 그림 2: 입력별 영향 (가로 막대, 0 기준)
+(function () {
+  const s = document.getElementById("f2");
+  const d = [["속도", .963], ["셀 정보 묵은 정도", .539], ["지금 셀 RSRP", .427], ["다른 대역 이웃", .407], ["지금 셀 SINR", .091], ["같은 주파수 이웃 수", .06],
+             ["이웃−지금 셀 차이", -.071], ["지금 셀 RSRQ", -.175], ["후보 RSRQ", -.347]];
+  const L = 170, R = 760, T = 6, rh = 30, lo = -.5, hi = 1.1, x = v => L + (v - lo) / (hi - lo) * (R - L);
+  const yb = T + d.length * rh;
+  for (const v of [-.5, 0, .5, 1]) { el(s, "line", { x1: x(v), x2: x(v), y1: T, y2: yb, stroke: v === 0 ? "var(--ink-2)" : "var(--grid)" }); el(s, "text", { x: x(v), y: yb + 16, "text-anchor": "middle", class: "num" }, (v > 0 ? "+" : "") + v); }
+  d.forEach(([k, v], i) => {
+    const yy = T + i * rh;
+    el(s, "text", { x: L - 10, y: yy + rh / 2 + 4, "text-anchor": "end", class: "ink" }, k);
+    el(s, "rect", { x: Math.min(x(0), x(v)), y: yy + 7, width: Math.abs(x(v) - x(0)), height: rh - 14, fill: v > 0 ? "var(--old)" : "var(--new)", rx: 2 });
+    el(s, "text", { x: v > 0 ? x(v) + 8 : x(0) + 8, y: yy + rh / 2 + 4, class: "num" }, (v > 0 ? "+" : "−") + Math.abs(v).toFixed(2));
+  });
+  el(s, "text", { x: x(.5), y: yb + 34, "text-anchor": "middle" }, "→ 옮기는 쪽으로 밀었음");
+  el(s, "text", { x: x(-.25), y: yb + 34, "text-anchor": "middle" }, "머무는 쪽 ←");
+})();
+
+// 그림 3: 쌓은 막대
+(function () {
+  const s = document.getElementById("f3");
+  const d = [["DQN · 기존", 161, 93], ["DQN · 부정적만", 99, 130], ["SAC · 기존", 160, 94], ["SAC · 부정적만", 75, 140], ["PPO · 기존", 87, 132], ["PPO · 부정적만", 73, 141]];
+  const L = 150, R = 760, T = 6, rh = 34, max = 260, x = v => L + v / max * (R - L);
+  const yb = T + d.length * rh;
+  for (const v of [0, 50, 100, 150, 200, 250]) { el(s, "line", { x1: x(v), x2: x(v), y1: T, y2: yb, stroke: "var(--grid)" }); el(s, "text", { x: x(v), y: yb + 16, "text-anchor": "middle", class: "num" }, v); }
+  d.forEach(([k, a, b], i) => {
+    const yy = T + i * rh;
+    el(s, "text", { x: L - 10, y: yy + rh / 2 + 4, "text-anchor": "end", class: "ink" }, k);
+    el(s, "rect", { x: x(0), y: yy + 7, width: x(a) - x(0), height: rh - 14, fill: "var(--new)" });
+    el(s, "rect", { x: x(a), y: yy + 7, width: x(a + b) - x(a), height: rh - 14, fill: "var(--old)" });
+    el(s, "text", { x: x(a + b) + 8, y: yy + rh / 2 + 4, class: "num" }, `${a} + ${b}  (강제 ${Math.round(b / (a + b) * 100)}%)`);
+  });
+  el(s, "text", { x: (L + R) / 2, y: yb + 34, "text-anchor": "middle" }, "모델 핸드오버 수 (회차 평균)");
+})();
+</script>
+</body>
+</html>
