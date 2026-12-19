@@ -72,7 +72,7 @@ svg .num { font-family: var(--f-num); }
 <header>
   <p class="meta"><a href="index.html">← 첫 화면</a></p>
   <h1>4차 연구 · 새 측정 데이터와 12/19 피드백</h1>
-  <p class="meta">마지막 갱신 12/20 00:40 · 계속 이어서 씀 · 학습 일부가 아직 돌고 있음(7번 항목)</p>
+  <p class="meta">마지막 갱신 12/20 01:00 · 계속 이어서 씀 · 학습 일부가 아직 돌고 있음(7번 항목)</p>
 </header>
 
 <!-- 한눈에 -->
@@ -87,7 +87,7 @@ svg .num { font-family: var(--f-num); }
 
 <nav class="toc">
   <a href="#p0">0. 새 데이터</a><a href="#p1">1. 피드백 진행판</a><a href="#p2">2. 머문 시간</a><a href="#p3">3. 케이스 ②</a>
-  <a href="#p4">4. 신호가 나빠진 이유</a><a href="#p5">5. 새 데이터로 다시 학습</a><a href="#p6">6. 예측 모델 살리기</a><a href="#p7">7. 지금 돌고 있는 것</a><a href="#words">용어</a>
+  <a href="#p4">4. 신호가 나빠진 이유</a><a href="#p5">5. 새 데이터로 다시 학습</a><a href="#p6">6. 예측 모델 살리기</a><a href="#p7">7. 진행 상황 · 다음</a><a href="#words">용어</a>
 </nav>
 
 <!-- 0 -->
@@ -136,7 +136,7 @@ svg .num { font-family: var(--f-num); }
     <tr><td>3</td><td>신호와 불필요한 핸드오버를 같이 줄이기</td><td>둘을 같이 채점하는 방식 새로 만듦 → 5번 항목</td><td><span class="chip done">결과 나옴</span></td></tr>
     <tr><td>4</td><td>0.3초마다 보기</td><td>폰 한계가 2초라 판단 간격을 1초로</td><td><span class="chip done">반영</span></td></tr>
     <tr><td>5</td><td>예측을 20~30초 뒤로</td><td>10·20·30초 세 가지를 비교</td><td><span class="chip done">끝 → 범위 차이 없음</span></td></tr>
-    <tr><td>6</td><td>모델이 예측을 잘 쓰게</td><td>예측 대상과 쓰는 방식을 바꿈 → 6번 항목</td><td><span class="chip run">돌리는 중</span></td></tr>
+    <tr><td>6</td><td>모델이 예측을 잘 쓰게</td><td>예측 대상과 쓰는 방식을 바꿈 → 6번 항목</td><td><span class="chip done">1차 결과 나옴</span></td></tr>
     <tr><td>7</td><td>한 셀에 머문 시간 분포</td><td>→ 2번 항목</td><td><span class="chip done">답 나옴</span></td></tr>
     <tr><td>8</td><td>사이트 정리, 교수님이 보기 좋게</td><td>결과가 다 나온 뒤</td><td><span class="chip wait">마지막</span></td></tr>
   </table>
@@ -325,7 +325,7 @@ svg .num { font-family: var(--f-num); }
     <tr><th>단계</th><th>무엇</th><th>알고 싶은 것</th><th>상태</th></tr>
     <tr><td>①</td><td><b>정답을 미리 알려주고</b> 학습 (시뮬레이션이라 미래 값을 알 수 있음)</td><td>미래를 완벽히 알면 얼마나 좋아지나 = 예측 모델이 올라갈 수 있는 최대치. 이것도 안 좋아지면 쓰는 방식이 문제, 크게 좋아지면 예측 정확도가 문제</td><td><span class="chip done">끝 → 작은 효과</span></td></tr>
     <tr><td>②</td><td>예측할 것을 목표에 맞춤: <b>"옮기면 불필요한 핸드오버가 될 확률"</b>, <b>"앞으로 30초 평균 이득"</b>, <b>"지금 셀이 곧 사라질 확률"</b></td><td>목표와 바로 이어지는 걸 맞히면 쓸모가 생기나</td><td><span class="chip done">끝 → 잘 맞음</span></td></tr>
-    <tr><td>③</td><td>쓰는 방식 4가지 비교: <b>예측만으로 판단</b> / <b>예측이 OK일 때만 옮기게</b> / 입력에 넣기(지금 방식) / <b>옮기는 순간 예측으로 바로 벌점</b></td><td>어떤 연결이 효과가 있나</td><td><span class="chip run">대기</span></td></tr>
+    <tr><td>③</td><td>쓰는 방식 4가지 비교: <b>예측만으로 판단</b> / <b>예측이 OK일 때만 옮기게</b> / 입력에 넣기(지금 방식) / <b>옮기는 순간 예측으로 바로 벌점</b></td><td>어떤 연결이 효과가 있나</td><td><span class="chip done">끝 → 결과 아래</span></td></tr>
     <tr><td>+</td><td>예측 범위 10·20·30초 비교 (교수님 제안, 머문 시간 10~15초 기준과 함께)</td><td>몇 초 뒤를 보는 게 좋은가</td><td><span class="chip done">끝 → 차이 없음</span></td></tr>
   </table>
   <h2 style="margin-top:16px">① 결과: 10·20·30초 뒤 정답을 알려줘도 조금만 좋아짐 (몇 초 뒤든 비슷)</h2>
@@ -354,7 +354,23 @@ svg .num { font-family: var(--f-num); }
   </table>
   <ul class="note">
     <li>"한 순간의 세기"를 맞히는 건 여전히 어렵지만, <b>"이 이동이 쓸모 있을까"는 꽤 맞힘</b>. 예측 모델이 할 일이 생김.</li>
-    <li>③ 쓰는 방식 비교는 처음 실행 때 프로그램 오류(저장한 예측 모델을 못 불러옴)로 전부 실패 → 고쳐서 다시 돌리는 중.</li>
+  </ul>
+
+  <h2 style="margin-top:20px">③ 결과: 새 예측은 쓸모 있음. 다만 "학습 판단 + 예측"이 크게 앞서진 않음</h2>
+  <table>
+    <tr><th>쓰는 방식 (채점은 모두 "같이(중)")</th><th class="n">모델 A</th><th class="n">모델 B</th><th class="n">모델 C</th></tr>
+    <tr><td>예측 없이 (비교 기준)</td><td class="n">38% / 0.14</td><td class="n">34% / 0.10</td><td class="n">53% / 0.30</td></tr>
+    <tr><td>입력으로 넣기</td><td class="n">42% / 0.15</td><td class="n">34% / 0.00</td><td class="n">56% / 0.31</td></tr>
+    <tr class="hl"><td>옮기는 순간 예측 확률만큼 바로 벌점</td><td class="n">41% / 0.16</td><td class="n"><b>45% / 0.07</b></td><td class="n">48% / 0.22</td></tr>
+    <tr><td>예측이 OK일 때만 옮기게 (문)</td><td class="n">50% / 0.55</td><td class="n">41% / 0.28</td><td class="n">62% / 0.64</td></tr>
+    <tr><td><b>예측만으로 판단</b> (학습 모델 없음)</td><td class="n" colspan="3" style="text-align:center">41% / 0.28</td></tr>
+  </table>
+  <p class="meta">칸 = 불필요한 핸드오버 감소 / 신호 손해(dB). 각 1번씩만 돌린 값이라 몇 %p 차이는 우연일 수 있음</p>
+  <ul class="note">
+    <li><b>예측만으로 판단해도</b> 불필요한 핸드오버 41% 감소 · 손해 0.28 dB → 학습 모델(기존 채점 38% / 0.60)보다 나음. 새 예측에 <b>쓸 만한 정보가 확실히 있음</b>.</li>
+    <li>입력으로 넣으면 기준보다 조금 나음(+0~4%p). 바로 벌점은 모델 B에서 가장 좋았음(+11%p, 손해도 줄어듦). 하지만 모델마다 달라서 아직 "이 방식이 낫다"고 단정할 수 없음</li>
+    <li>"문" 방식은 많이 줄이지만 손해가 커짐 → 막힌 사이 버티다 끊기는 문제가 다시 생긴 것으로 보임.</li>
+    <li>다음: 좋아 보이는 조합(입력·바로 벌점)을 여러 번 반복해서 우연인지 확인.</li>
   </ul>
 
   <h2 style="margin-top:20px">피드백 5: 예측을 20·30초 뒤로 늘려도 차이 없음</h2>
@@ -379,17 +395,20 @@ svg .num { font-family: var(--f-num); }
 </div>
 
 <!-- 7 -->
-<h2 class="part" id="p7">7. 지금 돌고 있는 것 (12/19 밤 기준)</h2>
+<h2 class="part" id="p7">7. 진행 상황과 다음 할 일 (12/20 01시 기준)</h2>
 <div class="card">
   <table>
     <tr><th>순서</th><th>무엇</th><th>상태</th></tr>
     <tr><td>1</td><td>새 데이터 학습을 12/02 오후 세션 2개까지 넣어 다시 (5번 항목 숫자 확정)</td><td><span class="chip done">끝</span></td></tr>
     <tr><td>2</td><td>새 모델로 1·2번 다시 확인 (혼자 먼저 옮기나, 끊겨서 옮김이 손해 원인인가)</td><td><span class="chip done">끝 → 3·4번 항목</span></td></tr>
     <tr><td>3</td><td>6번 ① 정답 알려주고 학습 (10·20·30초)</td><td><span class="chip done">끝</span></td></tr>
-    <tr><td>4</td><td>6번 ② 목표 맞춘 예측 모델 만들기 → ③ 쓰는 방식 4가지 비교</td><td><span class="chip run">② 끝, ③ 다시 돌리는 중</span></td></tr>
+    <tr><td>4</td><td>6번 ② 목표 맞춘 예측 모델 만들기 → ③ 쓰는 방식 4가지 비교</td><td><span class="chip done">끝</span></td></tr>
     <tr><td>5</td><td>예측 범위 10·20·30초 예측 모델 → 입력에 넣어 비교</td><td><span class="chip done">끝 → 차이 없음</span></td></tr>
+    <tr><td>6</td><td>좋아 보이는 조합(같이 채점 + 새 예측 입력 / 바로 벌점)을 여러 번 반복해 우연인지 확인</td><td><span class="chip wait">다음</span></td></tr>
+    <tr><td>7</td><td>KTX 따로 보기 (시험 시간의 절반, 줄일 여지가 작음)</td><td><span class="chip wait">다음</span></td></tr>
+    <tr><td>8</td><td>사이트 정리 · 교수님용 첫 화면</td><td><span class="chip wait">마지막</span></td></tr>
   </table>
-  <p class="cap" style="margin-top:8px">모두 이어서 자동으로 돌아감(4~5시간). 결과가 나오는 대로 이 페이지에 채움.</p>
+  <p class="cap" style="margin-top:8px">1~5는 모두 끝남(12/20 01시). 6부터는 새로 돌려야 함.</p>
 </div>
 
 <!-- 용어 -->
