@@ -6,6 +6,22 @@ python -B analysis/research_v4/run_policies.py --mode v4 --workers 20
   설정(hidden·lr)은 3차 설정 고르기 결과(research_v3/c3/policy/hp.jsonl)에서 모델별로 가장 많이 뽑힌 값.
 결과: analysis_output/research_v4/c3/policy/v4.jsonl
 
+RV4_H=20 python -B analysis/research_v4/run_policies.py --mode v4oracle --workers 20
+  진단 ①: 구성 O = 구성 B 자리에 예측 대신 실제 h초 뒤 값(답). 예측이 완벽할 때의 상한선. 결과 policy/v4oracle_h{H}.jsonl
+
+python -B analysis/research_v4/run_policies.py --mode v4tgt --workers 20      (먼저 targets.py)
+  ②·③: 목표 맞춘 예측(부정적 HO 확률·30초 평균 이득·지금 셀 사라질 확률)을 연결하는 방식 비교. 보상 combo w=1 기준.
+    tgt_rule : 예측만으로 판단하는 규칙 (p_neg < P 그리고 이득 > G면 옮김, P·G는 검증 묶음에서 고름) — 판단 모델 없음
+    tgt_gate : 같은 P·G를 게이트로 두고 그 안에서 판단 모델이 고름
+    tgt_in   : 세 예측값을 입력에 넣기 (지금까지 방식)
+    tgt_shape: 학습할 때 부정적 HO 벌점을 30초 뒤 판정 대신 옮기는 순간 "예측 확률 × 5"로 바로 줌 (평가는 실제 판정)
+  결과: policy/v4tgt.jsonl
+
+RV4_H=20 python -B analysis/research_v4/run_policies.py --mode v4pred --workers 20
+  피드백 5번: 구성 B(2단계 LightGBM 예측, 예측 범위 RV4_H초) × 보상 ho·combo w=1 × 모델 3 × 5묶음.
+  먼저 같은 RV4_H로 run_predictors.py --stage 2 --models persist lgbm 를 돌려 둔다.
+  결과: policy/v4pred_h{RV4_H}.jsonl (구성 A는 v4.jsonl의 같은 보상과 비교)
+
 아래는 3차 설명 (경로만 research_v4로 바뀜):
 
 python -B analysis/research_v3/run_policies.py --mode baselines   # 실제 망 · A3 3 dB · 값 맞춘 A3 (S1, S2)
@@ -215,8 +231,54 @@ def run_baseline(job):
 def spec_of(job, k):
     import policy as PO
     risk = bank(1, job["risk"], k) if job.get("risk") else None
-    sig = bank(2, job["signal"], k) if job.get("signal") else None
-    return PO.InputSpec(risk, sig, seq=bool(job.get("seq", False)))    # 3차: 판단 모델은 지금 상태 요약값 + 1·2단계 예측 (시계열 입력은 학습 시간이 7~9배라 뺌)
+    if job.get("signal") == "oracle":           # 4차 진단 ①: 실제 미래 값
+        sig = PO.OracleSignal(job.get("h", C.H))
+    else:
+        sig = bank(2, job["signal"], k) if job.get("signal") else None
+    tgt = tbank(k) if job.get("tgt_in") else None
+    return PO.InputSpec(risk, sig, seq=bool(job.get("seq", False)), tgt_bank=tgt)
+
+
+def tbank(k):
+    import targets as TG
+    key = ("tbank", k)
+    if key not in _G:
+        _G[key] = TG.TargetBank(k, ctx_k(k)["fold"])
+    return _G[key]
+
+
+GATE_P = (0.3, 0.4, 0.5, 0.6, 0.7)
+GATE_G = (0.0, 2.0, 4.0)
+
+
+class MoveAll:
+    """예측 규칙용: 게이트를 통과한 후보가 있으면 늘 옮김"""
+
+    def act(self, c):
+        return 1 if c.mask[1] else 0
+
+
+def gate_of(k, P_, G_):
+    tb = tbank(k)
+    return lambda c: (lambda v: v[0] < P_ and v[1] > G_)(tb(c))
+
+
+def pick_gate(job, k):
+    """검증 묶음에서 예측 규칙(게이트 + 늘 옮김)의 P·G 고르기 (combo 효용 기준)"""
+    import policy as PO
+    G = ctx_k(k)
+    best = None
+    for P_ in GATE_P:
+        for G_ in GATE_G:
+            cfg = cfg_of(dict(job, reward="combo"))
+            cfg.gate = gate_of(k, P_, G_)
+            Tv = E.total(PO.evaluate(MoveAll(), G["val"], cfg, G["tabs"]).values())
+            Bv = E.total(PO.network_totals(G["val"], cfg, G["tabs"]).values())
+            obj, v = E.score(Tv, Bv, cfg.space, reward="combo")
+            key = (obj[0], obj[1], obj[2])
+            if best is None or key > best[0]:
+                best = (key, P_, G_)
+    return best[1], best[2]    # 3차: 판단 모델은 지금 상태 요약값 + 1·2단계 예측 (시계열 입력은 학습 시간이 7~9배라 뺌)
 
 
 def run_policy(job):
@@ -225,14 +287,28 @@ def run_policy(job):
     G = ctx_k(k)
     cfg = cfg_of(job)
     spec = spec_of(job, k)
-    ag, info = PO.train_policy(job["policy"], spec, cfg, G["train"], G["val"], G["tabs"], job["hp"], job["seed"],
-                               epochs=job.get("epochs", 30))
+    var = job.get("variant")
+    extra = {}
+    if var in ("tgt_rule", "tgt_gate"):
+        P_, G_ = pick_gate(job, k)
+        cfg.gate = gate_of(k, P_, G_)
+        extra["gate"] = dict(p_max=P_, gain_min=G_)
+    if var == "tgt_shape":
+        tb = tbank(k)
+        cfg.neg_pred = lambda c: tb(c)[0]
+    if var == "tgt_rule":
+        ag, info = MoveAll(), {}
+    else:
+        ag, info = PO.train_policy(job["policy"], spec, cfg, G["train"], G["val"], G["tabs"], job["hp"], job["seed"],
+                                   epochs=job.get("epochs", 30))
+    if var == "tgt_shape":      # 평가는 실제 부정적 판정 기준 (보상 방식만 combo로 되돌림, 학습된 모델은 그대로)
+        cfg.reward = "combo"
     t0 = time.time()
     test, margins = evaluate_logged(ag, G["test"], cfg, G["tabs"])
     base = PO.network_totals(G["test"], cfg, G["tabs"])
     out = dict(job)
     out.update(info=info, test=_tot_json(test), network_test=_tot_json(base), eval_s=round(time.time() - t0, 1),
-               margins=margins)
+               margins=margins, **extra)
     obj, v = E.score(E.total(test.values()), E.total(base.values()), cfg.space)
     out["test_summary"] = {kk: v[kk] for kk in ("ho_red", "pp_red", "neg_red", "weak_delta_pp", "rsrp_loss", "sinr_loss", "sinr_le0_delta_pp", "ho", "neg", "forced", "decisions")}
     out["test_pass"] = bool(obj[0])
@@ -300,6 +376,40 @@ def jobs_for(a):
                         j["w_sig"] = w
                     J.append(j)
         return J
+    if a.mode == "v4tgt":
+        for k in folds:
+            J.append(dict(mode="v4tgt", k=k, variant="tgt_rule", policy="rule", config="T", hp={}, seed=0,
+                          reward="combo", w_sig=1.0, dec_s=1.0))
+            for pol in a.policies:
+                hp = v3_hp(pol)
+                base = dict(mode="v4tgt", k=k, policy=pol, hp=hp, seed=0, epochs=a.epochs, w_sig=1.0, dec_s=1.0,
+                            risk=None, signal=None)
+                J.append(dict(base, variant="tgt_gate", config="A", reward="combo"))
+                J.append(dict(base, variant="tgt_in", config="T", tgt_in=True, reward="combo"))
+                J.append(dict(base, variant="tgt_shape", config="A", reward="combo_pred"))
+        return J
+    if a.mode == "v4oracle":     # 진단 ①: 구성 B와 같은 자리에 예측 대신 실제 미래 값
+        for k in folds:
+            for pol in a.policies:
+                hp = v3_hp(pol)
+                for rw, w in (("ho", None), ("combo", 1.0)):
+                    j = dict(mode="v4oracle", k=k, policy=pol, config="O", risk=None, signal="oracle", h=C.H, hp=hp,
+                             seed=0, epochs=a.epochs, reward=rw, dec_s=1.0)
+                    if w is not None:
+                        j["w_sig"] = w
+                    J.append(j)
+        return J
+    if a.mode == "v4pred":
+        for k in folds:
+            for pol in a.policies:
+                hp = v3_hp(pol)
+                for rw, w in (("ho", None), ("combo", 1.0)):
+                    j = dict(mode="v4pred", k=k, policy=pol, config="B", risk=None, signal="lgbm", h=C.H, hp=hp, seed=0,
+                             epochs=a.epochs, reward=rw, dec_s=1.0)
+                    if w is not None:
+                        j["w_sig"] = w
+                    J.append(j)
+        return J
     if a.mode == "baselines":
         for k in folds:
             for space in ("S1", "S2"):
@@ -361,7 +471,7 @@ def jobs_for(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", required=True, choices=["baselines", "hp", "main", "aux", "s2", "corr", "grid", "seq", "v4"])
+    ap.add_argument("--mode", required=True, choices=["baselines", "hp", "main", "aux", "s2", "corr", "grid", "seq", "v4", "v4pred", "v4oracle", "v4tgt"])
     ap.add_argument("--folds", type=int, nargs="+", default=list(range(C.N_FOLDS)))
     ap.add_argument("--seeds", type=int, default=None)
     ap.add_argument("--epochs", type=int, default=30)
@@ -382,7 +492,7 @@ def main():
             j["gate"] = "free"
         if a.mode == "baselines":       # 실제 망·고정 A3는 후보 기준과 무관 (A3는 3 dB 그대로가 정의)
             J = [j for j in J if j["baseline"] not in ("network", "a3")]
-    path = POL / f"{a.mode}{a.tag}{'_runs' if a.mode == 'aux' else ''}.jsonl"    # aux는 윈도우 예약 이름이라 aux_runs.jsonl
+    path = POL / f"{a.mode}{a.tag}{'_runs' if a.mode == 'aux' else ''}{f'_h{C.H:g}' if a.mode in ('v4pred', 'v4oracle') else ''}.jsonl"    # aux는 윈도우 예약 이름이라 aux_runs.jsonl
     done = {r["id"] for r in C.read_jsonl(path) if "error" not in r}
     todo = []
     for j in J:
@@ -409,7 +519,7 @@ def main():
             if "error" in r:
                 print(f"  실패 {r.get('baseline') or r.get('config')} k{r['k']}: {r['error'].splitlines()[-1]}", flush=True)
             else:
-                tag = r.get("baseline") or f"{r['policy']}-{r['config']}-{r.get('risk')}-{r.get('signal')}-s{r['seed']}"
+                tag = r.get("baseline") or f"{r['policy']}-{r['config']}-{r.get('variant') or r.get('risk')}-{r.get('signal')}-s{r['seed']}"
                 ts = r.get("test_summary")
                 extra = f"{r.get('reward', '')}{r.get('w_sig', '')} HO{ts['ho_red']:+.0%} PP{ts['pp_red']:+.0%} 부정{ts.get('neg_red', 0):+.0%} 약{ts['weak_delta_pp']:+.2f} 손실{ts['rsrp_loss']:+.2f}" if ts else ""
                 print(f"  [{n}/{len(todo)}] k{r['k']} {tag} {extra}  ({el / 60:.1f}분, 남은 {eta / 60:.0f}분)", flush=True)

@@ -52,6 +52,8 @@ class EnvCfg:
     reward: str = "ho"          # "ho" 기존(HO 1 + 핑퐁 4 + 강제 3) | "neg" 부정적 핸드오버만 벌점 | "signal" 신호 세기만 | "combo" 4차
     dec_s: float = 1.0          # 4차: 결정 최소 간격 (초)
     w_sig: float = 1.0          # 4차 combo: 신호 비용 가중치
+    gate: object = None         # 4차 ③ 예측 게이트: gate(ctx) → False면 그 후보로는 못 옮김 (후보가 없으면 결정 없음)
+    neg_pred: object = None     # 4차 ③ 벌점 바로 주기(reward="combo_pred"): neg_pred(ctx) → 부정적 HO 확률
 
     def n_actions(self):
         return 3 if self.space == "S2" else 2
@@ -157,6 +159,10 @@ class Replay:
                 elif r.fresh:
                     ctx = (self._ctx(sess, i, r, cur, val, net_inter, left, moves, t_enter, sinr_tab)
                            if t - last_dec >= cfg.dec_s - 1e-6 else None)
+                    if ctx is not None and cfg.gate is not None and ctx.mask[1] and not cfg.gate(ctx):
+                        ctx.mask[1] = False
+                        if not ctx.mask[1:].any():
+                            ctx = None
                     if ctx is None:
                         if agent is not None and hasattr(agent, "idle"):
                             agent.idle(i)
@@ -175,6 +181,8 @@ class Replay:
                                         extra=getattr(agent, "last_extra", None))
                         if a == 1:
                             new, kind = ctx.b, "policy"
+                            if collect and cfg.reward == "combo_pred" and pend is not None and cfg.neg_pred is not None:
+                                pend["c"][0] += PEN_NEG * float(cfg.neg_pred(ctx))     # 옮기는 순간 예측 벌점
                         elif a == 2:
                             new, kind = ctx.b2, "policy"
             if new is not None and new != cur:
@@ -185,7 +193,7 @@ class Replay:
                 if pend is not None and cfg.reward == "ho":
                     pen = PEN_HO + cfg.pp_extra * pp + PEN_FORCED * (kind == "forced")
                     pend["c"][0] += g ** (t - pend["t0"]) * pen
-                elif pend is not None and cfg.reward == "combo" and kind == "forced":
+                elif pend is not None and cfg.reward in ("combo", "combo_pred") and kind == "forced":
                     pend["c"][0] += g ** (t - pend["t0"]) * PEN_FORCED
                 # 부정적 핸드오버 판정 (보상 방식과 무관하게 셈)
                 if hos and t - hos[-1]["t"] <= NEG_STAY_S and new != hos[-1]["frm"]:
@@ -245,7 +253,7 @@ class Replay:
                         d = g ** (t - pend["t0"])
                         if cfg.reward == "signal":
                             pend["c"][0] += d * (serv - rs) * w * SIG_SCALE
-                        elif cfg.reward == "combo":
+                        elif cfg.reward in ("combo", "combo_pred"):
                             pend["c"][0] += d * (serv - rs) * w * SIG_SCALE * cfg.w_sig
                         pend["c"][1] += d * weak
                         pend["c"][2] += d * rl
@@ -349,7 +357,7 @@ def score(T, B, space="S1", allow=ALLOW, reward="ho"):
     v = versus(T, B)
     if reward == "neg":
         v["_util"] = v["neg_red"]
-    elif reward == "combo":            # 4차 사전 선언: 1 dB 손해 = 부정적 핸드오버 감소 20%p
+    elif reward in ("combo", "combo_pred"):            # 4차 사전 선언: 1 dB 손해 = 부정적 핸드오버 감소 20%p
         v["_util"] = v["neg_red"] - COMBO_DB * v["rsrp_loss"]
     elif reward == "signal":
         v["_util"] = -v["rsrp_loss"]

@@ -77,7 +77,7 @@ DROP_GROUPS = {"other_band": range(11, 23), "act": range(28, 33), "speed": range
 DROP_IDX = sorted({i for g in filter(None, __import__("os").environ.get("RV3_DROP", "").split(",")) for i in DROP_GROUPS[g]})
 
 
-def obs_vector(c, risk=None, signal=None, seq=False):
+def obs_vector(c, risk=None, signal=None, seq=False, tgt=None):
     r = c.row
     cv, bv = c.cur_val, c.b_val
     o = [_n(cv[0], -90, 20), _n(cv[1], -12, 6), _n(c.cur_sinr, 0, 10), float(math.isnan(c.cur_sinr)), float(c.cur_meas),
@@ -106,6 +106,8 @@ def obs_vector(c, risk=None, signal=None, seq=False):
         d_cur, d_cand = signal
         m_now = c.margin if (bv is not None and math.isfinite(c.margin)) else 0.0
         o += [d_cur / 10, d_cand / 10, (m_now + d_cand - d_cur) / 10]
+    if tgt is not None:         # 4차 ②: 목표 맞춘 예측 (부정적 HO 확률, 30초 평균 이득/10, 지금 셀 사라질 확률)
+        o += [tgt[0], tgt[1] / 10, tgt[2]]
     o = np.array(o, np.float32)
     if DROP_IDX:
         o[DROP_IDX] = 0.0
@@ -115,8 +117,8 @@ def obs_vector(c, risk=None, signal=None, seq=False):
     return o
 
 
-def static_dim(risk, signal):
-    return 40 + (len(ACTS) - 4) + 1 + int(risk) + 3 * int(signal)     # 4차: 이동수단 KTX(+1), 새 데이터 표시(+1)
+def static_dim(risk, signal, tgt=False):
+    return 40 + (len(ACTS) - 4) + 1 + int(risk) + 3 * int(signal) + 3 * int(tgt)     # 4차: 이동수단 KTX(+1), 새 데이터 표시(+1)
 
 
 # ── 신경망 ───────────────────────────────────────────────────────────────
@@ -156,21 +158,42 @@ def build_net(n_in, n_out, hidden, seq=False, n_static=None, two_heads=False):
     return Net()
 
 
+class OracleSignal:
+    """4차 진단 ① (12/19): 예측값 대신 실제 미래 값(답)을 넣는다 — 예측이 완벽할 때의 상한선.
+    반환 형식은 2단계 예측 Bank와 같음: (h초 뒤 지금 셀 변화, h초 뒤 후보 변화) dB. 값이 없으면 0."""
+
+    def __init__(self, h):
+        self.h, self.cache = h, {}
+
+    def __call__(self, c):
+        key = (c.sess.name, c.i, c.cur, c.b)
+        v = self.cache.get(key)
+        if v is None:
+            if c.b is None:
+                v = (0.0, 0.0)
+            else:
+                d1, d2 = F.future_delta(c.sess, c.i, c.cur, self.h), F.future_delta(c.sess, c.i, c.b, self.h)
+                v = (0.0 if not math.isfinite(d1) else float(d1), 0.0 if not math.isfinite(d2) else float(d2))
+            self.cache[key] = v
+        return v
+
+
 class InputSpec:
     """정책이 보는 입력: 위험 확률(Bank), 신호 예측(Bank), 시퀀스(E)"""
 
-    def __init__(self, risk_bank=None, signal_bank=None, seq=False):
-        self.risk, self.signal, self.seq = risk_bank, signal_bank, seq
+    def __init__(self, risk_bank=None, signal_bank=None, seq=False, tgt_bank=None):
+        self.risk, self.signal, self.seq, self.tgt = risk_bank, signal_bank, seq, tgt_bank
 
     def __call__(self, c):
-        return obs_vector(c, self.risk(c) if self.risk else None, self.signal(c) if self.signal else None, self.seq)
+        return obs_vector(c, self.risk(c) if self.risk else None, self.signal(c) if self.signal else None, self.seq,
+                          self.tgt(c) if self.tgt else None)
 
     def dim(self):
-        d = static_dim(self.risk is not None, self.signal is not None)
+        d = static_dim(self.risk is not None, self.signal is not None, self.tgt is not None)
         return d + (F.SEQ_LEN * F.SEQ_F if self.seq else 0)
 
     def n_static(self):
-        return static_dim(self.risk is not None, self.signal is not None)
+        return static_dim(self.risk is not None, self.signal is not None, self.tgt is not None)
 
 
 def _masked(logits, mask):
