@@ -173,11 +173,19 @@ def task(k):
     return k, res
 
 
+class _Unpickler(pickle.Unpickler):
+    """targets.py를 직접 실행해 저장하면 클래스가 __main__.Triple로 기록됨 → 이 모듈에서 찾게 함"""
+    def find_class(self, module, name):
+        if module in ("__main__", "__mp_main__") and name in globals():
+            return globals()[name]
+        return super().find_class(module, name)
+
+
 class TargetBank:
     """정책용: 세션의 묶음 j를 뺀 모델(oof[j]), 평가 세션은 바깥 모델. 반환 (p_neg, gain, p_van)."""
 
     def __init__(self, k, fold):
-        d = pickle.load(open(OUTD / f"k{k}.pkl", "rb"))
+        d = _Unpickler(open(OUTD / f"k{k}.pkl", "rb")).load()
         self.outer, self.oof, self.fold, self.cache = d["outer"], d["oof"], fold, {}
 
     def __call__(self, c):

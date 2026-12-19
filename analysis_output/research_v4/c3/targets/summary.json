@@ -1,0 +1,252 @@
+{
+ "0": {
+  "k": 0,
+  "n": 7553,
+  "n_test": 696,
+  "test": {
+   "all": {
+    "n": 696,
+    "p_neg": {
+     "base": 0.754,
+     "pr_auc": 0.903,
+     "roc_auc": 0.755
+    },
+    "p_van": {
+     "base": 0.075,
+     "pr_auc": 0.389,
+     "roc_auc": 0.873
+    },
+    "gain": {
+     "mae": 3.14,
+     "mae_const": 3.78,
+     "sign_acc_3db": 0.767,
+     "base_ge3": 0.262
+    }
+   },
+   "new": {
+    "n": 696,
+    "p_neg": {
+     "base": 0.754,
+     "pr_auc": 0.903,
+     "roc_auc": 0.755
+    },
+    "p_van": {
+     "base": 0.075,
+     "pr_auc": 0.389,
+     "roc_auc": 0.873
+    },
+    "gain": {
+     "mae": 3.14,
+     "mae_const": 3.78,
+     "sign_acc_3db": 0.767,
+     "base_ge3": 0.262
+    }
+   }
+  },
+  "label_rate": {
+   "p_neg": 0.7549153468050246,
+   "p_van": 0.12869058652191182
+  },
+  "elapsed_s": 9.4
+ },
+ "1": {
+  "k": 1,
+  "n": 7553,
+  "n_test": 2345,
+  "test": {
+   "all": {
+    "n": 2345,
+    "p_neg": {
+     "base": 0.79,
+     "pr_auc": 0.933,
+     "roc_auc": 0.789
+    },
+    "p_van": {
+     "base": 0.098,
+     "pr_auc": 0.451,
+     "roc_auc": 0.833
+    },
+    "gain": {
+     "mae": 3.38,
+     "mae_const": 4.25,
+     "sign_acc_3db": 0.777,
+     "base_ge3": 0.261
+    }
+   },
+   "new": {
+    "n": 2345,
+    "p_neg": {
+     "base": 0.79,
+     "pr_auc": 0.933,
+     "roc_auc": 0.789
+    },
+    "p_van": {
+     "base": 0.098,
+     "pr_auc": 0.451,
+     "roc_auc": 0.833
+    },
+    "gain": {
+     "mae": 3.38,
+     "mae_const": 4.25,
+     "sign_acc_3db": 0.777,
+     "base_ge3": 0.261
+    }
+   }
+  },
+  "label_rate": {
+   "p_neg": 0.7549153468050246,
+   "p_van": 0.12869058652191182
+  },
+  "elapsed_s": 9.1
+ },
+ "2": {
+  "k": 2,
+  "n": 7553,
+  "n_test": 224,
+  "test": {
+   "all": {
+    "n": 224,
+    "p_neg": {
+     "base": 0.707,
+     "pr_auc": 0.877,
+     "roc_auc": 0.734
+    },
+    "p_van": {
+     "base": 0.147,
+     "pr_auc": 0.367,
+     "roc_auc": 0.79
+    },
+    "gain": {
+     "mae": 3.03,
+     "mae_const": 3.61,
+     "sign_acc_3db": 0.757,
+     "base_ge3": 0.27
+    }
+   },
+   "new": {
+    "n": 224,
+    "p_neg": {
+     "base": 0.707,
+     "pr_auc": 0.877,
+     "roc_auc": 0.734
+    },
+    "p_van": {
+     "base": 0.147,
+     "pr_auc": 0.367,
+     "roc_auc": 0.79
+    },
+    "gain": {
+     "mae": 3.03,
+     "mae_const": 3.61,
+     "sign_acc_3db": 0.757,
+     "base_ge3": 0.27
+    }
+   }
+  },
+  "label_rate": {
+   "p_neg": 0.7549153468050246,
+   "p_van": 0.12869058652191182
+  },
+  "elapsed_s": 10.0
+ },
+ "3": {
+  "k": 3,
+  "n": 7553,
+  "n_test": 840,
+  "test": {
+   "all": {
+    "n": 840,
+    "p_neg": {
+     "base": 0.86,
+     "pr_auc": 0.964,
+     "roc_auc": 0.822
+    },
+    "p_van": {
+     "base": 0.039,
+     "pr_auc": 0.166,
+     "roc_auc": 0.746
+    },
+    "gain": {
+     "mae": 3.48,
+     "mae_const": 4.16,
+     "sign_acc_3db": 0.853,
+     "base_ge3": 0.168
+    }
+   },
+   "new": {
+    "n": 840,
+    "p_neg": {
+     "base": 0.86,
+     "pr_auc": 0.964,
+     "roc_auc": 0.822
+    },
+    "p_van": {
+     "base": 0.039,
+     "pr_auc": 0.166,
+     "roc_auc": 0.746
+    },
+    "gain": {
+     "mae": 3.48,
+     "mae_const": 4.16,
+     "sign_acc_3db": 0.853,
+     "base_ge3": 0.168
+    }
+   }
+  },
+  "label_rate": {
+   "p_neg": 0.7549153468050246,
+   "p_van": 0.12869058652191182
+  },
+  "elapsed_s": 8.5
+ },
+ "4": {
+  "k": 4,
+  "n": 7553,
+  "n_test": 1858,
+  "test": {
+   "all": {
+    "n": 1858,
+    "p_neg": {
+     "base": 0.637,
+     "pr_auc": 0.844,
+     "roc_auc": 0.765
+    },
+    "p_van": {
+     "base": 0.269,
+     "pr_auc": 0.563,
+     "roc_auc": 0.747
+    },
+    "gain": {
+     "mae": 3.02,
+     "mae_const": 3.84,
+     "sign_acc_3db": 0.75,
+     "base_ge3": 0.311
+    }
+   },
+   "new": {
+    "n": 1858,
+    "p_neg": {
+     "base": 0.637,
+     "pr_auc": 0.844,
+     "roc_auc": 0.765
+    },
+    "p_van": {
+     "base": 0.269,
+     "pr_auc": 0.563,
+     "roc_auc": 0.747
+    },
+    "gain": {
+     "mae": 3.02,
+     "mae_const": 3.84,
+     "sign_acc_3db": 0.75,
+     "base_ge3": 0.311
+    }
+   }
+  },
+  "label_rate": {
+   "p_neg": 0.7549153468050246,
+   "p_van": 0.12869058652191182
+  },
+  "elapsed_s": 9.4
+ }
+}

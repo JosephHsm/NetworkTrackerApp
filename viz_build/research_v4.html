@@ -72,7 +72,7 @@ svg .num { font-family: var(--f-num); }
 <header>
   <p class="meta"><a href="index.html">← 첫 화면</a></p>
   <h1>4차 연구 · 새 측정 데이터와 12/19 피드백</h1>
-  <p class="meta">마지막 갱신 12/19 23:00 · 계속 이어서 씀 · 학습 일부가 아직 돌고 있음(7번 항목)</p>
+  <p class="meta">마지막 갱신 12/19 23:40 · 계속 이어서 씀 · 학습 일부가 아직 돌고 있음(7번 항목)</p>
 </header>
 
 <!-- 한눈에 -->
@@ -323,24 +323,38 @@ svg .num { font-family: var(--f-num); }
   <h2 style="margin-top:16px">세 단계로 고치는 중</h2>
   <table>
     <tr><th>단계</th><th>무엇</th><th>알고 싶은 것</th><th>상태</th></tr>
-    <tr><td>①</td><td><b>정답을 미리 알려주고</b> 학습 (시뮬레이션이라 미래 값을 알 수 있음)</td><td>미래를 완벽히 알면 얼마나 좋아지나 = 예측 모델이 올라갈 수 있는 최대치. 이것도 안 좋아지면 쓰는 방식이 문제, 크게 좋아지면 예측 정확도가 문제</td><td><span class="chip run">10초 결과 나옴</span></td></tr>
-    <tr><td>②</td><td>예측할 것을 목표에 맞춤: <b>"옮기면 불필요한 핸드오버가 될 확률"</b>, <b>"앞으로 30초 평균 이득"</b>, <b>"지금 셀이 곧 사라질 확률"</b></td><td>목표와 바로 이어지는 걸 맞히면 쓸모가 생기나</td><td><span class="chip run">대기</span></td></tr>
+    <tr><td>①</td><td><b>정답을 미리 알려주고</b> 학습 (시뮬레이션이라 미래 값을 알 수 있음)</td><td>미래를 완벽히 알면 얼마나 좋아지나 = 예측 모델이 올라갈 수 있는 최대치. 이것도 안 좋아지면 쓰는 방식이 문제, 크게 좋아지면 예측 정확도가 문제</td><td><span class="chip done">끝 → 작은 효과</span></td></tr>
+    <tr><td>②</td><td>예측할 것을 목표에 맞춤: <b>"옮기면 불필요한 핸드오버가 될 확률"</b>, <b>"앞으로 30초 평균 이득"</b>, <b>"지금 셀이 곧 사라질 확률"</b></td><td>목표와 바로 이어지는 걸 맞히면 쓸모가 생기나</td><td><span class="chip done">끝 → 잘 맞음</span></td></tr>
     <tr><td>③</td><td>쓰는 방식 4가지 비교: <b>예측만으로 판단</b> / <b>예측이 OK일 때만 옮기게</b> / 입력에 넣기(지금 방식) / <b>옮기는 순간 예측으로 바로 벌점</b></td><td>어떤 연결이 효과가 있나</td><td><span class="chip run">대기</span></td></tr>
     <tr><td>+</td><td>예측 범위 10·20·30초 비교 (교수님 제안, 머문 시간 10~15초 기준과 함께)</td><td>몇 초 뒤를 보는 게 좋은가</td><td><span class="chip run">대기</span></td></tr>
   </table>
-  <h2 style="margin-top:16px">① 중간 결과: 10초 뒤 값을 정답으로 알려줘도 조금만 좋아짐</h2>
+  <h2 style="margin-top:16px">① 결과: 10·20·30초 뒤 정답을 알려줘도 조금만 좋아짐 (몇 초 뒤든 비슷)</h2>
   <table>
-    <tr><th>모델 · 채점</th><th class="n">예측 없이: 불필요한 HO 감소 / 신호 손해</th><th class="n">10초 뒤 정답을 알려주면</th></tr>
-    <tr><td>A · 기존</td><td class="n">38% / 0.60 dB</td><td class="n">45% / 0.47 dB</td></tr>
-    <tr class="hl"><td>A · 같이(중)</td><td class="n">38% / 0.14 dB</td><td class="n">44% / 0.09 dB</td></tr>
-    <tr><td>B · 기존</td><td class="n">61% / 0.62 dB</td><td class="n">60% / 0.39 dB</td></tr>
-    <tr><td>B · 같이(중)</td><td class="n">34% / 0.10 dB</td><td class="n">37% / 0.00 dB</td></tr>
-    <tr><td>C · 기존</td><td class="n">57% / 0.93 dB</td><td class="n">57% / 0.89 dB</td></tr>
-    <tr><td>C · 같이(중)</td><td class="n">53% / 0.30 dB</td><td class="n">51% / 0.17 dB</td></tr>
+    <tr><th>모델 · 채점</th><th class="n">예측 없이</th><th class="n">10초 뒤 정답</th><th class="n">20초 뒤 정답</th><th class="n">30초 뒤 정답</th></tr>
+    <tr><td>A · 기존</td><td class="n">38% / 0.60</td><td class="n">45% / 0.47</td><td class="n">49% / 0.65</td><td class="n">41% / 0.54</td></tr>
+    <tr class="hl"><td>A · 같이(중)</td><td class="n">38% / 0.14</td><td class="n">44% / 0.09</td><td class="n">46% / 0.21</td><td class="n">38% / 0.16</td></tr>
+    <tr><td>B · 기존</td><td class="n">61% / 0.62</td><td class="n">60% / 0.39</td><td class="n">62% / 0.68</td><td class="n">57% / 0.48</td></tr>
+    <tr><td>B · 같이(중)</td><td class="n">34% / 0.10</td><td class="n">37% / 0.00</td><td class="n">37% / 0.04</td><td class="n">35% / 0.02</td></tr>
+    <tr><td>C · 기존</td><td class="n">57% / 0.93</td><td class="n">57% / 0.89</td><td class="n">61% / 0.90</td><td class="n">49% / 0.72</td></tr>
+    <tr><td>C · 같이(중)</td><td class="n">53% / 0.30</td><td class="n">51% / 0.17</td><td class="n">54% / 0.27</td><td class="n">55% / 0.32</td></tr>
+  </table>
+  <p class="meta">칸 = 불필요한 핸드오버 감소 / 신호 손해(dB). 감소는 클수록, 손해는 작을수록 좋음</p>
+  <ul class="note">
+    <li>미래 세기를 완벽히 알아도 감소는 −8 ~ +11%p, 손해도 들쭉날쭉. 10초·20초·30초 중 <b>어느 쪽이 확실히 낫지도 않음</b>.</li>
+    <li>→ "몇 초 뒤 두 셀의 세기"를 입력 칸으로 주는 방식은 <b>예측을 아무리 잘해도 얻을 게 작음</b>. 예측할 것(②)과 쓰는 방식(③)을 바꾸는 게 맞음.</li>
+  </ul>
+
+  <h2 style="margin-top:20px">② 결과: 목표에 맞춘 예측은 꽤 잘 맞음</h2>
+  <table>
+    <tr><th>새로 만든 예측</th><th class="n">잘 맞나 (날짜 바꿔 5번 시험)</th><th>쉽게 말하면</th></tr>
+    <tr class="hl"><td>옮기면 불필요한 핸드오버가 될 확률</td><td class="n">구별력 0.73~0.82</td><td>좋은 이동과 나쁜 이동을 꽤 가려냄 (0.5 = 찍기, 1 = 완벽)</td></tr>
+    <tr><td>앞으로 30초 평균 이득</td><td class="n">오차 3.0~3.5 dB (평균값으로 찍으면 3.6~4.3)</td><td>오차 약 18% 줄임 · "3 dB 넘게 이득일까" 75~85% 맞힘</td></tr>
+    <tr><td>지금 셀이 10초 안에 사라질 확률</td><td class="n">구별력 0.75~0.87</td><td>끊기기 직전을 어느 정도 미리 알아챔</td></tr>
+    <tr><td>(비교) 예전 방식: 10초 뒤 누가 더 셀까</td><td class="n">60.2% (지금 값 그대로 59.1%)</td><td>새 데이터에서도 지금 값과 거의 같음</td></tr>
   </table>
   <ul class="note">
-    <li>미래를 완벽히 알아도 불필요한 HO 감소는 0~7%p, 신호 손해는 0.04~0.23 dB 좋아지는 정도.</li>
-    <li>→ "10초 뒤 두 셀의 값"을 입력 칸으로 주는 방식으로는 <b>예측을 아무리 잘해도 얻을 게 크지 않음</b>. 예측할 것(②)과 쓰는 방식(③)을 바꾸는 쪽이 맞음. 20·30초 결과가 나오면 확정.</li>
+    <li>"한 순간의 세기"를 맞히는 건 여전히 어렵지만, <b>"이 이동이 쓸모 있을까"는 꽤 맞힘</b>. 예측 모델이 할 일이 생김.</li>
+    <li>③ 쓰는 방식 비교는 처음 실행 때 프로그램 오류(저장한 예측 모델을 못 불러옴)로 전부 실패 → 고쳐서 다시 돌리는 중.</li>
   </ul>
   <details><summary>"옮기는 순간 바로 벌점"이 왜 필요한가</summary>
     <p style="margin:0">지금은 불필요한 핸드오버인지가 30초 뒤에야 판정돼서, 모델이 "어떤 판단이 잘못이었는지" 배우기 어려움. 학습할 때만 옮기는 순간 "불필요할 확률 × 벌점"을 바로 주고, 시험 점수는 실제 판정으로 매김.</p>
@@ -354,9 +368,9 @@ svg .num { font-family: var(--f-num); }
     <tr><th>순서</th><th>무엇</th><th>상태</th></tr>
     <tr><td>1</td><td>새 데이터 학습을 12/02 오후 세션 2개까지 넣어 다시 (5번 항목 숫자 확정)</td><td><span class="chip done">끝</span></td></tr>
     <tr><td>2</td><td>새 모델로 1·2번 다시 확인 (혼자 먼저 옮기나, 끊겨서 옮김이 손해 원인인가)</td><td><span class="chip done">끝 → 3·4번 항목</span></td></tr>
-    <tr><td>3</td><td>6번 ① 정답 알려주고 학습 (10·20·30초)</td><td><span class="chip run">10초 끝, 20·30초 돌리는 중</span></td></tr>
-    <tr><td>4</td><td>6번 ② 목표 맞춘 예측 모델 만들기 → ③ 쓰는 방식 4가지 비교</td><td><span class="chip wait">다음</span></td></tr>
-    <tr><td>5</td><td>예측 범위 10·20·30초 예측 모델 → 입력에 넣어 비교</td><td><span class="chip wait">다음</span></td></tr>
+    <tr><td>3</td><td>6번 ① 정답 알려주고 학습 (10·20·30초)</td><td><span class="chip done">끝</span></td></tr>
+    <tr><td>4</td><td>6번 ② 목표 맞춘 예측 모델 만들기 → ③ 쓰는 방식 4가지 비교</td><td><span class="chip run">② 끝, ③ 다시 돌리는 중</span></td></tr>
+    <tr><td>5</td><td>예측 범위 10·20·30초 예측 모델 → 입력에 넣어 비교</td><td><span class="chip run">돌리는 중</span></td></tr>
   </table>
   <p class="cap" style="margin-top:8px">모두 이어서 자동으로 돌아감(4~5시간). 결과가 나오는 대로 이 페이지에 채움.</p>
 </div>

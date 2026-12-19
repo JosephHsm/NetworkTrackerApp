@@ -1,0 +1,50 @@
+{
+ "k": 0,
+ "n": 7553,
+ "n_test": 696,
+ "test": {
+  "all": {
+   "n": 696,
+   "p_neg": {
+    "base": 0.754,
+    "pr_auc": 0.903,
+    "roc_auc": 0.755
+   },
+   "p_van": {
+    "base": 0.075,
+    "pr_auc": 0.389,
+    "roc_auc": 0.873
+   },
+   "gain": {
+    "mae": 3.14,
+    "mae_const": 3.78,
+    "sign_acc_3db": 0.767,
+    "base_ge3": 0.262
+   }
+  },
+  "new": {
+   "n": 696,
+   "p_neg": {
+    "base": 0.754,
+    "pr_auc": 0.903,
+    "roc_auc": 0.755
+   },
+   "p_van": {
+    "base": 0.075,
+    "pr_auc": 0.389,
+    "roc_auc": 0.873
+   },
+   "gain": {
+    "mae": 3.14,
+    "mae_const": 3.78,
+    "sign_acc_3db": 0.767,
+    "base_ge3": 0.262
+   }
+  }
+ },
+ "label_rate": {
+  "p_neg": 0.7549153468050246,
+  "p_van": 0.12869058652191182
+ },
+ "elapsed_s": 9.4
+}
