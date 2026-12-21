@@ -20,8 +20,8 @@ import cell_stats
 import neighbor_eci
 
 TEMPLATE = "viz_build/report.template.html"
-INDEX_TEMPLATE = "viz_build/index.template.html"   # 교수님용 첫 화면 (리포트·CSV·세션 목록 모음)
-INDEX_OUT = "viz_build/index.html"
+INDEX_TEMPLATE = "viz_build/index.template.html"   # 측정 데이터 페이지 (세션 목록·CSV·앱 버전)
+INDEX_OUT = "viz_build/measurement.html"  # 첫 화면 index.html은 손으로 쓴 요약 페이지라 덮어쓰지 않음
 MAPMATCH_DIR = "analysis_output"
 SECTOR_JSON = "analysis_output/stats/sector_rules.json"
 NBR_JSON = "analysis_output/stats/neighbor_eci.json"
@@ -528,7 +528,7 @@ def build(scope, sessions, html):
 
 
 def build_index(sessions):
-    """viz_build/index.html — 리포트·결과 CSV·세션 목록을 한 화면에. 빌드할 때마다 세션 목록이 갱신된다."""
+    """viz_build/measurement.html — 결과 CSV·세션 목록·앱 버전을 한 화면에. 빌드할 때마다 세션 목록이 갱신된다."""
     import datetime, html as H
     with open(INDEX_TEMPLATE, encoding="utf-8") as f:
         page = f.read()

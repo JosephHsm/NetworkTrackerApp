@@ -3,177 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>이동 네트워크 측정 결과</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<title>핸드오버 AI 연구 · 한눈에 보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
 :root{
-  color-scheme:light;
-  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#eef1f5;
-  --ink:#111519; --ink-2:#4b5462; --ink-3:#7d8794;
-  --line:#dbe0e7; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --e3:#9a55d6;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.16);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  color-scheme:dark;
-  --bg:#0d1015; --surface:#161b22; --surface-2:#1c222b;
-  --ink:#eef1f5; --ink-2:#a9b2be; --ink-3:#78828f;
-  --line:#242b35; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --e3:#b276e6;
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -14px rgba(0,0,0,.7);
-}}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0d1015; --surface:#161b22; --surface-2:#1c222b;
-  --ink:#eef1f5; --ink-2:#a9b2be; --ink-3:#78828f;
-  --line:#242b35; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --e3:#b276e6;
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -14px rgba(0,0,0,.7);
+  --bg:#F6F6F3; --card:#FFFFFF; --soft:#EEF0F3;
+  --ink:#17223B; --ink2:#4A5568; --ink3:#7A8494;
+  --line:#DDE1E7; --blue:#2563C9; --blue-soft:#E8F0FC;
+  --orange:#C9531F; --orange-soft:#FCEFE8; --green:#137A57;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR",system-ui,"Malgun Gothic",sans-serif;line-height:1.65}
-.wrap{max-width:1000px;margin:0 auto;padding:44px 16px 80px}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
-h1{font-size:clamp(26px,4vw,36px);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:10px 0 0}
-h2{font-size:18px;font-weight:600;margin:0 0 4px}
-.dek{color:var(--ink-2);max-width:66ch;margin:12px 0 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px;margin-top:22px}
-.card p{color:var(--ink-2);margin:6px 0 0;font-size:14.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
-a.tile{display:block;text-decoration:none;color:inherit;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;border-left:4px solid var(--c,var(--s1))}
-a.tile:hover{border-color:var(--c,var(--s1))}
-a.tile b{display:block;font-size:15.5px}
-a.tile span{font-size:13px;color:var(--ink-3)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:20px}
-.stat{background:var(--surface);padding:12px 14px}
-.stat .k{font-size:12px;color:var(--ink-3)}
-.stat .v{font-size:24px;font-weight:600}
-.tbl{overflow-x:auto;margin-top:12px}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--ink-3);font-weight:500}
-td.num{font-family:"IBM Plex Mono",monospace;text-align:right}
-ul{margin:8px 0 0;padding-left:20px;color:var(--ink-2);font-size:14.5px}
-li{margin:3px 0}
-a{color:var(--s1)}
-code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
-@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* 상단 메뉴 */
+nav{position:sticky;top:0;z-index:10;background:rgba(246,246,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:28px;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{font-weight:900;font-size:15px;margin-right:8px}
+nav a{color:var(--ink2);font-size:15px;font-weight:500}
+nav a:hover{color:var(--ink);text-decoration:none}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:72px 0 8px}
+.eyebrow{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:.02em;margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.25;font-weight:900;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.3;font-weight:900;letter-spacing:-.01em;margin:0 0 8px}
+.sub{font-size:18px;color:var(--ink2);margin:0 0 28px;max-width:62ch}
+
+/* 첫 화면 */
+.hero{padding:64px 0 24px}
+.hero .dek{font-size:19px;color:var(--ink2);max-width:60ch;margin:18px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-size:17px;font-weight:700}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.btn.main{background:var(--ink);color:#fff}
+.btn.main small{font-weight:400;color:#C9D3E3;font-size:14px}
+.btn.line{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px;margin-top:40px;border-top:3px solid var(--ink)}
+.stat{padding:16px 0 0}
+.stat .v{font-size:34px;font-weight:900;line-height:1.1}
+.stat .v small{font-size:16px;font-weight:500;color:var(--ink3)}
+.stat .k{font-size:14px;color:var(--ink3);margin-top:4px}
+
+/* 결론 카드 */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.concl .big{font-size:44px;font-weight:900;line-height:1.05;margin:0 0 10px;color:var(--ink)}
+.concl .big.blue{color:var(--blue)}
+.concl .big.orange{color:var(--orange)}
+.concl .t{font-size:19px;font-weight:700;margin:0 0 6px;line-height:1.45}
+.concl .d{font-size:15px;color:var(--ink2);margin:0}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-top:14px}
+.note{margin-top:16px;font-size:15.5px;color:var(--ink2);background:var(--soft);border-radius:12px;padding:14px 18px}
+
+/* 처음 생각과 달랐던 것 */
+.myths{display:flex;flex-direction:column;gap:12px}
+.myth{display:grid;grid-template-columns:1fr 36px 1.25fr auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.myth .was{font-size:16px;color:var(--ink3);line-height:1.45}
+.myth .was::before{content:"처음 생각";display:block;font-size:12px;font-weight:700;color:var(--orange);margin-bottom:2px}
+.myth .arrow{font-size:22px;color:var(--ink3);text-align:center}
+.myth .is{font-size:16.5px;font-weight:700;line-height:1.45}
+.myth .is::before{content:"알고 보니";display:block;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:2px}
+.myth .is span{font-weight:400;color:var(--ink2);font-size:15px}
+.myth .src{font-size:13.5px;white-space:nowrap;text-align:right}
+.myth .src a{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--blue-soft);font-weight:700}
+
+/* 연구 흐름 */
+.tl{position:relative;margin-left:10px;padding-left:34px;border-left:3px solid var(--line)}
+.step{position:relative;margin-bottom:22px}
+.step::before{content:"";position:absolute;left:-44px;top:30px;width:17px;height:17px;border-radius:50%;background:var(--card);border:3px solid var(--ink3)}
+.step.now::before{background:var(--blue);border-color:var(--blue)}
+.step .card{padding:22px 26px}
+.step .when{font-size:14px;color:var(--ink3);font-weight:500}
+.step h3{font-size:22px;font-weight:900;margin:2px 0 8px}
+.step h3 .live{font-size:13px;font-weight:700;color:#fff;background:var(--blue);padding:2px 10px;border-radius:999px;vertical-align:4px;margin-left:6px}
+.step .what{font-size:16px;color:var(--ink2);margin:0}
+.step .res{font-size:16.5px;margin:10px 0 0;padding:12px 16px;background:var(--soft);border-radius:10px}
+.step .res b{color:var(--ink)}
+.step .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}
+.step .go{font-weight:700;font-size:16px}
+details{font-size:15px}
+summary{cursor:pointer;color:var(--ink3);font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ ";}
+details[open] summary::before{content:"－ ";}
+details ul{margin:10px 0 0;padding-left:18px;color:var(--ink2)}
+details li{margin:5px 0}
+.old{font-size:12px;font-weight:700;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px}
+
+/* 측정 데이터 */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+a.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--ink)}
+a.tile:hover{border-color:var(--blue);text-decoration:none}
+a.tile b{display:block;font-size:17px}
+a.tile span{font-size:14px;color:var(--ink3)}
+
+/* 용어 */
+dl{display:grid;grid-template-columns:200px 1fr;gap:10px 24px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px}
+dt{font-weight:700;font-size:15.5px}
+dd{margin:0;color:var(--ink2);font-size:15.5px}
+footer{margin:72px 0 48px;font-size:14px;color:var(--ink3);border-top:1px solid var(--line);padding-top:20px}
+
+@media (max-width:820px){
+  .cards,.tiles{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);row-gap:16px}
+  .myth{grid-template-columns:1fr;gap:6px}
+  .myth .arrow{display:none}
+  .myth .src{text-align:left}
+  dl{grid-template-columns:1fr;gap:2px 0}
+  dd{margin-bottom:10px}
+}
 </style>
 </head>
 <body>
+
+<nav><div class="in">
+  <b>핸드오버 AI 연구</b>
+  <a href="#now">지금 결론</a>
+  <a href="#myths">처음 생각과 달랐던 것</a>
+  <a href="#flow">연구 흐름</a>
+  <a href="#data">측정 데이터</a>
+  <a href="#words">용어</a>
+</div></nav>
+
 <div class="wrap">
-  <div class="eyebrow">NetworkTrackerApp · 결과 모아보기</div>
-  <h1>이동 중 휴대폰은 어느 셀에 붙고, 무엇이 속도를 정하는가</h1>
-  <p class="dek">안드로이드 앱으로 차량·지하철·도보 이동 중 LTE/5G 신호, 접속 셀, 핸드오버, 지연 시간, 다운로드 속도를 5초마다 기록하고 분석한 결과다.
-    아래 리포트는 모두 같은 데이터로 만들었고, 그래프 위에 마우스를 올리면 값이 바로 나온다. 마지막 갱신 2026-10-15.</p>
 
+<header class="hero">
+  <p class="eyebrow">NetworkTrackerApp · 마지막 갱신 2026-12-21</p>
+  <h1>휴대폰이 셀을 쓸데없이 바꾸는 걸,<br>신호를 잃지 않고 줄일 수 있을까</h1>
+  <p class="dek">휴대폰 한 대로 8월부터 12월까지 직접 잰 측정 기록을 그대로 다시 틀어 보면서, "지금 옮길까, 기다릴까"를 판단하는 AI를 시험하고 있습니다.</p>
+  <div class="btns">
+    <a class="btn main" href="research_v4.html">최신 결과 보기 <small>4차 · 12/19~</small></a>
+    <a class="btn line" href="#myths">처음 생각과 달랐던 것</a>
+    <a class="btn line" href="#data">측정 데이터</a>
+  </div>
   <div class="stats">
-    <div class="stat"><div class="k">측정 세션</div><div class="v">28</div></div>
-    <div class="stat"><div class="k">측정 시간</div><div class="v">13.1<span style="font-size:13px;color:var(--ink-3)"> 시간</span></div></div>
-    <div class="stat"><div class="k">측정 횟수</div><div class="v">10,679</div></div>
-    <div class="stat"><div class="k">핸드오버</div><div class="v">1,794</div></div>
+    <div class="stat"><div class="v">47</div><div class="k">측정 세션 (기존 31 + 12월 새 측정 16)</div></div>
+    <div class="stat"><div class="v">26<small> 시간</small></div><div class="k">측정 시간 (차량·지하철·KTX·도보)</div></div>
+    <div class="stat"><div class="v">4,521</div><div class="k">핸드오버</div></div>
+    <div class="stat"><div class="v">4<small> 차</small></div><div class="k">연구 단계 (지금 4차)</div></div>
   </div>
+</header>
 
-  <div class="card">
-    <h2>리포트</h2>
-    <p>그림 1 지도부터 그림 18 속도 측정까지 같은 구성이다. 이동수단별 리포트는 그 수단의 세션끼리 비교한다.</p>
-    <div class="grid">
-      <a class="tile" href="report_all.html" style="--c:var(--ink-2)"><b>전체 세션</b><span>28개 세션 · 이동수단끼리 비교</span></a>
-      <a class="tile" href="report_car.html" style="--c:var(--s1)"><b>차량</b><span>14개 세션</span></a>
-      <a class="tile" href="report_subway.html" style="--c:var(--s2)"><b>지하철</b><span>8개 세션 · 역 위치로 보정한 좌표</span></a>
-      <a class="tile" href="report_walking.html" style="--c:var(--s3)"><b>도보</b><span>3개 세션</span></a>
-      <a class="tile" href="handover_basics.html" style="--c:var(--e3)"><b>부록 · 핸드오버 기준</b><span>3GPP A1~A5 이벤트와 우리 측정 대조</span></a>
+<!-- ───────── 지금 결론 ───────── -->
+<section id="now">
+  <p class="eyebrow">지금 결론</p>
+  <h2>지금까지 확실해진 네 가지</h2>
+  <p class="sub">숫자는 모두 AI가 판단했다면 어땠을지를 실제 망 기록과 비교한 값입니다.</p>
+  <div class="cards">
+    <div class="card concl">
+      <p class="big blue">−98%</p>
+      <p class="t">되돌아오는 핸드오버(핑퐁)는 거의 다 없앨 수 있음</p>
+      <p class="d">전체 핸드오버도 35% 줄이면서 신호 기준을 지킴.</p>
+      <span class="tag">3차 · 기존 데이터</span>
+    </div>
+    <div class="card concl">
+      <p class="big blue">0.14 dB</p>
+      <p class="t">신호와 불필요한 핸드오버를 같이 채점하면, 신호 손해가 4분의 1</p>
+      <p class="d">불필요한 핸드오버는 똑같이 38% 줄이면서, 신호 손해 0.60 → 0.14 dB.</p>
+      <span class="tag">4차 · 12월 새 데이터</span>
+    </div>
+    <div class="card concl">
+      <p class="big orange">효과 작음</p>
+      <p class="t">"몇 초 뒤 신호 세기" 예측은 판단에 거의 도움이 안 됨</p>
+      <p class="d">정답을 미리 알려줘도 조금만 좋아짐. 10초·20초·30초 뒤 모두 같음.</p>
+      <span class="tag">2·3·4차 모두 같은 결과</span>
+    </div>
+    <div class="card concl">
+      <p class="big blue">41%</p>
+      <p class="t">대신 "이 이동이 쓸모 있을까"를 예측하면 쓸모 있음</p>
+      <p class="d">이 예측만으로 판단해도 불필요한 핸드오버 41% 감소, 신호 손해 0.28 dB.</p>
+      <span class="tag">4차 · 12월 새 데이터</span>
     </div>
   </div>
+  <p class="note"><b>아직 확인 중</b> · 4차 결과는 조합마다 한 번씩만 돌린 값이라 여러 번 반복해서 확인할 예정입니다. KTX는 셀이 9초마다 바뀌어 줄일 여지가 작아서(감소 19~20%) 따로 봅니다.</p>
+</section>
 
-  <div class="card">
-    <h2>연구</h2>
-    <p>측정 데이터로 핸드오버·핑퐁을 줄이는 AI 모델 연구. 11/23부터 3차로 진행 중.</p>
-    <h2 style="font-size:15px;margin-top:14px;color:var(--ink-2)">4차 연구 (12/19 ~, 지금 진행 중)</h2>
-    <p>새 측정(앱 v1.6, 1초 이하 기록) 데이터와 12/19 교수님 피드백 반영. 기존 데이터와 함께 학습하고 새 데이터로 평가.</p>
-    <div class="grid">
-      <a class="tile" href="research_v4.html" style="--c:var(--s2)"><b>4차 연구 · 피드백 반영과 진행 기록</b><span>새 측정 12세션 · 12/19 피드백 8개와 진행 순서 · 한 셀에 머문 시간 분포 · 케이스 ② 먼저 옮긴 이유 · 부정적 핸드오버 보상에서 손해가 커진 이유 · 다음 학습 설계 (12/19~)</span></a>
+<!-- ───────── 처음 생각과 달랐던 것 ───────── -->
+<section id="myths">
+  <p class="eyebrow">처음 생각과 달랐던 것</p>
+  <h2>해 보고 나서 바뀐 생각</h2>
+  <p class="sub">옛 페이지에 남아 있는 설명 중 지금은 아니라고 밝혀진 것들입니다. 옛 페이지를 볼 때 이 목록을 먼저 확인해 주세요.</p>
+  <div class="myths">
+    <div class="myth">
+      <div class="was">핸드오버 뒤 신호가 떨어짐 → 망이 더 약한 셀로 옮긴다</div><div class="arrow">→</div>
+      <div class="is">대부분 기록 시차 때문에 그렇게 보인 것 <span>· 1초마다 기록하니 떨어져 보이는 비율 52% → 10%. 핸드오버 순간 원래 셀이 급하게 약해지는 것도 겹침</span></div>
+      <div class="src"><a href="research_v3_analysis.html">3차 분석 · 12/01</a></div>
     </div>
-    <h2 style="font-size:15px;margin-top:22px;color:var(--ink-2)">3차 연구 (11/23 ~ 12/02)</h2>
-    <p>이웃 셀 값이 약 3 dB 낮게 찍히는 문제를 찾아 보정한 뒤 다시 설계·실행. 코드는 <code>analysis/research_v3/</code>.</p>
-    <div class="grid">
-      <a class="tile" href="research_v3_architecture.html" style="--c:var(--s2)"><b>3차 연구 구조도</b><span>2차의 문제점 · 시뮬레이션 원리 · 이웃 값 3 dB 문제와 근거 · 1~3단계 모델 구조 · 보상 설계 · 실험 표 · 성공 기준 (11/23)</span></a>
-      <a class="tile" href="research_v3_results.html" style="--c:var(--s1)"><b>3차 연구 결과 보고서</b><span>한 장 요약 · 보정 점검 · 1단계 · 2단계(핸드오버 경우 나눠 비교) · 비교 규칙 · 주 실험 · 핑퐁 98% 이유 · 판단 장면 · 모든 조합 · 보조 실험 (11/23)</span></a>
-      <a class="tile" href="research_v3_analysis.html" style="--c:var(--e3)"><b>3차 연구 분석</b><span>교수님 피드백(12/01) 반영 · 핸드오버 뒤 RSRP가 떨어져 보이는 이유 · 앱 값 vs 모뎀 값 · 기지국 히스테리시스 · 모델 판단 장면 · 조합별로 줄인 핸드오버 분석 · 공개 데이터(방글라데시·미국) 교차검증 · 남은 이슈 · 1초 기록 새 측정 확인 (12/02)</span></a>
+    <div class="myth">
+      <div class="was">이웃 셀 값을 그대로 비교해도 된다</div><div class="arrow">→</div>
+      <div class="is">폰이 이웃 셀을 약 2~3 dB 낮게 보고함 <span>· 망이 받는 모뎀 값에는 이 차이가 없음. 3차부터 보정해서 씀</span></div>
+      <div class="src"><a href="research_v2_results.html">2차 결과 · 11/16</a></div>
     </div>
-    <h2 style="font-size:15px;margin-top:22px;color:var(--ink-2)">2차 연구 (11/05 ~ 11/16)</h2>
-    <div class="grid">
-      <a class="tile" href="research_v2_results.html" style="--c:var(--s1)"><b>2차 연구 첫 결과 보고서</b><span>0단계 점검 · 이웃 측정 편향 발견 · 1·2단계 예측 비교 · 기준선 · 72조합 전체 탐색 · 결과 차이의 원인 · 다음 할 일 (11/16)</span></a>
-      <a class="tile" href="research_architecture.html" style="--c:var(--e3)"><b>연구 구조도 (2차 설계)</b><span>0~3단계 아키텍처 · 목표·원리·입출력 · 비교 모델 · 보상·손실 설계 · SINR · 조합 · 결과 표시 · 성공 기준 (11/05)</span></a>
+    <div class="myth">
+      <div class="was">1차: Q-learning으로 핸드오버 −29%, 핑퐁 −95%</div><div class="arrow">→</div>
+      <div class="is">평가 방식을 고치기 전 숫자라 인용하면 안 됨 <span>· 학습·평가 데이터를 나누고 계산을 고친 2차부터의 숫자가 기준</span></div>
+      <div class="src"><a href="model_research.html">1차 · 10/28</a></div>
     </div>
-    <h2 style="font-size:15px;margin-top:22px;color:var(--ink-2)">과거 연구 · 1차 시도 (10/28 ~ 11/04, 보관)</h2>
-    <p>1차 시도 결과. 2차 결과와 섞지 않고 비교 기록으로 둔다. 코드는 <code>analysis/research_v1/</code>.</p>
-    <div class="grid">
-      <a class="tile" href="model_research.html" style="--c:var(--ink-3)"><b>핸드오버 AI 모델 연구</b><span>XGBoost · RNN/LSTM/GRU · Q-learning 비교 (10/28)</span></a>
-      <a class="tile" href="policy_research.html" style="--c:var(--ink-3)"><b>핸드오버 정책 심화 연구</b><span>보상·규칙 345개 검증 · DQN/PPO/CQL · 5분할·3시드 평가 (11/01)</span></a>
-      <a class="tile" href="all_model_policy.html" style="--c:var(--ink-3)"><b>전체 모델·정책 결합 비교</b><span>DQN+XGBoost/RNN/LSTM/GRU · Q/DQN/PPO/CQL · 공통 설정과 모델별 튜닝 분리</span></a>
-      <a class="tile" href="research_progress.html" style="--c:var(--ink-3)"><b>연구 진행 · 쉽게 읽는 설명</b><span>1차 시도의 목적 · 실험 · 결과의 의미 · 한계</span></a>
-      <a class="tile" href="research_stages.html" style="--c:var(--ink-3)"><b>AI 연구 4단계 진행 점검</b><span>질문·가설 → 비교 설계 → 원인 분석 → 새 데이터 검증 (1차 시도 기준)</span></a>
+    <div class="myth">
+      <div class="was">기지국 설정(히스테리시스) 때문에 약한 셀로 옮긴다</div><div class="arrow">→</div>
+      <div class="is">같은 순간에 비교하면 약한 셀로 간 건 7%뿐 <span>· 그마저 일부 셀 쌍에 몰려 있어 셀 쌍별 설정일 가능성</span></div>
+      <div class="src"><a href="research_v3_analysis.html">3차 분석 · 12/01</a></div>
+    </div>
+    <div class="myth">
+      <div class="was">10초 뒤 신호를 예측해서 넣으면 판단이 좋아진다</div><div class="arrow">→</div>
+      <div class="is">예측이 "지금 값 그대로"와 거의 같았음 <span>· 정답을 알려줘도 조금만 좋아짐. 예측할 대상을 "이동이 쓸모 있을까"로 바꿈</span></div>
+      <div class="src"><a href="research_v4.html#p6">4차 · 12/19</a></div>
+    </div>
+    <div class="myth">
+      <div class="was">예측을 20~30초 뒤로 늘리면 나아진다</div><div class="arrow">→</div>
+      <div class="is">10·20·30초 모두 차이 없음 <span>· 한 셀에 머무는 시간도 보통 10초라, 10~15초가 기준으로 맞음</span></div>
+      <div class="src"><a href="research_v4.html#p6">4차 · 12/20</a></div>
+    </div>
+    <div class="myth">
+      <div class="was">0.3초마다 기록하면 더 정확해진다</div><div class="arrow">→</div>
+      <div class="is">폰이 새 셀 값을 2초에 한 번만 줌 <span>· 안드로이드 폰의 한계. 대신 AI의 판단 간격을 5초 → 1초로 줄임</span></div>
+      <div class="src"><a href="research_v4.html#p0">4차 · 12/19</a></div>
+    </div>
+    <div class="myth">
+      <div class="was">불필요한 핸드오버만 벌점 주면 목표에 가장 잘 맞는다</div><div class="arrow">→</div>
+      <div class="is">끊길 때까지 버티는 법을 배워서 신호 손해가 가장 커짐 <span>· 버티다 끊겨서 옮기면 벌점이 없던 구멍. 신호도 같이 채점하도록 바꿈</span></div>
+      <div class="src"><a href="research_v4.html#p4">4차 · 12/19</a></div>
+    </div>
+    <div class="myth">
+      <div class="was">속도 정보는 판단에 영향이 없다</div><div class="arrow">→</div>
+      <div class="is">평균으로는 맞지만, 개별 판단에서는 속도가 1순위였음 <span>· 케이스 ②에서 먼저 옮긴 이유가 신호가 아니라 속도</span></div>
+      <div class="src"><a href="research_v4.html#p3">4차 · 12/19</a></div>
     </div>
   </div>
+</section>
 
-  <div class="card">
-    <h2>결과 데이터 (CSV)</h2>
-    <p>리포트 숫자와 같은 계산으로 낸 표다. 엑셀에서 바로 열린다.</p>
-    <ul>
-      <li><a href="../analysis_output/stats/summary.csv">summary.csv</a> — 이동수단별 셀·기지국 유지 시간·거리 요약</li>
-      <li><a href="../analysis_output/stats/cell_segments.csv">cell_segments.csv</a> — 셀 유지 구간 (행 = 한 셀에 붙어 있던 구간)</li>
-      <li><a href="../analysis_output/stats/enb_segments.csv">enb_segments.csv</a> — 기지국 유지 구간</li>
-      <li><a href="../analysis_output/stats/handover_types.csv">handover_types.csv</a> — 이동수단별 핸드오버 종류</li>
-      <li><a href="../analysis_output/stats/sector_handovers.csv">sector_handovers.csv</a> — 핸드오버별 기지국·섹터·주파수 변경 판별 (그림 17)</li>
-      <li><a href="../analysis_output/stats/rat_share.csv">rat_share.csv</a> — 세션별 5G/LTE-A/LTE 표시 시간 비율</li>
-      <li>측정 원본: <a href="https://github.com/JosephHsm/NetworkTrackerApp/tree/master/trackingcsv/new">trackingcsv/new</a> (세션당 CSV 1개, 컬럼 설명은 각 리포트 맨 아래 '측정 버전')</li>
-    </ul>
-  </div>
+<!-- ───────── 연구 흐름 ───────── -->
+<section id="flow">
+  <p class="eyebrow">연구 흐름</p>
+  <h2>단계마다 무엇을 했고, 무엇을 알았나</h2>
+  <p class="sub">각 단계에서 가장 먼저 볼 페이지 하나만 버튼으로 두었습니다. 나머지는 "옛 기록"에 접어 두었습니다.</p>
 
-  <div class="card">
-    <h2>세션 목록</h2>
-    <div class="tbl"><table>
-      <tr><th>세션</th><th>이동수단</th><th>앱 버전</th><th style="text-align:right">측정(분)</th><th style="text-align:right">거리(km)</th><th style="text-align:right">핸드오버</th><th style="text-align:right">속도 측정</th><th>원본</th></tr>
-      <tr><td>8/4 차량</td><td>차량</td><td>v1.0</td><td class="num">9.9</td><td class="num">2.4</td><td class="num">49</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260804_222034_unknown.csv">CSV</a></td></tr>
-      <tr><td>8/16 차량</td><td>차량</td><td>v1.0</td><td class="num">57.9</td><td class="num">30.9</td><td class="num">128</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260816_122412_unknown.csv">CSV</a></td></tr>
-      <tr><td>9/9 지하철</td><td>지하철</td><td>v1.1</td><td class="num">8.7</td><td class="num">3.7</td><td class="num">31</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260909_165646_subway.csv">CSV</a></td></tr>
-      <tr><td>9/14 차량</td><td>차량</td><td>v1.1</td><td class="num">62.2</td><td class="num">15.9</td><td class="num">147</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260914_165631_car.csv">CSV</a></td></tr>
-      <tr><td>9/15 지하철</td><td>지하철</td><td>v1.1</td><td class="num">31.6</td><td class="num">14.5</td><td class="num">116</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260915_165206_subway.csv">CSV</a></td></tr>
-      <tr><td>9/15 차량</td><td>차량</td><td>v1.1</td><td class="num">15.9</td><td class="num">3.3</td><td class="num">34</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260915_200513_car.csv">CSV</a></td></tr>
-      <tr><td>9/20 지하철</td><td>지하철</td><td>v1.1</td><td class="num">27.9</td><td class="num">11.3</td><td class="num">64</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260920_123732_subway.csv">CSV</a></td></tr>
-      <tr><td>9/21 지하철</td><td>지하철</td><td>v1.1</td><td class="num">13.7</td><td class="num">7.6</td><td class="num">50</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260921_141259_subway.csv">CSV</a></td></tr>
-      <tr><td>9/21 도보</td><td>도보</td><td>v1.1</td><td class="num">15.8</td><td class="num">1.0</td><td class="num">16</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260921_142715_walking.csv">CSV</a></td></tr>
-      <tr><td>9/24 지하철</td><td>지하철</td><td>v1.2</td><td class="num">70.1</td><td class="num">34.9</td><td class="num">251</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260924_140453_subway.csv">CSV</a></td></tr>
-      <tr><td>9/25 07:25 차량</td><td>차량</td><td>v1.2</td><td class="num">24.5</td><td class="num">20.4</td><td class="num">65</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260925_072530_car.csv">CSV</a></td></tr>
-      <tr><td>9/25 15:49 차량</td><td>차량</td><td>v1.2</td><td class="num">45.8</td><td class="num">13.8</td><td class="num">78</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260925_154924_car.csv">CSV</a></td></tr>
-      <tr><td>9/25 16:38 차량</td><td>차량</td><td>v1.2</td><td class="num">40.3</td><td class="num">9.4</td><td class="num">33</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260925_163819_car.csv">CSV</a></td></tr>
-      <tr><td>9/27 차량</td><td>차량</td><td>v1.2</td><td class="num">42.2</td><td class="num">26.4</td><td class="num">142</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260927_205144_car.csv">CSV</a></td></tr>
-      <tr><td>9/27 정지</td><td>정지</td><td>v1.2</td><td class="num">19.2</td><td class="num">0.1</td><td class="num">10</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260927_213901_home.csv">CSV</a></td></tr>
-      <tr><td>9/28 17:18 지하철</td><td>지하철</td><td>v1.2</td><td class="num">21.6</td><td class="num">9.7</td><td class="num">77</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260928_171804_subway.csv">CSV</a></td></tr>
-      <tr><td>9/28 17:43 지하철</td><td>지하철</td><td>v1.2</td><td class="num">7.5</td><td class="num">4.5</td><td class="num">54</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260928_174322_subway.csv">CSV</a></td></tr>
-      <tr><td>9/28 19:57 지하철</td><td>지하철</td><td>v1.2</td><td class="num">19.0</td><td class="num">9.9</td><td class="num">69</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260928_195736_subway.csv">CSV</a></td></tr>
-      <tr><td>9/29 13:55 차량</td><td>차량</td><td>v1.2</td><td class="num">28.6</td><td class="num">8.0</td><td class="num">59</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260929_135542_car.csv">CSV</a></td></tr>
-      <tr><td>9/29 14:31 차량</td><td>차량</td><td>v1.2</td><td class="num">13.7</td><td class="num">7.2</td><td class="num">44</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260929_143147_car.csv">CSV</a></td></tr>
-      <tr><td>9/29 18:37 차량</td><td>차량</td><td>v1.2</td><td class="num">35.5</td><td class="num">13.3</td><td class="num">60</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260929_183716_car.csv">CSV</a></td></tr>
-      <tr><td>9/29 19:19 차량</td><td>차량</td><td>v1.2</td><td class="num">13.3</td><td class="num">2.9</td><td class="num">21</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20260929_191910_car.csv">CSV</a></td></tr>
-      <tr><td>10/1 13:39 차량</td><td>차량</td><td>v1.2</td><td class="num">35.7</td><td class="num">9.7</td><td class="num">73</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20261001_133919_car.csv">CSV</a></td></tr>
-      <tr><td>10/1 14:31 차량</td><td>차량</td><td>v1.2</td><td class="num">38.5</td><td class="num">10.0</td><td class="num">101</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20261001_143101_car.csv">CSV</a></td></tr>
-      <tr><td>10/2 도보</td><td>도보</td><td>v1.2</td><td class="num">13.2</td><td class="num">1.1</td><td class="num">16</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20261002_150542_walking.csv">CSV</a></td></tr>
-      <tr><td>10/4 도보</td><td>도보</td><td>v1.2</td><td class="num">11.1</td><td class="num">0.9</td><td class="num">6</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20261004_141602_walking.csv">CSV</a></td></tr>
-      <tr><td>10/15 09:37 정지</td><td>정지</td><td>v1.2</td><td class="num">38.5</td><td class="num">0.3</td><td class="num">0</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20261015_093714_home.csv">CSV</a></td></tr>
-      <tr><td>10/15 10:15 정지</td><td>정지</td><td>v1.2</td><td class="num">21.2</td><td class="num">0.1</td><td class="num">0</td><td class="num">–</td><td><a href="../trackingcsv/new/network_log_20261015_101549_home.csv">CSV</a></td></tr>
-    </table></div>
-  </div>
+  <div class="tl">
+    <div class="step now"><div class="card">
+      <div class="when">12/19 ~ 지금</div>
+      <h3>4차 · 새 측정 데이터와 12/19 피드백 <span class="live">지금</span></h3>
+      <p class="what">12월에 새로 잰 16세션(KTX 포함)을 넣어 다시 학습하고, 피드백 10개에 답함.</p>
+      <p class="res"><b>신호와 불필요한 핸드오버를 같이 채점하는 게 맞음.</b> 예측은 "몇 초 뒤 세기"가 아니라 "이 이동이 쓸모 있을까"를 맞혀야 쓸모 있음.</p>
+      <div class="row"><a class="go" href="research_v4.html">4차 결과 보기 →</a></div>
+    </div></div>
 
-  <div class="card">
-    <h2>앱</h2>
-    <p>측정 앱 소스는 <a href="https://github.com/JosephHsm/NetworkTrackerApp/tree/master/app">app/</a>에 있다. 앱 버전마다 기록하는 항목이 다르며, 차이는 각 리포트 맨 아래 '측정 버전' 표에 있다.</p>
-    <ul>
-      <li><b>v1.0</b> (61개 항목) — 기본 61개 항목. 신호·셀·트래픽·GPS는 있지만 지하 측위 보강과 능동 측정이 아직 없다.</li>
-      <li><b>v1.1</b> (73개 항목) — 61개에 12개가 더해졌다. 지하 측위 보강(기압·위치 출처·역 태그·Wi-Fi 지문)과 능동 측정 프로브(지연 시간·다운로드)가 들어왔다.</li>
-      <li><b>v1.2</b> (74개 항목) — 능동 프로브가 30초 단위 버스트(2MB/30초)에서 지속 부하로 바뀌었다(다운·업 각각 초당 0.06MB = 0.48 Mbps). 업로드는 실제로 고르게 나가 송신 속도가 96%의 순간에 0.4 Mbps 이상으로 찍힌다. 다운로드는 앱이 천천히 읽어도 OS 수신 버퍼가 먼저 몰아 받아, 망에서는 여전히 버스트로 오간다 — 그래서 probe_dl_mbps는 버퍼에서 읽은 속도라 망 상태와 무관하게 목표치 근처에 머문다(분석에 쓰지 않는다).</li>
-      <li><b>v1.3</b> (79개 항목) — 속도 측정(Speed Test)이 들어왔다. 정해진 간격(30초~2분)마다 3초 동안 페이싱 없이 다운로드해 &#x27;그 순간 그 셀에서 받을 수 있는 최대 속도&#x27;를 잰다(첫 0.5초는 TCP 느린 시작이라 뺀다). 측정 직전(speedtest_start)과 직후(speedtest)에 행이 하나씩 더 남아, 같은 몇 초의 RSRP·SINR과 속도를 짝지을 수 있다. 셀이 바뀔 때마다 새 셀에서도 바로 잰다(speedtest_reason = handover, 직전 측정 10초 안이면 건너뜀).</li>
-      <li><b>v1.4</b> (80개 항목) — 셀 정보를 1초마다 새로 받아 둔다(행은 그대로 정기 간격). 정기 행은 1초 안쪽의 셀 정보를 쓰고 — v1.3까지는 직전 tick에 요청한 결과라 늘 약 5초 묵어 있었다 — 핸드오버 행의 직전 이웃 목록도 1초 안쪽 것이 된다. 그 목록의 나이를 prev_neighbors_age_ms로 남긴다. 직전 목록에 없던 셀로 옮겨간 핸드오버(v1.3까지 32%)를 줄이려는 변경이다.</li>
-    </ul>
+    <div class="step"><div class="card">
+      <div class="when">11/23 ~ 12/02</div>
+      <h3>3차 · 이웃 값 보정 후 다시</h3>
+      <p class="what">폰이 이웃 셀을 낮게 보고하는 문제를 보정하고 같은 실험을 다시 돌림. 12/01 피드백("핸드오버 뒤 신호가 왜 떨어지나")도 분석.</p>
+      <p class="res"><b>AI가 핸드오버 −35%, 핑퐁 −98%를 줄이면서 신호 기준을 처음으로 모두 통과.</b> 다만 잘 맞춘 간단한 규칙과 큰 차이는 없었고, 예측은 거의 도움이 안 됨.</p>
+      <div class="row">
+        <a class="go" href="research_v3_results.html">3차 결과 보기 →</a>
+        <details><summary>옛 기록 2개</summary><ul>
+          <li><a href="research_v3_architecture.html">3차 설계</a> — 무엇을 왜 바꿨나, 실험 구성 (11/23)</li>
+          <li><a href="research_v3_analysis.html">3차 분석</a> — 핸드오버 뒤 신호가 떨어져 보이는 이유, AI 판단 장면 (12/01~02)</li>
+        </ul></details>
+      </div>
+    </div></div>
+
+    <div class="step"><div class="card">
+      <div class="when">11/05 ~ 11/16</div>
+      <h3>2차 · 예측 → 판단, 3단계로 나눠 설계</h3>
+      <p class="what">"핑퐁이 날까" 예측과 "10초 뒤 신호" 예측을 판단 AI에 붙여 72가지 조합을 모두 시험.</p>
+      <p class="res"><b>핑퐁은 90% 넘게 줄었지만, 신호 기준을 모두 통과한 조합은 0개.</b> 원인을 찾다가 폰이 이웃 셀 값을 낮게 보고한다는 걸 발견.</p>
+      <div class="row">
+        <a class="go" href="research_v2_results.html">2차 결과 보기 →</a>
+        <details><summary>옛 기록 1개</summary><ul>
+          <li><a href="research_architecture.html">2차 설계도</a> — 단계별 구조, 채점 방식, 성공 기준 (11/05)</li>
+        </ul></details>
+      </div>
+    </div></div>
+
+    <div class="step"><div class="card">
+      <div class="when">10/28 ~ 11/04</div>
+      <h3>1차 · 여러 모델 첫 비교</h3>
+      <p class="what">예측 모델 5종과 판단 AI 여러 종류를 처음으로 같은 조건에서 비교.</p>
+      <p class="res"><b>가능성은 확인했지만, 평가 방식에 문제가 있어 숫자는 2차부터 다시 냄.</b> 이 단계 숫자는 인용하지 않음.</p>
+      <div class="row">
+        <a class="go" href="research_progress.html">1차 쉬운 설명 보기 →</a>
+        <details><summary>옛 기록 4개</summary><ul>
+          <li><a href="model_research.html">모델 비교</a> — 예측 모델 5종, Q-learning (10/28)</li>
+          <li><a href="policy_research.html">판단 AI 심화</a> — 채점 방식·규칙 345개 시험 (11/01)</li>
+          <li><a href="all_model_policy.html">모델 조합 비교</a> — 예측 모델 × 판단 AI 조합 (11/02)</li>
+          <li><a href="research_stages.html">연구 단계 점검</a> — 질문 → 비교 → 원인 → 새 데이터 (11/02)</li>
+        </ul></details>
+      </div>
+    </div></div>
+
+    <div class="step"><div class="card">
+      <div class="when">5월 ~ 12월</div>
+      <h3>측정 · 앱으로 직접 기록</h3>
+      <p class="what">직접 만든 안드로이드 앱으로 차량·지하철·KTX·도보 이동 중 신호, 접속 셀, 핸드오버를 기록. 앱은 v1.0 → v1.7까지 고침.</p>
+      <p class="res"><b>핸드오버는 폰이 아니라 기지국이 정함.</b> 폰은 주변 셀 세기를 보고만 하고, 그래서 AI는 "망이 옮기려 할 때 따를지 미룰지"를 판단하는 구조.</p>
+      <div class="row"><a class="go" href="#data">측정 데이터 보기 ↓</a></div>
+    </div></div>
   </div>
+</section>
+
+<!-- ───────── 측정 데이터 ───────── -->
+<section id="data">
+  <p class="eyebrow">측정 데이터</p>
+  <h2>무엇을 어떻게 쟀나</h2>
+  <p class="sub">지도와 그래프로 보는 측정 리포트는 10/15까지 측정한 28세션 기준입니다. 12월 새 측정 16세션은 <a href="research_v4.html#p0">4차 페이지</a>에 정리했습니다.</p>
+  <div class="tiles">
+    <a class="tile" href="report_all.html"><b>측정 리포트 · 전체</b><span>지도, 신호, 핸드오버, 속도 · 이동수단끼리 비교</span></a>
+    <a class="tile" href="report_car.html"><b>측정 리포트 · 차량</b><span>차량 세션만</span></a>
+    <a class="tile" href="report_subway.html"><b>측정 리포트 · 지하철</b><span>지하철 세션만 · 역 위치로 보정한 좌표</span></a>
+    <a class="tile" href="report_walking.html"><b>측정 리포트 · 도보</b><span>도보 세션만</span></a>
+    <a class="tile" href="measurement.html"><b>세션 목록 · CSV · 앱 버전</b><span>원본 파일, 결과 표, 앱 버전별 기록 항목</span></a>
+    <a class="tile" href="handover_basics.html"><b>참고 · 핸드오버는 누가 정하나</b><span>기지국이 정하는 규칙(A1~A5)과 우리 측정</span></a>
+  </div>
+  <details style="margin-top:14px"><summary>옛 기록 1개</summary><ul>
+    <li><a href="figures.html">핸드오버는 왜 일어나는가</a> — 첫 가설 확인, 8월까지 20세션 (8월)</li>
+  </ul></details>
+</section>
+
+<!-- ───────── 용어 ───────── -->
+<section id="words">
+  <p class="eyebrow">용어</p>
+  <h2>이 사이트에서 쓰는 말</h2>
+  <dl style="margin-top:20px">
+    <dt>핸드오버</dt><dd>휴대폰이 붙어 있는 셀(기지국의 통신 구역)을 바꾸는 것. 기지국이 정함</dd>
+    <dt>핑퐁</dt><dd>A → B로 옮겼다가 30초 안에 다시 A로 돌아오는 핸드오버</dd>
+    <dt>불필요한 핸드오버</dt><dd>안 해도 됐던 핸드오버. 핑퐁, 10초 안에 또 옮김, 옮겨도 신호가 3 dB도 안 좋아짐</dd>
+    <dt>신호 손해</dt><dd>AI가 고른 셀이 실제 망이 고른 셀보다 평균 몇 dB 약했나. 0이면 망과 같음</dd>
+    <dt>버티다 끊겨서 옮김</dt><dd>AI가 안 옮기고 버티다가 원래 셀이 사라져서 어쩔 수 없이 옮긴 것</dd>
+    <dt>채점 방식</dt><dd>AI가 학습할 때 무엇을 하면 점수를 잃는지 정한 규칙</dd>
+    <dt>다시 틀어 보기</dt><dd>측정 기록을 시간 순서대로 재생하면서 "이때 AI가 판단했다면?"을 계산하는 시험 방식. 실제 망을 바꾸는 실험은 아님</dd>
+    <dt>RSRP · dBm</dt><dd>셀 신호 세기. −80이 −100보다 셈. 3 dB 차이 ≈ 세기 2배</dd>
+  </dl>
+</section>
+
+<footer>
+  핸드오버 AI 연구 · NetworkTrackerApp · 코드 <a href="https://github.com/JosephHsm/NetworkTrackerApp">github.com/JosephHsm/NetworkTrackerApp</a> · 연구 코드는 <code>analysis/</code>, 측정 원본은 <code>trackingcsv/</code>
+</footer>
+
 </div>
 </body>
 </html>

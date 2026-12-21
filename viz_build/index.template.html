@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>이동 네트워크 측정 결과</title>
+<title>측정 데이터 · 세션 목록 · CSV · 앱 버전</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
@@ -59,9 +59,10 @@ code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--sur
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">NetworkTrackerApp · 결과 모아보기</div>
-  <h1>이동 중 휴대폰은 어느 셀에 붙고, 무엇이 속도를 정하는가</h1>
-  <p class="dek">안드로이드 앱으로 차량·지하철·도보 이동 중 LTE/5G 신호, 접속 셀, 핸드오버, 지연 시간, 다운로드 속도를 5초마다 기록하고 분석한 결과다.
+  <a href="index.html" style="display:inline-block;font-size:14px;font-weight:600;text-decoration:none;margin-bottom:18px">← 첫 화면 (핸드오버 AI 연구 한눈에 보기)</a>
+  <div class="eyebrow">NetworkTrackerApp · 측정 데이터</div>
+  <h1>측정 데이터: 세션 목록 · 결과 표 · 앱 버전</h1>
+  <p class="dek">안드로이드 앱으로 차량·지하철·도보 이동 중 LTE/5G 신호, 접속 셀, 핸드오버, 지연 시간, 다운로드 속도를 5초마다 기록하고 분석한 결과다. 이 페이지와 측정 리포트는 10/15까지의 세션 기준이고, 12월 새 측정 16세션은 <a href="research_v4.html#p0">4차 연구 페이지</a>에 있다.
     아래 리포트는 모두 같은 데이터로 만들었고, 그래프 위에 마우스를 올리면 값이 바로 나온다. 마지막 갱신 {{UPDATED}}.</p>
 
   <div class="stats">
@@ -80,36 +81,6 @@ code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--sur
       <a class="tile" href="report_subway.html" style="--c:var(--s2)"><b>지하철</b><span>{{N_SUBWAY}}개 세션 · 역 위치로 보정한 좌표</span></a>
       <a class="tile" href="report_walking.html" style="--c:var(--s3)"><b>도보</b><span>{{N_WALKING}}개 세션</span></a>
       <a class="tile" href="handover_basics.html" style="--c:var(--e3)"><b>부록 · 핸드오버 기준</b><span>3GPP A1~A5 이벤트와 우리 측정 대조</span></a>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>연구</h2>
-    <p>측정 데이터로 핸드오버·핑퐁을 줄이는 AI 모델 연구. 11/23부터 3차로 진행 중.</p>
-    <h2 style="font-size:15px;margin-top:14px;color:var(--ink-2)">4차 연구 (12/19 ~, 지금 진행 중)</h2>
-    <p>새 측정(앱 v1.6, 1초 이하 기록) 데이터와 12/19 교수님 피드백 반영. 기존 데이터와 함께 학습하고 새 데이터로 평가.</p>
-    <div class="grid">
-      <a class="tile" href="research_v4.html" style="--c:var(--s2)"><b>4차 연구 · 피드백 반영과 진행 기록</b><span>새 측정 12세션 · 12/19 피드백 8개와 진행 순서 · 한 셀에 머문 시간 분포 · 케이스 ② 먼저 옮긴 이유 · 부정적 핸드오버 보상에서 손해가 커진 이유 · 다음 학습 설계 (12/19~)</span></a>
-    </div>
-    <h2 style="font-size:15px;margin-top:22px;color:var(--ink-2)">3차 연구 (11/23 ~ 12/02)</h2>
-    <p>이웃 셀 값이 약 3 dB 낮게 찍히는 문제를 찾아 보정한 뒤 다시 설계·실행. 코드는 <code>analysis/research_v3/</code>.</p>
-    <div class="grid">
-      <a class="tile" href="research_v3_architecture.html" style="--c:var(--s2)"><b>3차 연구 구조도</b><span>2차의 문제점 · 시뮬레이션 원리 · 이웃 값 3 dB 문제와 근거 · 1~3단계 모델 구조 · 보상 설계 · 실험 표 · 성공 기준 (11/23)</span></a>
-      <a class="tile" href="research_v3_results.html" style="--c:var(--s1)"><b>3차 연구 결과 보고서</b><span>한 장 요약 · 보정 점검 · 1단계 · 2단계(핸드오버 경우 나눠 비교) · 비교 규칙 · 주 실험 · 핑퐁 98% 이유 · 판단 장면 · 모든 조합 · 보조 실험 (11/23)</span></a>
-      <a class="tile" href="research_v3_analysis.html" style="--c:var(--e3)"><b>3차 연구 분석</b><span>교수님 피드백(12/01) 반영 · 핸드오버 뒤 RSRP가 떨어져 보이는 이유 · 앱 값 vs 모뎀 값 · 기지국 히스테리시스 · 모델 판단 장면 · 조합별로 줄인 핸드오버 분석 · 공개 데이터(방글라데시·미국) 교차검증 · 남은 이슈 · 1초 기록 새 측정 확인 (12/02)</span></a>
-    </div>
-    <h2 style="font-size:15px;margin-top:22px;color:var(--ink-2)">2차 연구 (11/05 ~ 11/16)</h2>
-    <div class="grid">
-      <a class="tile" href="research_architecture.html" style="--c:var(--e3)"><b>연구 구조도 (2차 설계)</b><span>0~3단계 아키텍처 · 목표·원리·입출력 · 비교 모델 · 보상·손실 설계 · SINR · 조합 · 결과 표시 · 성공 기준 (11/05)</span></a>
-    </div>
-    <h2 style="font-size:15px;margin-top:22px;color:var(--ink-2)">과거 연구 · 1차 시도 (10/28 ~ 11/04, 보관)</h2>
-    <p>1차 시도 결과. 2차 결과와 섞지 않고 비교 기록으로 둔다. 코드는 <code>analysis/research_v1/</code>.</p>
-    <div class="grid">
-      <a class="tile" href="model_research.html" style="--c:var(--ink-3)"><b>핸드오버 AI 모델 연구</b><span>XGBoost · RNN/LSTM/GRU · Q-learning 비교 (10/28)</span></a>
-      <a class="tile" href="policy_research.html" style="--c:var(--ink-3)"><b>핸드오버 정책 심화 연구</b><span>보상·규칙 345개 검증 · DQN/PPO/CQL · 5분할·3시드 평가 (11/01)</span></a>
-      <a class="tile" href="all_model_policy.html" style="--c:var(--ink-3)"><b>전체 모델·정책 결합 비교</b><span>DQN+XGBoost/RNN/LSTM/GRU · Q/DQN/PPO/CQL · 공통 설정과 모델별 튜닝 분리</span></a>
-      <a class="tile" href="research_progress.html" style="--c:var(--ink-3)"><b>연구 진행 · 쉽게 읽는 설명</b><span>1차 시도의 목적 · 실험 · 결과의 의미 · 한계</span></a>
-      <a class="tile" href="research_stages.html" style="--c:var(--ink-3)"><b>AI 연구 4단계 진행 점검</b><span>질문·가설 → 비교 설계 → 원인 분석 → 새 데이터 검증 (1차 시도 기준)</span></a>
     </div>
   </div>
 
