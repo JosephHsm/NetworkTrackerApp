@@ -159,6 +159,13 @@ def why(p, a, b):
 
 
 @miss
+def why2(p, a, b):
+    """why와 같은 비교를 감소율(%p)과 신호(dB)로 나눠 두 줄로"""
+    v = S[f"main|{p}|{a}"]["vsA"] if b == "A" and a == "Sac" else WHY[f"{p}|{a}|{b}"]
+    return f"감소율 {iv(v['un_red'])}<br>신호 {iv(v['sig'], 2, 1)}"
+
+
+@miss
 def hz(c, a, k="vs20"):
     return iv(HZ[c][a][k])
 
@@ -186,8 +193,8 @@ def fig_data():
                     m={p: [pt(f"main|{p}|A"), pt(f"main|{p}|Sac")] for p in ("dqn", "ppo", "sac")})
     R = S.get("ranges", {})
     d["ranges"] = {c: {a: [round(100 * x, 2) for x in v[a]["score"]] for a in ("all", "car", "subway", "ktx")} for c, v in R.items()}
-    d["abl"] = {p: {n: (lambda o: o and [round(o["all"]["un_red"][0] * 100, 1), round(o["all"]["sig"][0], 3), round(o["all"]["un_red"][0] + .2 * o["all"]["sig"][0], 4)])(S.get(k.format(p=p)))
-                    for n, k in (("예측 없음", "main|{p}|A"), ("고정 벌점", "ablate|{p}|Kac"), ("예측 벌점", "main|{p}|Sac"), ("정답 벌점", "ablate|{p}|Zac"))} for p in ("dqn", "ppo", "sac")}
+    d["abl"] = {p: {n: (lambda o: o and [round(o["all"]["un_red"][0] * 100, 2), round(o["all"]["sig"][0], 3), round(o["all"]["un_red"][0] + .2 * o["all"]["sig"][0], 4)])(S.get(k.format(p=p)))
+                    for n, k in (("예측 없음", "main|{p}|A"), ("고정 벌점", "ablate|{p}|Kac"), ("불필요 확률 벌점", "main|{p}|Sac"), ("정답 벌점", "ablate|{p}|Zac"))} for p in ("dqn", "ppo", "sac")}
     d["front"] = {**{p: [[w, *(pt(f"reward|{p}|goal{w:g}") or (None, None))] if w != .17 else [w, *(pt(f"main|{p}|A") or (None, None))] for w in (.05, .1, .17, .3, .5, 1.0)] for p in ("dqn", "ppo", "sac")},
                   "rule": [[w, *(pt(f"base|rule|thr_one@{w}" if w != .17 else "base|rule|thr_one") or (None, None))] for w in (.05, .1, .17, .3, .5, 1.0)]}
     d["lite"] = {p: [[h, (COST.get("nets", {}).get(str(h)) or {}).get("params"), round(score_(f"lite|{p}|h{h}" if h != 64 else f"main|{p}|A"), 4)] for h in (4, 8, 16, 32, 64, 128) if (f"lite|{p}|h{h}" if h != 64 else f"main|{p}|A") in S] for p in ("dqn", "ppo", "sac")}
@@ -212,8 +219,8 @@ NAMES = {"A": "예측 없음", "M": "최근 평균 신호 차이 (예측 아님)
 for _p, _n in (("B", "신호 예측 입력"), ("T", "불필요 확률 입력"), ("S", "불필요 확률을 벌점으로")):
     for _h, _t in (("10", "10초"), ("20", "20초"), ("30", "30초"), ("dw", "수단별 ①"), ("ac", "수단별 ②")):
         NAMES[_p + _h] = f"{_n} ({_t})"
-RN = {"a3": "3 dB 세면 바로 옮김", "a3_ban": "3 dB + 방금 떠난 셀로는 안 돌아감", "stay": "끊길 때까지 안 옮김", "thr_one": "단순 규칙 (비교 기준)", "thr_act": "단순 규칙, 수단마다 값 따로", "avg_one": "최근 평균 신호 차이 규칙", "pred10": "예측만 보고 옮김 (10초)",
-      "pred20": "예측만 보고 옮김 (20초)", "pred30": "예측만 보고 옮김 (30초)", "predac": "예측만 보고 옮김 (수단별 ②)"}
+RN = {"a3": "3 dB 세면 바로 옮김", "a3_ban": "3 dB + 방금 떠난 셀로는 안 돌아감", "stay": "끊길 때까지 안 옮김", "thr_one": "단순 규칙 (비교 기준)", "thr_act": "단순 규칙, 수단마다 값 따로", "avg_one": "최근 평균 신호 차이 규칙", "pred10": "불필요 확률 예측만으로 정함 (10초)",
+      "pred20": "불필요 확률 예측만으로 정함 (20초)", "pred30": "불필요 확률 예측만으로 정함 (30초)", "predac": "불필요 확률 예측만으로 정함 (수단별 ②)"}
 RW = {"goal0.05": "신호 비중 0.05", "goal0.1": "신호 비중 0.1", "goal0.3": "신호 비중 0.3", "goal0.5": "신호 비중 0.5", "goal1": "신호 비중 1.0", "ho1": "핸드오버 횟수·핑퐁 벌점 (3차 방식)", "neg1": "불필요한 핸드오버만 벌점", "old1": "4차 방식 (예전 정의 + 신호 1.0)", "signal1": "신호만 벌점"}
 
 
@@ -232,8 +239,8 @@ def full_table():
     for p in ("dqn", "ppo", "sac"):
         for c in ["A", "M", "C", "B10", "B20", "B30", "Bdw", "Bac", "Ddw", "T10", "T20", "T30", "Tdw", "Tac", "CTac", "MDdw", "MTdw", "MTac", "MCTac", "S10", "S20", "S30", "Sdw", "Sac"]:
             add(f"본 실험 · {POL[p]}", NAMES[c], f"main|{p}|{c}")
-        add(f"원인 가르기 · {POL[p]}", "고정 벌점", f"ablate|{p}|Kac")
-        add(f"원인 가르기 · {POL[p]}", "정답을 벌점으로", f"ablate|{p}|Zac")
+        add(f"벌점 방식의 원인 비교 · {POL[p]}", "고정 벌점", f"ablate|{p}|Kac")
+        add(f"벌점 방식의 원인 비교 · {POL[p]}", "정답을 벌점으로", f"ablate|{p}|Zac")
         for c, t in (("OS10", "신호 정답 입력 (10초)"), ("OS30", "신호 정답 입력 (30초)"), ("OT10", "불필요 여부 정답 입력 (10초)"), ("OT30", "불필요 여부 정답 입력 (30초)")):
             add(f"정답 입력 · {POL[p]}", t, f"oracle|{p}|{c}")
         for c, t in RW.items():
