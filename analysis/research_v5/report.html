@@ -639,7 +639,7 @@ chart('#f1',w=>w<520?390:430,(w,H)=>{
  for(const p of['dqn','ppo','sac']){o+=dot(q.m[p][0],C[p],0,'기본 '+N[p])+dot(q.m[p][1],C[p],1,'바로 벌점 '+N[p])}
  o+=dot(q.rule,C.rule,1,'단순 규칙')+dot(q.pred,C.rule,1,'불필요 확률 예측만으로 정하는 규칙 (10초)');
  const lb=(p,t,dx,dy,an='start')=>p?tx(x(p[0])+dx,y(p[1])+dy,t,`class="k" text-anchor="${an}"`):'';
- [[q.m.dqn[0],'기본 DQN',-12,18,'end'],[q.m.ppo[0],'기본 PPO',8,-12],[q.m.sac[0],'기본 SAC',0,24,'middle'],[q.m.dqn[1],'바로 벌점 DQN',-12,-6,'end'],[q.m.ppo[1],'바로 벌점 PPO',12,6],[q.m.sac[1],'바로 벌점 SAC',-4,24,'middle'],[q.rule,'단순 규칙',-12,8,'end'],[q.pred,'예측만 쓰는 규칙',-4,-14]].forEach(a=>o+=lb(...a));
+ [[q.m.dqn[0],'기본 DQN',-12,18,'end'],[q.m.ppo[0],'기본 PPO',8,-12],[q.m.sac[0],'기본 SAC',0,24,'middle'],[q.m.dqn[1],'바로 벌점 DQN',-12,-6,'end'],[q.m.ppo[1],'바로 벌점 PPO',12,6],[q.m.sac[1],'바로 벌점 SAC',2,24,'end'],[q.rule,'단순 규칙',-12,8,'end'],[q.pred,'예측만 쓰는 규칙',-4,-14]].forEach(a=>o+=lb(...a));
  return`<defs>${['dqn','ppo','sac'].map(p=>`<marker id="ar-${p}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="${C[p]}"/></marker>`).join('')}</defs>`+o});
 
 /* 점수 차이 그림: 줄마다 점과 95% 구간 */
