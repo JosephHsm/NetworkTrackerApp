@@ -80,7 +80,7 @@ svg .num { font-family: var(--f-num); }
   <div class="qa"><p class="q">한 셀에 보통 얼마나 머무나?</p><p class="a">짧은 핑퐁을 빼면 <b>약 10초</b>. 차량 16초, 지하철 12초, KTX 9초.</p></div>
   <div class="qa"><p class="q">케이스 ②에서 모델은 왜 먼저 옮겼나?</p><p class="a">신호 차이 때문이 아니라 <b>"빨리 달리는 중 + 셀 정보가 오래됨"</b>이라서.</p></div>
   <div class="qa"><p class="q">불필요한 핸드오버만 벌점 줬더니 왜 신호가 더 나빠졌나?</p><p class="a">버티다 끊겨서 옮기는 건 벌점이 없어서, 모델이 <b>끝까지 버티는 법</b>을 배웠기 때문.</p></div>
-  <div class="qa"><p class="q">신호와 불필요한 핸드오버를 같이 채점하면?</p><p class="a">핸드오버는 기존과 비슷하게 줄이면서 <b>신호 손해는 4분의 1</b> (0.60 → 0.14 dB).</p></div>
+  <div class="qa"><p class="q">신호와 불필요한 핸드오버를 같이 채점하면?</p><p class="a">핸드오버는 기존과 비슷하게 줄이면서 <b>신호가 나빠지는 폭은 4분의 1</b> (−0.60 → −0.14 dB).</p></div>
   <div class="qa"><p class="q">0.3초마다 보면 더 정확해지나?</p><p class="a">아니요. 0.3초마다 요청해도 폰이 <b>2초에 한 번만</b> 새 값을 줌.</p></div>
   <div class="qa"><p class="q">예측 모델은 왜 도움이 안 됐나?</p><p class="a">예측이 <b>"지금 값 그대로"보다 별로 낫지 않았고</b>, 쓰는 방식도 약했음. 고치는 중.</p></div>
 </div>
@@ -222,82 +222,82 @@ svg .num { font-family: var(--f-num); }
     <li>신호 벌점은 손해가 평균 1 dB를 넘어야 붙는 방식이라 그 안쪽 손해는 공짜였음.</li>
     <li>시험 5번 중 신호가 더 나빠진 횟수: 모델 A 5번, B 4번, C 5번. 손해가 늘어난 만큼 "버티다 끊김"도 늘었음(상관 0.91).</li>
   </ul>
-  <p style="margin:10px 0 0">→ 모델은 받은 채점표대로 움직였고, 채점표가 원래 목표와 어긋나 있었음. 그래서 피드백 3번에서는 <b>끊겨서 옮기는 것에도 벌점, 신호 손해는 처음부터 점수에 직접</b> 넣음.</p>
+  <p style="margin:10px 0 0">→ 모델은 받은 채점표대로 움직였고, 채점표가 원래 목표와 어긋나 있었음. 그래서 피드백 3번에서는 <b>끊겨서 옮기는 것에도 벌점, 신호가 약해진 만큼은 처음부터 점수에 직접</b> 넣음.</p>
   <details><summary>숫자 보기</summary>
     <table>
-      <tr><th>모델</th><th>채점</th><th class="n">스스로</th><th class="n">끊겨서</th><th class="n">불필요한 HO 감소</th><th class="n">신호 손해</th></tr>
-      <tr><td>A (DQN)</td><td>기존</td><td class="n">161</td><td class="n">93</td><td class="n">75%</td><td class="n">0.47 dB</td></tr>
-      <tr class="hl"><td></td><td>불필요한 것만</td><td class="n">99</td><td class="n">130</td><td class="n">80%</td><td class="n">0.87 dB</td></tr>
-      <tr><td>C (SAC)</td><td>기존</td><td class="n">160</td><td class="n">94</td><td class="n">77%</td><td class="n">0.42 dB</td></tr>
-      <tr class="hl"><td></td><td>불필요한 것만</td><td class="n">75</td><td class="n">140</td><td class="n">86%</td><td class="n">1.02 dB</td></tr>
-      <tr><td>B (PPO)</td><td>기존</td><td class="n">87</td><td class="n">132</td><td class="n">86%</td><td class="n">0.85 dB</td></tr>
-      <tr class="hl"><td></td><td>불필요한 것만</td><td class="n">73</td><td class="n">141</td><td class="n">86%</td><td class="n">0.99 dB</td></tr>
+      <tr><th>모델</th><th>채점</th><th class="n">스스로</th><th class="n">끊겨서</th><th class="n">불필요한 HO 감소</th><th class="n">평균 신호 품질 변화</th></tr>
+      <tr><td>A (DQN)</td><td>기존</td><td class="n">161</td><td class="n">93</td><td class="n">75%</td><td class="n">−0.47 dB</td></tr>
+      <tr class="hl"><td></td><td>불필요한 것만</td><td class="n">99</td><td class="n">130</td><td class="n">80%</td><td class="n">−0.87 dB</td></tr>
+      <tr><td>C (SAC)</td><td>기존</td><td class="n">160</td><td class="n">94</td><td class="n">77%</td><td class="n">−0.42 dB</td></tr>
+      <tr class="hl"><td></td><td>불필요한 것만</td><td class="n">75</td><td class="n">140</td><td class="n">86%</td><td class="n">−1.02 dB</td></tr>
+      <tr><td>B (PPO)</td><td>기존</td><td class="n">87</td><td class="n">132</td><td class="n">86%</td><td class="n">−0.85 dB</td></tr>
+      <tr class="hl"><td></td><td>불필요한 것만</td><td class="n">73</td><td class="n">141</td><td class="n">86%</td><td class="n">−0.99 dB</td></tr>
     </table>
     <p class="cap" style="margin-top:6px">3차 분석 그림 17의 실험(기존 5초 데이터)을 다시 뜯어본 것. 코드 <code>analysis/research_v3/diag_reward_why.py</code></p>
   </details>
-  <div class="again"><b>다시 확인:</b> 새 데이터로 학습했을 때도 같은지 → 5번 항목에서 <b>같은 현상이 다시 나옴</b> (불필요한 것만 채점 시 끊겨서 옮김 43~52%, 신호 손해 0.82~1.03 dB로 가장 큼). 원인을 새 모델로 다시 뜯어보는 건 7번 항목에서 진행 중.</div>
+  <div class="again"><b>다시 확인:</b> 새 데이터로 학습했을 때도 같은지 → 5번 항목에서 <b>같은 현상이 다시 나옴</b> (불필요한 것만 채점 시 끊겨서 옮김 43~52%, 평균 신호 품질 변화 −0.82 ~ −1.03 dB로 가장 나쁨). 원인을 새 모델로 다시 뜯어보는 건 7번 항목에서 진행 중.</div>
 </div>
 
 <!-- 5 -->
 <h2 class="part" id="p5">5. 새 데이터로 다시 학습 (피드백 3·4)</h2>
-<p class="one">신호와 불필요한 핸드오버를 같이 채점하니, 핸드오버는 기존과 비슷하게 줄이면서 신호 손해는 4분의 1로 줄었음.</p>
+<p class="one">신호와 불필요한 핸드오버를 같이 채점하니, 핸드오버는 기존과 비슷하게 줄이면서 평균 신호 품질 변화는 −0.60 → −0.14 dB로 나아졌음.</p>
 <div class="card">
   <p class="cap">학습 = 기존 5초 데이터 전부 + 새 데이터 일부, 시험 = 학습에 안 쓴 날의 새 데이터(16세션, 11시간). 판단은 1초마다. 날짜를 바꿔 가며 5번 시험한 합계</p>
-  <h2>그림 4. 채점 방식별: 불필요한 핸드오버를 얼마나 줄였고, 신호를 얼마나 잃었나</h2>
-  <p class="cap"><b>왼쪽 위로 갈수록 좋음</b> (불필요한 핸드오버는 많이 줄이고 신호 손해는 적게). 점 하나 = 모델 하나 × 채점 방식 하나</p>
+  <h2>그림 4. 채점 방식별: 불필요한 핸드오버를 얼마나 줄였고, 신호 품질은 어떻게 변했나</h2>
+  <p class="cap"><b>오른쪽 위로 갈수록 좋음</b> (불필요한 핸드오버는 많이 줄이고, 신호 품질은 망과 같거나 더 좋게). 점 하나 = 모델 하나 × 채점 방식 하나</p>
   <div class="legend">
     <span><i class="sw" style="background:#8a93a3"></i>기존 채점</span><span><i class="sw" style="background:var(--bad)"></i>불필요한 것만</span>
     <span><i class="sw" style="background:var(--good)"></i>같이 채점 (신호 비중 약·중·강, 중이 큰 점)</span><span><i class="sw" style="background:var(--ok)"></i>신호만</span>
   </div>
   <svg id="f4" viewBox="0 0 860 380"></svg>
   <table style="margin-top:10px">
-    <tr><th>모델 A (DQN)</th><th class="n">핸드오버 감소</th><th class="n">불필요한 HO 감소</th><th class="n">신호 손해</th><th class="n">끊겨서 옮김</th></tr>
-    <tr><td>기존 채점</td><td class="n">24%</td><td class="n">38%</td><td class="n">0.60 dB</td><td class="n">23%</td></tr>
-    <tr><td>불필요한 것만</td><td class="n">33%</td><td class="n">55%</td><td class="n">0.82 dB</td><td class="n">43%</td></tr>
-    <tr class="hl"><td>같이 채점 (중)</td><td class="n">22%</td><td class="n">38%</td><td class="n">0.14 dB</td><td class="n">18%</td></tr>
-    <tr><td>같이 채점 (강)</td><td class="n">21%</td><td class="n">36%</td><td class="n">0.02 dB</td><td class="n">12%</td></tr>
-    <tr><td>신호만</td><td class="n">−28%</td><td class="n">−45%</td><td class="n">−0.44 dB</td><td class="n">8%</td></tr>
+    <tr><th>모델 A (DQN)</th><th class="n">핸드오버 감소</th><th class="n">불필요한 HO 감소</th><th class="n">평균 신호 품질 변화</th><th class="n">끊겨서 옮김</th></tr>
+    <tr><td>기존 채점</td><td class="n">24%</td><td class="n">38%</td><td class="n">−0.60 dB</td><td class="n">23%</td></tr>
+    <tr><td>불필요한 것만</td><td class="n">33%</td><td class="n">55%</td><td class="n">−0.82 dB</td><td class="n">43%</td></tr>
+    <tr class="hl"><td>같이 채점 (중)</td><td class="n">22%</td><td class="n">38%</td><td class="n">−0.14 dB</td><td class="n">18%</td></tr>
+    <tr><td>같이 채점 (강)</td><td class="n">21%</td><td class="n">36%</td><td class="n">−0.02 dB</td><td class="n">12%</td></tr>
+    <tr><td>신호만</td><td class="n">−28%</td><td class="n">−45%</td><td class="n">+0.44 dB</td><td class="n">8%</td></tr>
   </table>
   <ul class="note">
-    <li>같이 채점(중)은 기존 채점과 불필요한 HO 감소가 같으면서(38%) 신호 손해는 0.60 → 0.14 dB. 모델 B·C도 같은 경향.</li>
+    <li>같이 채점(중)은 기존 채점과 불필요한 HO 감소가 같으면서(38%) 평균 신호 품질 변화는 −0.60 → −0.14 dB. 모델 B·C도 같은 경향.</li>
     <li>신호 비중을 키울수록 신호는 좋아지고 핸드오버는 덜 줄어듦. 모델 B는 비중 "강"에서 신호만 채점한 것과 똑같이 움직였음(핸드오버를 오히려 늘림).</li>
     <li>신호만 채점하면 망보다 신호는 좋지만 핸드오버가 28~33% 늘어남.</li>
-    <li>"불필요한 것만" 채점은 새 데이터에서도 신호 손해가 가장 크고 끊겨서 옮김이 43~52% → 4번 항목 결과가 새 데이터에서도 그대로 나옴.</li>
+    <li>"불필요한 것만" 채점은 새 데이터에서도 신호 품질이 가장 많이 나빠지고 끊겨서 옮김이 43~52% → 4번 항목 결과가 새 데이터에서도 그대로 나옴.</li>
   </ul>
   <h2 style="margin-top:16px">그림 5. 이동수단별 (모델 A)</h2>
   <p class="cap">3차(기존 데이터)보다 전체 감소 폭이 작은 이유: 시험 시간의 절반(5.2시간)이 KTX인데 KTX에서 덜 줄임</p>
   <table>
-    <tr><th>이동수단 (시험 시간)</th><th class="n">기존 채점: 핸드오버 감소</th><th class="n">신호 손해</th><th class="n">같이 채점(중): 핸드오버 감소</th><th class="n">신호 손해</th></tr>
-    <tr><td>차량 (3.0h)</td><td class="n">46%</td><td class="n">0.95 dB</td><td class="n">36%</td><td class="n">0.15 dB</td></tr>
-    <tr><td>KTX (5.2h)</td><td class="n">19%</td><td class="n">0.41 dB</td><td class="n">20%</td><td class="n">0.21 dB</td></tr>
-    <tr><td>지하철 (1.8h)</td><td class="n">17%</td><td class="n">0.38 dB</td><td class="n">17%</td><td class="n">0.04 dB</td></tr>
-    <tr><td>차량+도보 (1.1h)</td><td class="n">47%</td><td class="n">0.86 dB</td><td class="n">21%</td><td class="n">−0.06 dB</td></tr>
+    <tr><th>이동수단 (시험 시간)</th><th class="n">기존 채점: 핸드오버 감소</th><th class="n">평균 신호 품질 변화</th><th class="n">같이 채점(중): 핸드오버 감소</th><th class="n">평균 신호 품질 변화</th></tr>
+    <tr><td>차량 (3.0h)</td><td class="n">46%</td><td class="n">−0.95 dB</td><td class="n">36%</td><td class="n">−0.15 dB</td></tr>
+    <tr><td>KTX (5.2h)</td><td class="n">19%</td><td class="n">−0.41 dB</td><td class="n">20%</td><td class="n">−0.21 dB</td></tr>
+    <tr><td>지하철 (1.8h)</td><td class="n">17%</td><td class="n">−0.38 dB</td><td class="n">17%</td><td class="n">−0.04 dB</td></tr>
+    <tr><td>차량+도보 (1.1h)</td><td class="n">47%</td><td class="n">−0.86 dB</td><td class="n">21%</td><td class="n">+0.06 dB</td></tr>
   </table>
   <ul class="note"><li>KTX는 시속 200 km 넘게 달려서 셀이 빨리 바뀌고, 피할 수 있는 핸드오버가 적은 것으로 보임. KTX를 따로 보는 게 필요함.</li></ul>
   <details><summary>모델 3개 전체 숫자</summary>
     <table>
-      <tr><th>모델</th><th>채점</th><th class="n">핸드오버 감소</th><th class="n">불필요한 HO 감소</th><th class="n">신호 손해</th><th class="n">끊겨서 옮김</th></tr>
-      <tr><td>A (DQN)</td><td>기존</td><td class="n">24%</td><td class="n">38%</td><td class="n">0.60</td><td class="n">23%</td></tr>
-      <tr><td></td><td>불필요한 것만</td><td class="n">33%</td><td class="n">55%</td><td class="n">0.82</td><td class="n">43%</td></tr>
-      <tr><td></td><td>같이 (약)</td><td class="n">27%</td><td class="n">46%</td><td class="n">0.33</td><td class="n">23%</td></tr>
-      <tr><td></td><td>같이 (중)</td><td class="n">22%</td><td class="n">38%</td><td class="n">0.14</td><td class="n">18%</td></tr>
-      <tr><td></td><td>같이 (강)</td><td class="n">21%</td><td class="n">36%</td><td class="n">0.02</td><td class="n">12%</td></tr>
-      <tr><td></td><td>신호만</td><td class="n">−28%</td><td class="n">−45%</td><td class="n">−0.44</td><td class="n">8%</td></tr>
-      <tr><td>B (PPO)</td><td>기존</td><td class="n">37%</td><td class="n">61%</td><td class="n">0.62</td><td class="n">36%</td></tr>
-      <tr><td></td><td>불필요한 것만</td><td class="n">36%</td><td class="n">61%</td><td class="n">0.95</td><td class="n">47%</td></tr>
-      <tr><td></td><td>같이 (약)</td><td class="n">31%</td><td class="n">53%</td><td class="n">0.49</td><td class="n">34%</td></tr>
-      <tr><td></td><td>같이 (중)</td><td class="n">20%</td><td class="n">34%</td><td class="n">0.10</td><td class="n">13%</td></tr>
-      <tr><td></td><td>같이 (강)</td><td class="n">−33%</td><td class="n">−54%</td><td class="n">−0.47</td><td class="n">7%</td></tr>
-      <tr><td></td><td>신호만</td><td class="n">−33%</td><td class="n">−55%</td><td class="n">−0.47</td><td class="n">7%</td></tr>
-      <tr><td>C (SAC)</td><td>기존</td><td class="n">35%</td><td class="n">57%</td><td class="n">0.93</td><td class="n">38%</td></tr>
-      <tr><td></td><td>불필요한 것만</td><td class="n">40%</td><td class="n">66%</td><td class="n">1.03</td><td class="n">52%</td></tr>
-      <tr><td></td><td>같이 (약)</td><td class="n">35%</td><td class="n">57%</td><td class="n">0.71</td><td class="n">34%</td></tr>
-      <tr><td></td><td>같이 (중)</td><td class="n">31%</td><td class="n">53%</td><td class="n">0.30</td><td class="n">25%</td></tr>
-      <tr><td></td><td>같이 (강)</td><td class="n">27%</td><td class="n">46%</td><td class="n">0.11</td><td class="n">16%</td></tr>
-      <tr><td></td><td>신호만</td><td class="n">−27%</td><td class="n">−45%</td><td class="n">−0.44</td><td class="n">7%</td></tr>
+      <tr><th>모델</th><th>채점</th><th class="n">핸드오버 감소</th><th class="n">불필요한 HO 감소</th><th class="n">평균 신호 품질 변화</th><th class="n">끊겨서 옮김</th></tr>
+      <tr><td>A (DQN)</td><td>기존</td><td class="n">24%</td><td class="n">38%</td><td class="n">−0.60</td><td class="n">23%</td></tr>
+      <tr><td></td><td>불필요한 것만</td><td class="n">33%</td><td class="n">55%</td><td class="n">−0.82</td><td class="n">43%</td></tr>
+      <tr><td></td><td>같이 (약)</td><td class="n">27%</td><td class="n">46%</td><td class="n">−0.33</td><td class="n">23%</td></tr>
+      <tr><td></td><td>같이 (중)</td><td class="n">22%</td><td class="n">38%</td><td class="n">−0.14</td><td class="n">18%</td></tr>
+      <tr><td></td><td>같이 (강)</td><td class="n">21%</td><td class="n">36%</td><td class="n">−0.02</td><td class="n">12%</td></tr>
+      <tr><td></td><td>신호만</td><td class="n">−28%</td><td class="n">−45%</td><td class="n">+0.44</td><td class="n">8%</td></tr>
+      <tr><td>B (PPO)</td><td>기존</td><td class="n">37%</td><td class="n">61%</td><td class="n">−0.62</td><td class="n">36%</td></tr>
+      <tr><td></td><td>불필요한 것만</td><td class="n">36%</td><td class="n">61%</td><td class="n">−0.95</td><td class="n">47%</td></tr>
+      <tr><td></td><td>같이 (약)</td><td class="n">31%</td><td class="n">53%</td><td class="n">−0.49</td><td class="n">34%</td></tr>
+      <tr><td></td><td>같이 (중)</td><td class="n">20%</td><td class="n">34%</td><td class="n">−0.10</td><td class="n">13%</td></tr>
+      <tr><td></td><td>같이 (강)</td><td class="n">−33%</td><td class="n">−54%</td><td class="n">+0.47</td><td class="n">7%</td></tr>
+      <tr><td></td><td>신호만</td><td class="n">−33%</td><td class="n">−55%</td><td class="n">+0.47</td><td class="n">7%</td></tr>
+      <tr><td>C (SAC)</td><td>기존</td><td class="n">35%</td><td class="n">57%</td><td class="n">−0.93</td><td class="n">38%</td></tr>
+      <tr><td></td><td>불필요한 것만</td><td class="n">40%</td><td class="n">66%</td><td class="n">−1.03</td><td class="n">52%</td></tr>
+      <tr><td></td><td>같이 (약)</td><td class="n">35%</td><td class="n">57%</td><td class="n">−0.71</td><td class="n">34%</td></tr>
+      <tr><td></td><td>같이 (중)</td><td class="n">31%</td><td class="n">53%</td><td class="n">−0.30</td><td class="n">25%</td></tr>
+      <tr><td></td><td>같이 (강)</td><td class="n">27%</td><td class="n">46%</td><td class="n">−0.11</td><td class="n">16%</td></tr>
+      <tr><td></td><td>신호만</td><td class="n">−27%</td><td class="n">−45%</td><td class="n">+0.44</td><td class="n">7%</td></tr>
     </table>
     <ul class="note">
-      <li>신호 손해 = 시험 내내 (망이 붙은 셀 RSRP − 모델이 고른 셀 RSRP)의 시간 평균, dB. −면 모델 쪽이 더 셈.</li>
+      <li>평균 신호 품질 변화 = 시험 내내 (모델이 고른 셀 RSRP − 망이 붙은 셀 RSRP)의 시간 평균, dB. +면 모델 쪽이 더 셈, −면 약함.</li>
       <li>같이 채점 = 불필요한 핸드오버 벌점 5 + 끊겨서 옮김 벌점 3 + 망보다 약했던 dB·초에 비례한 벌점(비중 약 0.5·중 1·강 2).</li>
       <li>시드 1개라 1~2%p 차이는 흔들릴 수 있음. 좋은 채점 방식이 정해지면 그 조합만 시드를 늘려 다시 돌림.</li>
       <li>코드 <code>analysis/research_v4/</code>, 결과 <code>analysis_output/research_v4/c3/policy/v4.jsonl</code> (12/02 오후 세션 2개 빠진 1차분은 <code>v4_first45.jsonl</code>)</li>
@@ -318,7 +318,7 @@ svg .num { font-family: var(--f-num); }
   </table>
   <ul class="note">
     <li>게다가 예측값을 모델 입력에 칸 몇 개 더 붙인 게 전부였음 → 모델 입장에선 무시해도 손해가 없었음.</li>
-    <li>예측 대상(10초 뒤 한 순간의 신호)이 우리 목표(불필요한 핸드오버, 신호 손해)와 바로 이어지지 않았음.</li>
+    <li>예측 대상(10초 뒤 한 순간의 신호)이 우리 목표(불필요한 핸드오버, 신호 품질)와 바로 이어지지 않았음.</li>
   </ul>
   <h2 style="margin-top:16px">새로 알게 된 것: "세 보이는" 이웃은 대개 금방 약해짐</h2>
   <p style="margin:0">이웃이 지금 셀보다 3 dB 넘게 세 보이는 순간에도, <b>그 뒤 30초 평균으로 보면 이웃이 오히려 약한 경우가 대부분</b>이었음(중간값 −0.7 ~ −3 dB, 세션 두 개 확인). 그 순간 옮기면 80% 넘게 불필요한 핸드오버가 됨. 즉 "지금 세 보인다"만 보고 옮기면 손해 → <b>앞을 내다보는 예측이 할 일이 분명히 있음</b>.</p>
@@ -333,16 +333,16 @@ svg .num { font-family: var(--f-num); }
   <h2 style="margin-top:16px">① 결과: 10·20·30초 뒤 정답을 알려줘도 조금만 좋아짐 (몇 초 뒤든 비슷)</h2>
   <table>
     <tr><th>모델 · 채점</th><th class="n">예측 없이</th><th class="n">10초 뒤 정답</th><th class="n">20초 뒤 정답</th><th class="n">30초 뒤 정답</th></tr>
-    <tr><td>A · 기존</td><td class="n">38% / 0.60</td><td class="n">45% / 0.47</td><td class="n">49% / 0.65</td><td class="n">41% / 0.54</td></tr>
-    <tr class="hl"><td>A · 같이(중)</td><td class="n">38% / 0.14</td><td class="n">44% / 0.09</td><td class="n">46% / 0.21</td><td class="n">38% / 0.16</td></tr>
-    <tr><td>B · 기존</td><td class="n">61% / 0.62</td><td class="n">60% / 0.39</td><td class="n">62% / 0.68</td><td class="n">57% / 0.48</td></tr>
-    <tr><td>B · 같이(중)</td><td class="n">34% / 0.10</td><td class="n">37% / 0.00</td><td class="n">37% / 0.04</td><td class="n">35% / 0.02</td></tr>
-    <tr><td>C · 기존</td><td class="n">57% / 0.93</td><td class="n">57% / 0.89</td><td class="n">61% / 0.90</td><td class="n">49% / 0.72</td></tr>
-    <tr><td>C · 같이(중)</td><td class="n">53% / 0.30</td><td class="n">51% / 0.17</td><td class="n">54% / 0.27</td><td class="n">55% / 0.32</td></tr>
+    <tr><td>A · 기존</td><td class="n">38% / −0.60</td><td class="n">45% / −0.47</td><td class="n">49% / −0.65</td><td class="n">41% / −0.54</td></tr>
+    <tr class="hl"><td>A · 같이(중)</td><td class="n">38% / −0.14</td><td class="n">44% / −0.09</td><td class="n">46% / −0.21</td><td class="n">38% / −0.16</td></tr>
+    <tr><td>B · 기존</td><td class="n">61% / −0.62</td><td class="n">60% / −0.39</td><td class="n">62% / −0.68</td><td class="n">57% / −0.48</td></tr>
+    <tr><td>B · 같이(중)</td><td class="n">34% / −0.10</td><td class="n">37% / 0.00</td><td class="n">37% / −0.04</td><td class="n">35% / −0.02</td></tr>
+    <tr><td>C · 기존</td><td class="n">57% / −0.93</td><td class="n">57% / −0.89</td><td class="n">61% / −0.90</td><td class="n">49% / −0.72</td></tr>
+    <tr><td>C · 같이(중)</td><td class="n">53% / −0.30</td><td class="n">51% / −0.17</td><td class="n">54% / −0.27</td><td class="n">55% / −0.32</td></tr>
   </table>
-  <p class="meta">칸 = 불필요한 핸드오버 감소 / 신호 손해(dB). 감소는 클수록, 손해는 작을수록 좋음</p>
+  <p class="meta">칸 = 불필요한 핸드오버 감소 / 평균 신호 품질 변화(dB). 둘 다 클수록 좋음</p>
   <ul class="note">
-    <li>미래 세기를 완벽히 알아도 감소는 −8 ~ +11%p, 손해도 들쭉날쭉. 10초·20초·30초 중 <b>어느 쪽이 확실히 낫지도 않음</b>.</li>
+    <li>미래 세기를 완벽히 알아도 감소는 −8 ~ +11%p, 신호 품질 변화도 들쭉날쭉. 10초·20초·30초 중 <b>어느 쪽이 확실히 낫지도 않음</b>.</li>
     <li>→ "몇 초 뒤 두 셀의 세기"를 입력 칸으로 주는 방식은 <b>예측을 아무리 잘해도 얻을 게 작음</b>. 예측할 것(②)과 쓰는 방식(③)을 바꾸는 게 맞음.</li>
   </ul>
 
@@ -361,31 +361,31 @@ svg .num { font-family: var(--f-num); }
   <h2 style="margin-top:20px">③ 결과: 새 예측은 쓸모 있음. 다만 "학습 판단 + 예측"이 크게 앞서진 않음</h2>
   <table>
     <tr><th>쓰는 방식 (채점은 모두 "같이(중)")</th><th class="n">모델 A</th><th class="n">모델 B</th><th class="n">모델 C</th></tr>
-    <tr><td>예측 없이 (비교 기준)</td><td class="n">38% / 0.14</td><td class="n">34% / 0.10</td><td class="n">53% / 0.30</td></tr>
-    <tr><td>입력으로 넣기</td><td class="n">42% / 0.15</td><td class="n">34% / 0.00</td><td class="n">56% / 0.31</td></tr>
-    <tr class="hl"><td>옮기는 순간 예측 확률만큼 바로 벌점</td><td class="n">41% / 0.16</td><td class="n"><b>45% / 0.07</b></td><td class="n">48% / 0.22</td></tr>
-    <tr><td>예측이 OK일 때만 옮기게 (문)</td><td class="n">50% / 0.55</td><td class="n">41% / 0.28</td><td class="n">62% / 0.64</td></tr>
-    <tr><td><b>예측만으로 판단</b> (학습 모델 없음)</td><td class="n" colspan="3" style="text-align:center">41% / 0.28</td></tr>
+    <tr><td>예측 없이 (비교 기준)</td><td class="n">38% / −0.14</td><td class="n">34% / −0.10</td><td class="n">53% / −0.30</td></tr>
+    <tr><td>입력으로 넣기</td><td class="n">42% / −0.15</td><td class="n">34% / 0.00</td><td class="n">56% / −0.31</td></tr>
+    <tr class="hl"><td>옮기는 순간 예측 확률만큼 바로 벌점</td><td class="n">41% / −0.16</td><td class="n"><b>45% / −0.07</b></td><td class="n">48% / −0.22</td></tr>
+    <tr><td>예측이 OK일 때만 옮기게 (문)</td><td class="n">50% / −0.55</td><td class="n">41% / −0.28</td><td class="n">62% / −0.64</td></tr>
+    <tr><td><b>예측만으로 판단</b> (학습 모델 없음)</td><td class="n" colspan="3" style="text-align:center">41% / −0.28</td></tr>
   </table>
-  <p class="meta">칸 = 불필요한 핸드오버 감소 / 신호 손해(dB). 각 1번씩만 돌린 값이라 몇 %p 차이는 우연일 수 있음</p>
+  <p class="meta">칸 = 불필요한 핸드오버 감소 / 평균 신호 품질 변화(dB). 각 1번씩만 돌린 값이라 몇 %p 차이는 우연일 수 있음</p>
   <ul class="note">
-    <li><b>예측만으로 판단해도</b> 불필요한 핸드오버 41% 감소 · 손해 0.28 dB → 학습 모델(기존 채점 38% / 0.60)보다 나음. 새 예측에 <b>쓸 만한 정보가 확실히 있음</b>.</li>
-    <li>입력으로 넣으면 기준보다 조금 나음(+0~4%p). 바로 벌점은 모델 B에서 가장 좋았음(+11%p, 손해도 줄어듦). 하지만 모델마다 달라서 아직 "이 방식이 낫다"고 단정할 수 없음</li>
-    <li>"문" 방식은 많이 줄이지만 손해가 커짐 → 막힌 사이 버티다 끊기는 문제가 다시 생긴 것으로 보임.</li>
+    <li><b>예측만으로 판단해도</b> 불필요한 핸드오버 41% 감소 · 평균 신호 품질 변화 −0.28 dB → 학습 모델(기존 채점 38% / −0.60)보다 나음. 새 예측에 <b>쓸 만한 정보가 확실히 있음</b>.</li>
+    <li>입력으로 넣으면 기준보다 조금 나음(+0~4%p). 바로 벌점은 모델 B에서 가장 좋았음(+11%p, 신호 품질도 나아짐). 하지만 모델마다 달라서 아직 "이 방식이 낫다"고 단정할 수 없음</li>
+    <li>"문" 방식은 많이 줄이지만 신호 품질이 나빠짐 → 막힌 사이 버티다 끊기는 문제가 다시 생긴 것으로 보임.</li>
     <li>다음: 좋아 보이는 조합(입력·바로 벌점)을 여러 번 반복해서 우연인지 확인.</li>
   </ul>
 
   <h2 style="margin-top:20px">피드백 5: 예측을 20·30초 뒤로 늘려도 차이 없음</h2>
   <table>
     <tr><th>모델 · 채점</th><th class="n">예측 없이</th><th class="n">10초 예측 넣음</th><th class="n">20초 예측 넣음</th><th class="n">30초 예측 넣음</th></tr>
-    <tr><td>A · 기존</td><td class="n">38% / 0.60</td><td class="n">45% / 0.62</td><td class="n">45% / 0.59</td><td class="n">36% / 0.61</td></tr>
-    <tr class="hl"><td>A · 같이(중)</td><td class="n">38% / 0.14</td><td class="n">37% / 0.20</td><td class="n">43% / 0.26</td><td class="n">35% / 0.19</td></tr>
-    <tr><td>B · 기존</td><td class="n">61% / 0.62</td><td class="n">58% / 0.51</td><td class="n">59% / 0.56</td><td class="n">60% / 0.59</td></tr>
-    <tr><td>B · 같이(중)</td><td class="n">34% / 0.10</td><td class="n">38% / 0.03</td><td class="n">36% / −0.03</td><td class="n">35% / −0.07</td></tr>
-    <tr><td>C · 기존</td><td class="n">57% / 0.93</td><td class="n">53% / 0.87</td><td class="n">59% / 0.88</td><td class="n">53% / 0.85</td></tr>
-    <tr><td>C · 같이(중)</td><td class="n">53% / 0.30</td><td class="n">56% / 0.34</td><td class="n">57% / 0.39</td><td class="n">53% / 0.29</td></tr>
+    <tr><td>A · 기존</td><td class="n">38% / −0.60</td><td class="n">45% / −0.62</td><td class="n">45% / −0.59</td><td class="n">36% / −0.61</td></tr>
+    <tr class="hl"><td>A · 같이(중)</td><td class="n">38% / −0.14</td><td class="n">37% / −0.20</td><td class="n">43% / −0.26</td><td class="n">35% / −0.19</td></tr>
+    <tr><td>B · 기존</td><td class="n">61% / −0.62</td><td class="n">58% / −0.51</td><td class="n">59% / −0.56</td><td class="n">60% / −0.59</td></tr>
+    <tr><td>B · 같이(중)</td><td class="n">34% / −0.10</td><td class="n">38% / −0.03</td><td class="n">36% / +0.03</td><td class="n">35% / +0.07</td></tr>
+    <tr><td>C · 기존</td><td class="n">57% / −0.93</td><td class="n">53% / −0.87</td><td class="n">59% / −0.88</td><td class="n">53% / −0.85</td></tr>
+    <tr><td>C · 같이(중)</td><td class="n">53% / −0.30</td><td class="n">56% / −0.34</td><td class="n">57% / −0.39</td><td class="n">53% / −0.29</td></tr>
   </table>
-  <p class="meta">칸 = 불필요한 핸드오버 감소 / 신호 손해(dB). 예측은 기존 방식(몇 초 뒤 세기)을 입력 칸으로 넣은 것</p>
+  <p class="meta">칸 = 불필요한 핸드오버 감소 / 평균 신호 품질 변화(dB). 예측은 기존 방식(몇 초 뒤 세기)을 입력 칸으로 넣은 것</p>
   <ul class="note">
     <li>예측을 넣어도, 범위를 10→20→30초로 늘려도 <b>일정하게 좋아지는 쪽이 없음</b> (차이 ±7%p, 오르락내리락).</li>
     <li>예측 정확도 자체도 범위와 상관없이 "지금 값 그대로"와 비슷: 누가 더 셀까 60.2% / 60.5% / 58.3% (그대로 59.1 / 58.0 / 57.0%).</li>
@@ -419,7 +419,7 @@ svg .num { font-family: var(--f-num); }
   <table class="words">
     <tr><td>불필요한 핸드오버</td><td>망이 했지만 안 해도 됐던 핸드오버. ① 30초 안에 원래 셀로 되돌아감(핑퐁) ② 10초 안에 또 다른 셀로 감 ③ 옮긴 뒤 30초 평균이 3 dB도 안 좋아짐</td></tr>
     <tr><td>버티다 끊겨서 옮김</td><td>모델이 안 옮기고 버티다가 원래 셀이 목록에서 사라져서 어쩔 수 없이 옮긴 것</td></tr>
-    <tr><td>신호 손해</td><td>모델이 고른 셀이 망이 붙은 셀보다 평균 몇 dB 약했나. 0이면 망과 같음</td></tr>
+    <tr><td>평균 신호 품질 변화</td><td>모델이 고른 셀이 망이 붙은 셀보다 평균 몇 dB 센가(+) 약한가(−). 0이면 망과 같음. 12/22 전에는 "신호 손해"라고 부호를 반대로 적었음</td></tr>
     <tr><td>채점 방식</td><td>학습할 때 모델이 무엇을 하면 점수를 잃는지 정한 규칙</td></tr>
     <tr><td>모델 A·B·C</td><td>핸드오버 판단 모델 세 종류 (DQN·PPO·SAC). 판단할 때마다 "머물기 / 옮기기"를 고름</td></tr>
     <tr><td>보정 +3 dB</td><td>같은 셀도 이웃으로 찍힐 때 약 3 dB 낮게 나와서 이웃 값에 3을 더해 비교 (3차 연구)</td></tr>
@@ -486,15 +486,19 @@ function el(p, tag, a, txt) { const e = document.createElementNS(NS, tag); for (
     ["A", "ho", .60, 38], ["A", "neg", .82, 55], ["A", "c05", .33, 46], ["A", "c1", .14, 38], ["A", "c2", .02, 36], ["A", "sig", -.44, -45],
     ["B", "ho", .62, 61], ["B", "neg", .95, 61], ["B", "c05", .49, 53], ["B", "c1", .10, 34], ["B", "c2", -.47, -54], ["B", "sig", -.47, -55],
     ["C", "ho", .93, 57], ["C", "neg", 1.03, 66], ["C", "c05", .71, 57], ["C", "c1", .30, 53], ["C", "c2", .11, 46], ["C", "sig", -.44, -45]];
-  const L = 70, R = 840, T = 14, B = 330, x = v => L + (v + .6) / 1.9 * (R - L), y = v => B - (v + 60) / 140 * (B - T);
-  for (const v of [-.5, 0, .5, 1]) { el(s, "line", { x1: x(v), x2: x(v), y1: T, y2: B, stroke: v === 0 ? "var(--ink-2)" : "var(--grid)" }); el(s, "text", { x: x(v), y: B + 16, "text-anchor": "middle", class: "num" }, v + " dB"); }
+  const L = 70, R = 840, T = 14, B = 330, x = v => L + (1.2 - v) / 1.9 * (R - L)   /* d의 값은 손해(+)라 뒤집어 그림: 오른쪽 = 신호 품질 좋음 */, y = v => B - (v + 60) / 140 * (B - T);
+  for (const v of [-.5, 0, .5, 1]) { el(s, "line", { x1: x(v), x2: x(v), y1: T, y2: B, stroke: v === 0 ? "var(--ink-2)" : "var(--grid)" }); el(s, "text", { x: x(v), y: B + 16, "text-anchor": "middle", class: "num" }, (v > 0 ? "−" + v : v < 0 ? "+" + -v : "0") + " dB"); }
   for (const v of [-50, 0, 50]) { el(s, "line", { x1: L, x2: R, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--ink-2)" : "var(--grid)" }); el(s, "text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", class: "num" }, v + "%"); }
-  el(s, "text", { x: (L + R) / 2, y: B + 38, "text-anchor": "middle" }, "신호 손해 (오른쪽일수록 망보다 약함)");
+  el(s, "text", { x: (L + R) / 2, y: B + 38, "text-anchor": "middle" }, "평균 신호 품질 변화 (0 = 망과 같음, 오른쪽일수록 좋음)");
   el(s, "text", { x: 14, y: T + 4 }, "불필요한 HO 감소");
-  el(s, "text", { x: L + 8, y: T + 14, class: "ink" }, "← 좋은 쪽");
+  el(s, "text", { x: R - 4, y: T + 14, "text-anchor": "end", class: "ink" }, "좋은 쪽 ↗");
   for (const [m, k, lx, ly] of d) {
     el(s, "circle", { cx: x(lx), cy: y(ly), r: k === "c1" ? 8 : 6, fill: C[k], stroke: "var(--paper)", "stroke-width": 2, opacity: k.startsWith("c") && k !== "c1" ? .55 : 1 });
-    el(s, "text", { x: x(lx) + 10, y: y(ly) + 4, "font-size": 11 }, `${m}·${LAB[k]}`);
+    // 글자가 겹치는 점만 따로 옮김: [가로, 세로, 정렬]
+    const P = { "A·neg": [0, 20, "middle"], "B·neg": [-10, 5, "end"], "C·ho": [-8, 16, "end"], "C·c05": [0, -11, "middle"], "B·c05": [-10, 5, "end"], "A·c05": [-10, 4, "end"],
+      "A·c1": [-13, 4, "end"], "B·c1": [0, 22, "middle"], "A·c2": [10, 4, "start"], "C·c2": [0, -11, "middle"], "C·c1": [0, -13, "middle"],
+      "A·sig": [-10, 14, "end"], "C·sig": [-10, 0, "end"], "B·sig": [-10, 16, "end"], "B·c2": [10, 4, "start"] }[`${m}·${k}`] || [10, 4, "start"];
+    el(s, "text", { x: x(lx) + P[0], y: y(ly) + P[1], "font-size": 11, "text-anchor": P[2] }, `${m}·${LAB[k]}`);
   }
 })();
 </script>

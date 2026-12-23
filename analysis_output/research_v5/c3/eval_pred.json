@@ -1,0 +1,684 @@
+{
+ "10|전체": {
+  "signal": {
+   "n": 1587,
+   "stay_stronger": 0.595,
+   "model": 0.573,
+   "mae": 5.97,
+   "mae_same": 6.57
+  },
+  "bad": {
+   "n": 2487,
+   "base": 0.39,
+   "auc": 0.576,
+   "auc_margin": 0.559,
+   "half": 0.347,
+   "half_margin": 0.367,
+   "worst": 0.434,
+   "ci_diff_auc": [
+    -0.037,
+    0.082
+   ]
+  },
+  "gain": {
+   "mae": 3.36,
+   "mae_margin": 4.0,
+   "mae_const": 3.77
+  },
+  "van": {
+   "base": 0.139,
+   "auc": 0.79
+  }
+ },
+ "10|car": {
+  "signal": {
+   "n": 579,
+   "stay_stronger": 0.594,
+   "model": 0.572,
+   "mae": 5.37,
+   "mae_same": 5.88
+  },
+  "bad": {
+   "n": 712,
+   "base": 0.413,
+   "auc": 0.533,
+   "auc_margin": 0.56,
+   "half": 0.393,
+   "half_margin": 0.383,
+   "worst": 0.433,
+   "ci_diff_auc": [
+    -0.106,
+    0.035
+   ]
+  },
+  "gain": {
+   "mae": 2.96,
+   "mae_margin": 3.75,
+   "mae_const": 3.05
+  },
+  "van": {
+   "base": 0.053,
+   "auc": 0.732
+  }
+ },
+ "10|subway": {
+  "signal": {
+   "n": 180,
+   "stay_stronger": 0.567,
+   "model": 0.622,
+   "mae": 6.53,
+   "mae_same": 7.62
+  },
+  "bad": {
+   "n": 331,
+   "base": 0.453,
+   "auc": 0.581,
+   "auc_margin": 0.57,
+   "half": 0.425,
+   "half_margin": 0.401,
+   "worst": 0.482,
+   "ci_diff_auc": [
+    -0.028,
+    0.083
+   ]
+  },
+  "gain": {
+   "mae": 3.46,
+   "mae_margin": 4.58,
+   "mae_const": 3.93
+  },
+  "van": {
+   "base": 0.108,
+   "auc": 0.793
+  }
+ },
+ "10|ktx": {
+  "signal": {
+   "n": 810,
+   "stay_stronger": 0.609,
+   "model": 0.564,
+   "mae": 6.35,
+   "mae_same": 6.83
+  },
+  "bad": {
+   "n": 1424,
+   "base": 0.363,
+   "auc": 0.597,
+   "auc_margin": 0.556,
+   "half": 0.3,
+   "half_margin": 0.326,
+   "worst": 0.433,
+   "ci_diff_auc": [
+    0.016,
+    0.122
+   ]
+  },
+  "gain": {
+   "mae": 3.55,
+   "mae_margin": 4.0,
+   "mae_const": 4.06
+  },
+  "van": {
+   "base": 0.19,
+   "auc": 0.774
+  }
+ },
+ "10|0-20km/h": {
+  "signal": {
+   "n": 454,
+   "stay_stronger": 0.639,
+   "model": 0.537,
+   "mae": 3.78,
+   "mae_same": 4.31
+  },
+  "bad": {
+   "n": 524,
+   "base": 0.34,
+   "auc": 0.497,
+   "auc_margin": 0.496,
+   "half": 0.348,
+   "half_margin": 0.339,
+   "worst": 0.331
+  },
+  "gain": {
+   "mae": 2.16,
+   "mae_margin": 2.78,
+   "mae_const": 2.13
+  },
+  "van": {
+   "base": 0.021,
+   "auc": 0.644
+  }
+ },
+ "10|20-60km/h": {
+  "signal": {
+   "n": 406,
+   "stay_stronger": 0.564,
+   "model": 0.557,
+   "mae": 6.03,
+   "mae_same": 6.57
+  },
+  "bad": {
+   "n": 556,
+   "base": 0.439,
+   "auc": 0.563,
+   "auc_margin": 0.575,
+   "half": 0.402,
+   "half_margin": 0.412,
+   "worst": 0.481
+  },
+  "gain": {
+   "mae": 3.16,
+   "mae_margin": 4.01,
+   "mae_const": 3.3
+  },
+  "van": {
+   "base": 0.077,
+   "auc": 0.788
+  }
+ },
+ "10|60-120km/h": {
+  "signal": {
+   "n": 315,
+   "stay_stronger": 0.59,
+   "model": 0.597,
+   "mae": 6.66,
+   "mae_same": 6.99
+  },
+  "bad": {
+   "n": 583,
+   "base": 0.407,
+   "auc": 0.577,
+   "auc_margin": 0.588,
+   "half": 0.348,
+   "half_margin": 0.351,
+   "worst": 0.47
+  },
+  "gain": {
+   "mae": 3.33,
+   "mae_margin": 3.93,
+   "mae_const": 3.66
+  },
+  "van": {
+   "base": 0.205,
+   "auc": 0.694
+  }
+ },
+ "10|120-400km/h": {
+  "signal": {
+   "n": 188,
+   "stay_stronger": 0.532,
+   "model": 0.516,
+   "mae": 8.66,
+   "mae_same": 9.61
+  },
+  "bad": {
+   "n": 462,
+   "base": 0.331,
+   "auc": 0.575,
+   "auc_margin": 0.559,
+   "half": 0.312,
+   "half_margin": 0.308,
+   "worst": 0.351
+  },
+  "gain": {
+   "mae": 4.64,
+   "mae_margin": 4.72,
+   "mae_const": 5.35
+  },
+  "van": {
+   "base": 0.298,
+   "auc": 0.683
+  }
+ },
+ "20|전체": {
+  "signal": {
+   "n": 1025,
+   "stay_stronger": 0.574,
+   "model": 0.559,
+   "mae": 5.89,
+   "mae_same": 6.47
+  },
+  "bad": {
+   "n": 2488,
+   "base": 0.469,
+   "auc": 0.591,
+   "auc_margin": 0.577,
+   "half": 0.415,
+   "half_margin": 0.443,
+   "worst": 0.523,
+   "ci_diff_auc": [
+    -0.042,
+    0.067
+   ]
+  },
+  "gain": {
+   "mae": 3.6,
+   "mae_margin": 4.36,
+   "mae_const": 4.01
+  },
+  "van": {
+   "base": 0.139,
+   "auc": 0.79
+  }
+ },
+ "20|car": {
+  "signal": {
+   "n": 485,
+   "stay_stronger": 0.522,
+   "model": 0.551,
+   "mae": 6.27,
+   "mae_same": 7.07
+  },
+  "bad": {
+   "n": 713,
+   "base": 0.537,
+   "auc": 0.54,
+   "auc_margin": 0.57,
+   "half": 0.521,
+   "half_margin": 0.509,
+   "worst": 0.553,
+   "ci_diff_auc": [
+    -0.092,
+    0.042
+   ]
+  },
+  "gain": {
+   "mae": 3.48,
+   "mae_margin": 4.4,
+   "mae_const": 3.55
+  },
+  "van": {
+   "base": 0.053,
+   "auc": 0.732
+  }
+ },
+ "20|subway": {
+  "signal": {
+   "n": 104,
+   "stay_stronger": 0.577,
+   "model": 0.596,
+   "mae": 6.16,
+   "mae_same": 6.91
+  },
+  "bad": {
+   "n": 331,
+   "base": 0.511,
+   "auc": 0.655,
+   "auc_margin": 0.565,
+   "half": 0.422,
+   "half_margin": 0.455,
+   "worst": 0.6,
+   "ci_diff_auc": [
+    0.048,
+    0.16
+   ]
+  },
+  "gain": {
+   "mae": 3.54,
+   "mae_margin": 4.79,
+   "mae_const": 4.07
+  },
+  "van": {
+   "base": 0.108,
+   "auc": 0.793
+  }
+ },
+ "20|ktx": {
+  "signal": {
+   "n": 417,
+   "stay_stronger": 0.626,
+   "model": 0.556,
+   "mae": 5.49,
+   "mae_same": 5.79
+  },
+  "bad": {
+   "n": 1424,
+   "base": 0.424,
+   "auc": 0.621,
+   "auc_margin": 0.581,
+   "half": 0.352,
+   "half_margin": 0.367,
+   "worst": 0.496,
+   "ci_diff_auc": [
+    0.038,
+    0.08
+   ]
+  },
+  "gain": {
+   "mae": 3.7,
+   "mae_margin": 4.23,
+   "mae_const": 4.2
+  },
+  "van": {
+   "base": 0.19,
+   "auc": 0.774
+  }
+ },
+ "20|0-20km/h": {
+  "signal": {
+   "n": 415,
+   "stay_stronger": 0.573,
+   "model": 0.535,
+   "mae": 4.03,
+   "mae_same": 4.64
+  },
+  "bad": {
+   "n": 524,
+   "base": 0.49,
+   "auc": 0.471,
+   "auc_margin": 0.505,
+   "half": 0.539,
+   "half_margin": 0.493,
+   "worst": 0.434
+  },
+  "gain": {
+   "mae": 2.38,
+   "mae_margin": 3.31,
+   "mae_const": 2.29
+  },
+  "van": {
+   "base": 0.021,
+   "auc": 0.644
+  }
+ },
+ "20|20-60km/h": {
+  "signal": {
+   "n": 279,
+   "stay_stronger": 0.541,
+   "model": 0.541,
+   "mae": 7.12,
+   "mae_same": 7.66
+  },
+  "bad": {
+   "n": 556,
+   "base": 0.534,
+   "auc": 0.617,
+   "auc_margin": 0.593,
+   "half": 0.45,
+   "half_margin": 0.501,
+   "worst": 0.62
+  },
+  "gain": {
+   "mae": 3.6,
+   "mae_margin": 4.49,
+   "mae_const": 3.75
+  },
+  "van": {
+   "base": 0.077,
+   "auc": 0.788
+  }
+ },
+ "20|60-120km/h": {
+  "signal": {
+   "n": 171,
+   "stay_stronger": 0.567,
+   "model": 0.561,
+   "mae": 7.73,
+   "mae_same": 8.15
+  },
+  "bad": {
+   "n": 584,
+   "base": 0.461,
+   "auc": 0.64,
+   "auc_margin": 0.597,
+   "half": 0.37,
+   "half_margin": 0.404,
+   "worst": 0.551
+  },
+  "gain": {
+   "mae": 3.55,
+   "mae_margin": 4.27,
+   "mae_const": 3.85
+  },
+  "van": {
+   "base": 0.205,
+   "auc": 0.694
+  }
+ },
+ "20|120-400km/h": {
+  "bad": {
+   "n": 462,
+   "base": 0.357,
+   "auc": 0.619,
+   "auc_margin": 0.568,
+   "half": 0.312,
+   "half_margin": 0.33,
+   "worst": 0.403
+  },
+  "gain": {
+   "mae": 4.81,
+   "mae_margin": 4.84,
+   "mae_const": 5.43
+  },
+  "van": {
+   "base": 0.298,
+   "auc": 0.683
+  }
+ },
+ "30|전체": {
+  "signal": {
+   "n": 775,
+   "stay_stronger": 0.566,
+   "model": 0.548,
+   "mae": 5.72,
+   "mae_same": 6.19
+  },
+  "bad": {
+   "n": 2488,
+   "base": 0.496,
+   "auc": 0.601,
+   "auc_margin": 0.588,
+   "half": 0.439,
+   "half_margin": 0.467,
+   "worst": 0.554,
+   "ci_diff_auc": [
+    -0.014,
+    0.051
+   ]
+  },
+  "gain": {
+   "mae": 3.68,
+   "mae_margin": 4.45,
+   "mae_const": 4.07
+  },
+  "van": {
+   "base": 0.139,
+   "auc": 0.79
+  }
+ },
+ "30|car": {
+  "signal": {
+   "n": 380,
+   "stay_stronger": 0.571,
+   "model": 0.508,
+   "mae": 6.42,
+   "mae_same": 6.52
+  },
+  "bad": {
+   "n": 713,
+   "base": 0.581,
+   "auc": 0.561,
+   "auc_margin": 0.565,
+   "half": 0.561,
+   "half_margin": 0.554,
+   "worst": 0.601,
+   "ci_diff_auc": [
+    -0.053,
+    0.048
+   ]
+  },
+  "gain": {
+   "mae": 3.66,
+   "mae_margin": 4.61,
+   "mae_const": 3.69
+  },
+  "van": {
+   "base": 0.053,
+   "auc": 0.732
+  }
+ },
+ "30|subway": {
+  "signal": {
+   "n": 77,
+   "stay_stronger": 0.494,
+   "model": 0.61,
+   "mae": 7.86,
+   "mae_same": 8.84
+  },
+  "bad": {
+   "n": 331,
+   "base": 0.52,
+   "auc": 0.65,
+   "auc_margin": 0.563,
+   "half": 0.429,
+   "half_margin": 0.467,
+   "worst": 0.615,
+   "ci_diff_auc": [
+    0.024,
+    0.118
+   ]
+  },
+  "gain": {
+   "mae": 3.68,
+   "mae_margin": 4.91,
+   "mae_const": 4.23
+  },
+  "van": {
+   "base": 0.108,
+   "auc": 0.793
+  }
+ },
+ "30|ktx": {
+  "signal": {
+   "n": 303,
+   "stay_stronger": 0.578,
+   "model": 0.581,
+   "mae": 4.4,
+   "mae_same": 5.12
+  },
+  "bad": {
+   "n": 1424,
+   "base": 0.449,
+   "auc": 0.623,
+   "auc_margin": 0.601,
+   "half": 0.376,
+   "half_margin": 0.372,
+   "worst": 0.521,
+   "ci_diff_auc": [
+    0.022,
+    0.062
+   ]
+  },
+  "gain": {
+   "mae": 3.7,
+   "mae_margin": 4.26,
+   "mae_const": 4.22
+  },
+  "van": {
+   "base": 0.19,
+   "auc": 0.774
+  }
+ },
+ "30|0-20km/h": {
+  "signal": {
+   "n": 378,
+   "stay_stronger": 0.553,
+   "model": 0.545,
+   "mae": 4.35,
+   "mae_same": 5.07
+  },
+  "bad": {
+   "n": 524,
+   "base": 0.567,
+   "auc": 0.494,
+   "auc_margin": 0.534,
+   "half": 0.582,
+   "half_margin": 0.557,
+   "worst": 0.552
+  },
+  "gain": {
+   "mae": 2.46,
+   "mae_margin": 3.57,
+   "mae_const": 2.39
+  },
+  "van": {
+   "base": 0.021,
+   "auc": 0.644
+  }
+ },
+ "30|20-60km/h": {
+  "signal": {
+   "n": 202,
+   "stay_stronger": 0.604,
+   "model": 0.515,
+   "mae": 6.92,
+   "mae_same": 7.04
+  },
+  "bad": {
+   "n": 556,
+   "base": 0.558,
+   "auc": 0.586,
+   "auc_margin": 0.583,
+   "half": 0.523,
+   "half_margin": 0.528,
+   "worst": 0.592
+  },
+  "gain": {
+   "mae": 3.78,
+   "mae_margin": 4.62,
+   "mae_const": 3.85
+  },
+  "van": {
+   "base": 0.077,
+   "auc": 0.788
+  }
+ },
+ "30|60-120km/h": {
+  "signal": {
+   "n": 101,
+   "stay_stronger": 0.564,
+   "model": 0.574,
+   "mae": 7.27,
+   "mae_same": 7.26
+  },
+  "bad": {
+   "n": 584,
+   "base": 0.479,
+   "auc": 0.642,
+   "auc_margin": 0.603,
+   "half": 0.385,
+   "half_margin": 0.414,
+   "worst": 0.576
+  },
+  "gain": {
+   "mae": 3.55,
+   "mae_margin": 4.3,
+   "mae_const": 3.86
+  },
+  "van": {
+   "base": 0.205,
+   "auc": 0.694
+  }
+ },
+ "30|120-400km/h": {
+  "bad": {
+   "n": 462,
+   "base": 0.357,
+   "auc": 0.628,
+   "auc_margin": 0.568,
+   "half": 0.281,
+   "half_margin": 0.33,
+   "worst": 0.433
+  },
+  "gain": {
+   "mae": 4.83,
+   "mae_margin": 4.8,
+   "mae_const": 5.39
+  },
+  "van": {
+   "base": 0.298,
+   "auc": 0.683
+  }
+ }
+}
