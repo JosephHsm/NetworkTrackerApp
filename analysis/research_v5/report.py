@@ -194,7 +194,7 @@ def fig_data():
     R = S.get("ranges", {})
     d["ranges"] = {c: {a: [round(100 * x, 2) for x in v[a]["score"]] for a in ("all", "car", "subway", "ktx")} for c, v in R.items()}
     d["abl"] = {p: {n: (lambda o: o and [round(o["all"]["un_red"][0] * 100, 2), round(o["all"]["sig"][0], 3), round(o["all"]["un_red"][0] + .2 * o["all"]["sig"][0], 4)])(S.get(k.format(p=p)))
-                    for n, k in (("예측 없음", "main|{p}|A"), ("고정 벌점", "ablate|{p}|Kac"), ("불필요 확률 벌점", "main|{p}|Sac"), ("정답 벌점", "ablate|{p}|Zac"))} for p in ("dqn", "ppo", "sac")}
+                    for n, k in (("나중에 벌점", "main|{p}|A"), ("바로 벌점 · 같은 크기", "ablate|{p}|Kac"), ("바로 벌점 · 확률만큼", "main|{p}|Sac"), ("바로 벌점 · 정답대로", "ablate|{p}|Zac"))} for p in ("dqn", "ppo", "sac")}
     d["front"] = {**{p: [[w, *(pt(f"reward|{p}|goal{w:g}") or (None, None))] if w != .17 else [w, *(pt(f"main|{p}|A") or (None, None))] for w in (.05, .1, .17, .3, .5, 1.0)] for p in ("dqn", "ppo", "sac")},
                   "rule": [[w, *(pt(f"base|rule|thr_one@{w}" if w != .17 else "base|rule|thr_one") or (None, None))] for w in (.05, .1, .17, .3, .5, 1.0)]}
     d["lite"] = {p: [[h, (COST.get("nets", {}).get(str(h)) or {}).get("params"), round(score_(f"lite|{p}|h{h}" if h != 64 else f"main|{p}|A"), 4)] for h in (4, 8, 16, 32, 64, 128) if (f"lite|{p}|h{h}" if h != 64 else f"main|{p}|A") in S] for p in ("dqn", "ppo", "sac")}
@@ -239,8 +239,8 @@ def full_table():
     for p in ("dqn", "ppo", "sac"):
         for c in ["A", "M", "C", "B10", "B20", "B30", "Bdw", "Bac", "Ddw", "T10", "T20", "T30", "Tdw", "Tac", "CTac", "MDdw", "MTdw", "MTac", "MCTac", "S10", "S20", "S30", "Sdw", "Sac"]:
             add(f"본 실험 · {POL[p]}", NAMES[c], f"main|{p}|{c}")
-        add(f"벌점 방식의 원인 비교 · {POL[p]}", "고정 벌점", f"ablate|{p}|Kac")
-        add(f"벌점 방식의 원인 비교 · {POL[p]}", "정답을 벌점으로", f"ablate|{p}|Zac")
+        add(f"벌점 방식의 원인 비교 · {POL[p]}", "바로 벌점 · 같은 크기", f"ablate|{p}|Kac")
+        add(f"벌점 방식의 원인 비교 · {POL[p]}", "바로 벌점 · 정답대로", f"ablate|{p}|Zac")
         for c, t in (("OS10", "신호 정답 입력 (10초)"), ("OS30", "신호 정답 입력 (30초)"), ("OT10", "불필요 여부 정답 입력 (10초)"), ("OT30", "불필요 여부 정답 입력 (30초)")):
             add(f"정답 입력 · {POL[p]}", t, f"oracle|{p}|{c}")
         for c, t in RW.items():

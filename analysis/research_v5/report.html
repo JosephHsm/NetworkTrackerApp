@@ -309,9 +309,19 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <p>이 표만으로 AI가 규칙보다 낫다고 말할 수는 없다. 다섯 가지 범위 중 DQN과 PPO가 둘 다 규칙을 확실히 앞선 것은 이 범위 하나다. 다른 범위도 평균은 대부분 규칙보다 높았지만 구간이 0을 포함하는 경우가 많았다. 옆 셀 보정값을 2나 2.5 dB로 바꾸면 규칙과의 차이는 사라진다(실험 8).</p>
 <h4>좋아진 원인</h4>
 <p>벌점 방식은 두 가지를 한꺼번에 바꾼 것이다. 벌점을 주는 시점이 옮기는 순간으로 당겨졌고, 벌점의 크기가 불필요 확률에 따라 달라졌다. 둘 중 어느 쪽의 효과인지 알아보려고 두 가지를 더 학습했다.</p>
+<p>네 방법은 셀을 옮겼을 때 벌점을 언제, 얼마나 주는지만 다르다. 판단 모델이 보는 입력은 모두 같다. 아래는 모델이 두 번 옮긴 경우의 예이다. 하나는 잘한 이동이고 하나는 금방 되돌아온 불필요한 이동이며, 예측 모델은 불필요할 확률을 각각 20%와 70%로 봤다고 하자.</p>
+<div class="scroll"><table>
+<thead><tr><th style="min-width:150px">방법</th><th style="min-width:190px">벌점을 주는 때와 크기</th><th class="n">잘한 이동</th><th class="n">불필요한 이동</th></tr></thead>
+<tbody>
+<tr><td>나중에 벌점</td><td>불필요했던 것이 확인된 뒤(최대 30초 뒤) 5</td><td class="n">0</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 · 같은 크기</td><td>옮기는 순간, 이동수단마다 항상 같은 크기</td><td class="n">2.3</td><td class="n">2.3</td></tr>
+<tr class="hi"><td>바로 벌점 · 확률만큼</td><td>옮기는 순간, 5 × 불필요 확률</td><td class="n">1 (5 × 20%)</td><td class="n">3.5 (5 × 70%)</td></tr>
+<tr><td>바로 벌점 · 정답대로</td><td>옮기는 순간, 실제로 불필요해진 이동에만 5</td><td class="n">0</td><td class="n">5</td></tr>
+</tbody></table></div>
+<p class="note">이해를 돕기 위한 예시 숫자다. "같은 크기"의 실제 값은 불필요 확률의 평균으로 정했다.</p>
 <ul>
-<li>고정 벌점: 옮기는 순간 벌점을 주되 크기는 이동수단마다 항상 같다. 크기는 불필요 확률의 평균으로 정했다.</li>
-<li>정답 벌점: 예측한 확률 대신, 그 이동이 실제로 불필요해졌는지의 정답으로 벌점을 준다. 예측이 100% 맞는 경우에 해당한다.</li>
+<li>나중에 벌점은 다른 그림과 표에서 "예측 없음"이라고 부른 모델이고, 바로 벌점 · 확률만큼은 "불필요 확률을 벌점으로"라고 부른 모델이다.</li>
+<li>바로 벌점 · 정답대로는 이미 끝난 측정 기록에서 그 뒤에 어떻게 됐는지를 미리 보고 벌점을 준다. 예측이 100% 맞는 경우에 해당하며, 실제로는 쓸 수 없는 비교용이다.</li>
 </ul>
 <figure>
 <p class="ft">그림 3. 벌점을 주는 방법별 종합 점수</p>
@@ -324,30 +334,30 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <svg id="f31" role="img" aria-label="DQN, PPO, SAC의 벌점 방법별 불필요한 핸드오버 감소율과 평균 신호 품질 변화. 값의 차이는 아래 표에 있다"></svg>
 </figure>
 <ul>
-<li>불필요 확률 벌점은 세 모델 모두 감소율을 높였다. 대신 신호는 DQN과 PPO에서 예측 없음보다 조금 더 약해졌다. 두 모델의 종합 점수가 오른 것은 감소율이 오른 폭이 신호를 잃은 폭보다 컸기 때문이다.</li>
-<li>DQN은 고정 벌점과 비교하면 감소율과 신호가 둘 다 조금 좋아졌다. 하지만 하나씩 보면 둘 다 구간이 0을 포함한다. 확률을 예측한 효과는 둘을 합친 종합 점수에서만 확인됐다.</li>
-<li>PPO에 고정 벌점을 주면 평균 감소율은 거의 그대로이고 신호는 조금 약해졌다. 둘 다 구간이 0을 포함한다.</li>
-<li>SAC는 고정 벌점과 불필요 확률 벌점의 감소율이 거의 같다. 신호는 불필요 확률 벌점이 0.11 dB 더 약했다.</li>
+<li>벌점을 바로, 확률만큼 주면 나중에 줄 때보다 세 모델 모두 감소율이 높아졌다. 대신 신호는 DQN과 PPO에서 조금 더 약해졌다. 두 모델의 종합 점수가 오른 것은 감소율이 오른 폭이 신호를 잃은 폭보다 컸기 때문이다.</li>
+<li>DQN은 같은 크기로 줄 때보다 확률만큼 줄 때 감소율과 신호가 둘 다 조금 좋아졌다. 하지만 하나씩 보면 둘 다 구간이 0을 포함한다. 확률을 예측한 효과는 둘을 합친 종합 점수에서만 확인됐다.</li>
+<li>PPO는 벌점을 바로, 같은 크기로 주면 나중에 줄 때와 평균 감소율이 거의 같고 신호는 조금 약해졌다. 둘 다 구간이 0을 포함한다.</li>
+<li>SAC는 같은 크기로 줄 때와 확률만큼 줄 때의 감소율이 거의 같다. 신호는 확률만큼 줄 때가 0.11 dB 더 약했다.</li>
 </ul>
 <div class="scroll"><table>
 <thead><tr><th style="min-width:150px">두 값으로 나눈 차이</th><th class="n">DQN</th><th class="n">PPO</th><th class="n">SAC</th></tr></thead>
 <tbody>
-{{''.join('<tr><td>%s</td>%s</tr>'%(n,''.join('<td class="n">%s</td>'%why2(p,a,b) for p in ('dqn','ppo','sac'))) for n,a,b in (('불필요 확률 벌점 − 예측 없음','Sac','A'),('고정 벌점 − 예측 없음','Kac','A'),('불필요 확률 벌점 − 고정 벌점','Sac','Kac'),('정답 벌점 − 불필요 확률 벌점','Zac','Sac')))}}
+{{''.join('<tr><td>%s</td>%s</tr>'%(n,''.join('<td class="n">%s</td>'%why2(p,a,b) for p in ('dqn','ppo','sac'))) for n,a,b in (('나중에 벌점 → 바로 벌점 · 확률만큼','Sac','A'),('나중에 벌점 → 바로 벌점 · 같은 크기','Kac','A'),('같은 크기 → 확률만큼','Sac','Kac'),('확률만큼 → 정답대로','Zac','Sac')))}}
 </tbody></table></div>
 <p class="note">감소율의 단위는 %p, 신호의 단위는 dB이고 대괄호 안은 95% 구간이다. 종합 점수로 합친 차이는 다음 표에 있다.</p>
 <div class="scroll"><table>
 <thead><tr><th>점수 차이 (100점 기준)</th><th class="n">DQN</th><th class="n">PPO</th><th class="n">SAC</th><th>알 수 있는 것</th></tr></thead>
 <tbody>
-<tr><td>고정 벌점 − 예측 없음</td>{{''.join('<td class="n">%s</td>'%why(p,'Kac','A') for p in ('dqn','ppo','sac'))}}<td>벌점을 바로 준 효과</td></tr>
-<tr><td>불필요 확률 벌점 − 고정 벌점</td>{{''.join('<td class="n">%s</td>'%why(p,'Sac','Kac') for p in ('dqn','ppo','sac'))}}<td>확률을 예측한 효과</td></tr>
-<tr><td>정답 벌점 − 불필요 확률 벌점</td>{{''.join('<td class="n">%s</td>'%why(p,'Zac','Sac') for p in ('dqn','ppo','sac'))}}<td>예측이 100% 맞으면 더 얻는 것</td></tr>
+<tr><td>나중에 벌점 → 바로 벌점 · 같은 크기</td>{{''.join('<td class="n">%s</td>'%why(p,'Kac','A') for p in ('dqn','ppo','sac'))}}<td>벌점을 바로 준 효과</td></tr>
+<tr><td>같은 크기 → 확률만큼</td>{{''.join('<td class="n">%s</td>'%why(p,'Sac','Kac') for p in ('dqn','ppo','sac'))}}<td>확률을 예측한 효과</td></tr>
+<tr><td>확률만큼 → 정답대로</td>{{''.join('<td class="n">%s</td>'%why(p,'Zac','Sac') for p in ('dqn','ppo','sac'))}}<td>예측이 100% 맞으면 더 얻는 것</td></tr>
 </tbody></table></div>
 <ul>
 <li>DQN은 좋아진 10점 중 7점이 벌점을 바로 준 효과, 3점이 확률을 예측한 효과였다. 둘 다 구간이 0을 포함하지 않았다.</li>
-<li>PPO는 고정 벌점으로는 좋아지지 않았다. 확률을 예측해야 좋아지는 것으로 보이지만 구간이 0을 조금 포함해서 확실하지는 않다.</li>
-<li>SAC는 고정 벌점이 더 좋았다. 확률을 예측한 것은 도움이 되지 않았다.</li>
+<li>PPO는 벌점을 바로, 같은 크기로 줘서는 좋아지지 않았다. 확률만큼 줘야 좋아지는 것으로 보이지만 구간이 0을 조금 포함해서 확실하지는 않다.</li>
+<li>SAC는 같은 크기로 줄 때가 더 좋았다. 확률을 예측한 것은 도움이 되지 않았다.</li>
 </ul>
-<p>정답으로 벌점을 준 것이 예측한 확률로 준 것보다 좋지 않았고, DQN은 더 나빴다. 정답을 판단 모델의 입력으로 넣었을 때는 크게 좋아졌으므로(실험 4) 결과가 반대다. 정답 벌점은 모델이 보기에 비슷한 상황에서 어떤 때는 5, 어떤 때는 0이 나와 학습하기 어렵고, 예측한 확률은 그 중간값을 일정하게 주기 때문에 학습하기 쉬운 것으로 추측한다. 이 추측을 따로 시험하지는 않았다.</p>
+<p>정답으로 벌점을 준 것이 예측한 확률로 준 것보다 좋지 않았고, DQN은 더 나빴다. 정답을 판단 모델의 입력으로 넣었을 때는 크게 좋아졌으므로(실험 4) 결과가 반대다. 정답대로 주는 벌점은 모델이 보기에 비슷한 상황에서 어떤 때는 5, 어떤 때는 0이 나와 학습하기 어렵고, 예측한 확률은 그 중간값을 일정하게 주기 때문에 학습하기 쉬운 것으로 추측한다. 이 추측을 따로 시험하지는 않았다.</p>
 <p>따라서 "예측 모델이 핸드오버를 개선했다"고 쓰면 과장이다. DQN과 SAC는 벌점을 옮기는 순간에 준 것만으로 좋아졌고, 확률을 예측해서 더 좋아진 것은 DQN에서만 확인됐다.</p>
 <h4>판단 모델 없이 불필요 확률 예측만으로 정하는 규칙</h4>
 <p>강화학습 없이, 불필요 확률 예측 모델(10초 범위)이 낸 평균 이득이 크고 불필요 확률이 낮을 때만 옮기는 규칙도 만들었다. 결과는 {{both('base|rule|pred10')}}이고, 종합 점수는 벌점 방식의 DQN·PPO와 같았다({{sc('base|rule|pred10')}} 대 {{sc('main|dqn|Sac')}}, {{sc('main|ppo|Sac')}}). 이 규칙은 판단할 때마다 예측 모델을 돌려야 해서 계산이 더 많고(실험 7), 보정값을 바꾸면 단순 규칙보다 나은 점이 없어진다(실험 8).</p>
@@ -674,14 +684,14 @@ forest('#f2',[{h:'신호 예측을 입력으로'},...rg('B','all'),{h:'불필요
 forest('#f5',[['car','승용차'],['subway','지하철'],['ktx','KTX']].flatMap(([a,n])=>[{h:n},...rg('S',a)]),20,'예측 없는 모델과의 점수 차이 (100점 만점 기준)');
 
 /* 원인 가르기 */
-{const e=$('#f3');if(e)e.innerHTML=['dqn','ppo','sac'].map(p=>`<div class="sgh">${N[p]}</div>`+Object.entries(D.abl[p]).filter(([,v])=>v).map(([n,v])=>`<div class="bar" data-t="${N[p]} · ${n}\n불필요 ${v[0].toFixed(0)}% 감소, 신호 ${f2(v[1])} dB"><span>${n}</span><span class="t"><i style="width:${v[2]*100}%;--c:${n=='불필요 확률 벌점'?C[p]:'var(--gray)'};opacity:${n=='불필요 확률 벌점'?1:.55}"></i></span><span class="v">${(100*v[2]).toFixed(1)}점</span></div>`).join('')).join('')}
+{const e=$('#f3');if(e)e.innerHTML=['dqn','ppo','sac'].map(p=>`<div class="sgh">${N[p]}</div>`+Object.entries(D.abl[p]).filter(([,v])=>v).map(([n,v])=>`<div class="bar" data-t="${N[p]} · ${n}\n불필요 ${v[0].toFixed(0)}% 감소, 신호 ${f2(v[1])} dB"><span>${n}</span><span class="t"><i style="width:${v[2]*100}%;--c:${n=='바로 벌점 · 확률만큼'?C[p]:'var(--gray)'};opacity:${n=='바로 벌점 · 확률만큼'?1:.55}"></i></span><span class="v">${(100*v[2]).toFixed(1)}점</span></div>`).join('')).join('')}
 
 /* 원인 가르기: 감소율과 신호를 따로 */
-chart('#f31',w=>w<640?842:412,(w,H)=>{const nar=w<640,G=['dqn','ppo','sac'],K=['예측 없음','고정 벌점','불필요 확률 벌점','정답 벌점'],LB=nar?122:128,gap=28,pw=nar?w-LB-6:(w-LB-gap-6)/2;let o='';
+chart('#f31',w=>w<640?842:412,(w,H)=>{const nar=w<640,G=['dqn','ppo','sac'],K=['나중에 벌점','바로 벌점 · 같은 크기','바로 벌점 · 확률만큼','바로 벌점 · 정답대로'],LB=nar?146:152,gap=28,pw=nar?w-LB-6:(w-LB-gap-6)/2;let o='';
  const panel=(X0,Y0,ti,x,zero,i,ticks,fmt,rule,rt,lab)=>{const T=Y0+44,B=T+3*116-6;o+=tx(X0,Y0+14,ti,'class="k" style="font-weight:700"');
   for(const v of ticks)o+=ln(x(v),T-4,x(v),B,v==zero?'stroke="var(--ink2)"':grid)+tx(x(v),B+18,fmt(v),'text-anchor="middle"');
   let L='';G.forEach((p,g)=>{const y0=T+g*116;if(lab)o+=tx(0,y0+11,N[p],'class="k" style="font-weight:700"');
-   K.forEach((n,k)=>{const v=D.abl[p][n];if(!v)return;const y=y0+18+k*22,a=x(zero),b=x(v[i]),on=n=='불필요 확률 벌점',t=i?f2(v[1]):v[0].toFixed(0)+'%';
+   K.forEach((n,k)=>{const v=D.abl[p][n];if(!v)return;const y=y0+18+k*22,a=x(zero),b=x(v[i]),on=n=='바로 벌점 · 확률만큼',t=i?f2(v[1]):v[0].toFixed(0)+'%';
     if(lab)o+=tx(8,y+13,n,on?'class="k" style="font-weight:700"':'');
     o+=`<rect x="${Math.min(a,b)}" y="${y}" width="${Math.max(1.5,Math.abs(b-a))}" height="17" rx="2" fill="${on?C[p]:'var(--gray)'}" opacity="${on?1:.55}"/>`;
     L+=tx(b+(i?-6:6),y+13,t,`class="k" text-anchor="${i?'end':'start'}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px${on?';font-weight:700':''}"`)+`<rect x="${X0}" y="${y-2}" width="${pw}" height="21" fill="transparent" data-t="${N[p]} · ${n}\n불필요한 핸드오버 ${v[0].toFixed(0)}% 감소\n평균 신호 ${f2(v[1])} dB"/>`})});
