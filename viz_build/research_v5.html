@@ -57,6 +57,8 @@ svg text.k{fill:var(--ink);font-weight:500}
 .four dt{font-weight:700;color:var(--acc);white-space:nowrap}.four dd{margin:0}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0;padding:0;list-style:none;font-size:14.5px;line-height:1.55}
 .flow li{background:var(--soft);padding:12px 14px;margin:0}.flow b{display:block;margin-bottom:2px}
+@page{size:A4;margin:14mm}
+@media print{body{font-size:14.5px}.scroll{break-inside:avoid}details .scroll{break-inside:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}figure,tr,.bar,.sg{break-inside:avoid}h2,h3,h4,.ft,.fs,.sgh{break-after:avoid}.scroll{overflow:visible}}
 @media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}h2{font-size:23px}body{font-size:16px}.four{grid-template-columns:1fr;gap:0}.four dd{margin-bottom:8px}}
 .bar{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) 92px;gap:4px 12px;align-items:center;font-size:14.5px;line-height:1.4;margin:7px 0}
 .bar .t{height:20px;position:relative}.bar .t i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--c)}
@@ -84,19 +86,30 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <a href="#s6">6. 장면별 판단</a>
 <a href="#s7">7. 연구 질문의 답</a>
 <a href="#s8">8. 결과의 한계</a>
-<a href="#s9">9. 예상 질문</a>
-<a href="#s10">10. 고친 숫자</a>
-<a href="#s11">부록. 전체 결과표</a>
+<a href="#s9">부록. 전체 결과표</a>
 </nav>
 <main>
 
 <section id="s0">
 <h2>요약</h2>
+<h3>이 보고서에서 쓰는 이름</h3>
+<p>그림과 표에서 비교하는 대상은 네 가지이고, 처음부터 끝까지 아래 이름으로 부른다.</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:27%;min-width:120px">이름</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>실제 망</td><td>측정할 때 통신사 망이 실제로 한 선택</td></tr>
+<tr><td>단순 규칙</td><td>옆 셀이 6.5 dB 이상 세면 옮기는 규칙. 30초 안에 떠난 셀로는 18 dB 넘게 셀 때만 돌아간다</td></tr>
+<tr><td>기본 AI</td><td>예측 모델을 쓰지 않은 AI. 옮긴 뒤에 불필요했던 것이 확인되면 그때 벌점을 받으며 학습했다</td></tr>
+<tr class="hi"><td>바로 벌점 AI</td><td>셀을 옮기는 순간, 불필요할 확률만큼 바로 벌점을 받으며 학습한 AI. 확률은 예측 모델이 계산한다</td></tr>
+</tbody></table></div>
+<p>AI는 학습 방법이 다른 DQN, PPO, SAC 세 가지가 있다. "기본 PPO"는 기본 AI 중 PPO이고, "바로 벌점 PPO"는 바로 벌점 AI 중 PPO다.</p>
+
+<h3>연구 질문의 답</h3>
 <p>휴대폰이 옆 셀로 옮길지 머물지를 AI가 정하게 하고, 직접 측정한 26시간의 기록에서 실제 망의 선택과 비교했다. 단순 규칙 하나와도 비교했다. 이 규칙은 옆 셀이 6.5 dB 넘게 세면 옮기고, 떠난 지 30초가 안 된 셀로는 18 dB 넘게 셀 때만 돌아간다.</p>
 <div class="scroll"><table>
 <thead><tr><th style="width:27%">연구 질문</th><th>답</th></tr></thead>
 <tbody>
-<tr><td>1. AI가 개선을 하는가</td><td>실제 망보다는 낫다. 가장 좋은 PPO는 불필요한 핸드오버를 82% 줄였고 평균 신호 품질 변화는 −0.19 dB다.<br>단순 규칙(79% / −0.21 dB)과는 줄인 양과 신호가 비슷하다. 머물다가 끊긴 횟수는 PPO가 3분의 1 넘게 적은데, 새로 측정해서 다시 확인해야 한다.</td></tr>
+<tr><td>1. AI가 개선을 하는가</td><td>실제 망보다는 낫다. 가장 좋은 바로 벌점 PPO는 불필요한 핸드오버를 82% 줄였고 평균 신호 품질 변화는 −0.19 dB다.<br>단순 규칙(79% / −0.21 dB)과는 줄인 양과 신호가 비슷하다. 머물다가 끊긴 횟수는 PPO가 3분의 1 넘게 적은데, 새로 측정해서 다시 확인해야 한다.</td></tr>
 <tr><td>2. 이동수단별 속도를 감안해 적용할 수 있는가</td><td>예측 범위(10·20·30초)를 이동수단마다 다르게 할 근거는 찾지 못했다. 승용차, 지하철, KTX 모두 범위에 따른 차이가 확인되지 않았다. 지하철은 3번, KTX는 2번만 측정해서 작은 차이는 이 데이터로 알 수 없다.</td></tr>
 <tr><td>3. 판단 비용이 적절한가</td><td>적절하다. 언어 모델이 아니어서 토큰은 쓰지 않는다. 판단 한 번에 곱셈 6,528번, 0.00001초쯤 걸리고 용량은 26 KB다.</td></tr>
 </tbody></table></div>
@@ -124,16 +137,16 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 
 <h3>주요 결과</h3>
 <ol>
-<li>예측값을 판단 모델의 입력으로 넣는 방식은 세 예측 모두 효과가 없었다. 51번 비교했는데 예측 없이 학습한 AI보다 확실히 좋아진 경우가 없었다. (실험 2)</li>
-<li>불필요 확률을 학습 벌점으로 쓰면 DQN과 PPO가 예측 없이 학습했을 때보다 좋아졌다. 학습할 때 셀을 옮기면 그 자리에서 불필요 확률만큼 벌점을 주는 방식이다. DQN은 좋아진 10점 중 7점이 확률의 내용과 상관없이 벌점을 바로 준 효과였다. (실험 3)</li>
+<li>예측값을 판단 모델의 입력으로 넣는 방식은 세 예측 모두 효과가 없었다. 51번 비교했는데 기본 AI보다 확실히 좋아진 경우가 없었다. (실험 2)</li>
+<li>바로 벌점 AI는 DQN과 PPO에서 기본 AI보다 좋아졌다. DQN은 좋아진 10점 중 7점이 확률의 내용과 상관없이 벌점을 바로 준 효과였다. (실험 3)</li>
 <li>불필요한 핸드오버와 신호만 채점하면 AI와 단순 규칙은 비슷하다. 옆 셀 보정값이 3 dB일 때만 AI가 조금 앞섰고 2, 2.5 dB에서는 같았다. (실험 8)</li>
 <li>끊김까지 채점하면 PPO가 단순 규칙보다 낫다. 이 비교는 결과를 본 뒤에 추가했기 때문에 새 데이터로 다시 확인해야 한다. (실험 9)</li>
 </ol>
 <figure>
 <p class="ft">그림 1. 판단 방법별 결과 (오른쪽 위가 좋음)</p>
-<p class="fs">세로는 실제 망보다 불필요한 핸드오버를 줄인 비율, 가로는 고른 셀의 신호가 망보다 평균 몇 dB 셌는지다. 빈 동그라미는 예측 없이 학습한 모델, 찬 동그라미는 불필요 확률을 학습 벌점으로 쓴 모델이다.</p>
+<p class="fs">세로는 실제 망보다 불필요한 핸드오버를 줄인 비율, 가로는 고른 셀의 신호가 망보다 평균 몇 dB 셌는지다. 빈 동그라미는 기본 AI, 찬 동그라미는 바로 벌점 AI다.</p>
 <svg id="f1" role="img" aria-label="판단 방법별 불필요한 핸드오버 감소와 평균 신호 품질 변화"></svg>
-<figcaption>점선은 단순 규칙과 종합 점수가 같은 위치다. 실제 망은 (0 dB, 0%)라서 그림 아래쪽 밖에 있다. 시드 5개 평균.</figcaption>
+<figcaption>점선은 단순 규칙과 종합 점수가 같은 위치다. 실제 망은 (0 dB, 0%)라서 그림 아래쪽 밖에 있다. "예측만 쓰는 규칙"은 AI 없이 불필요 확률 예측만 보고 옮긴다(실험 3). 시드 5개 평균.</figcaption>
 </figure>
 </section>
 
@@ -257,24 +270,24 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 
 <h3>예측값을 쓰는 방법 2가지</h3>
 <p>첫째는 <b>입력 방식</b>이다. 예측값을 판단 모델의 입력에 추가한다. 4차까지 쓴 방식이고, 세 예측 모두 이렇게 시험했다.</p>
-<p>둘째는 <b>벌점 방식</b>이다. 불필요 확률 예측만 이렇게 시험했다. 판단 모델에는 예측값을 보여 주지 않고, 학습 중에 셀을 옮기면 그 순간 "불필요 확률 × 5"를 벌점으로 준다. 예를 들어 불필요 확률이 40%이면 벌점은 2다. 원래는 되돌아온 것이 확인된 뒤에 벌점 5를 줬다. 학습이 끝나면 예측 모델은 필요 없다.</p>
-<p>아래에서 "벌점 방식"은 모두 불필요 확률을 학습 벌점으로 쓴 것을 말하고, "예측 없음"은 예측 모델 3개를 하나도 쓰지 않은 것을 말한다.</p>
+<p>둘째는 <b>바로 벌점 방식</b>이다. 불필요 확률 예측만 이렇게 시험했다. 판단 모델에는 예측값을 보여 주지 않고, 학습 중에 셀을 옮기면 그 순간 "불필요 확률 × 5"를 벌점으로 준다. 예를 들어 불필요 확률이 40%이면 벌점은 2다. 원래는 되돌아온 것이 확인된 뒤에 벌점 5를 줬다. 학습이 끝나면 예측 모델은 필요 없다.</p>
+<p>이렇게 학습한 AI가 "바로 벌점 AI"이고, 예측 모델 3개를 하나도 쓰지 않은 AI가 "기본 AI"다.</p>
 </section>
 
 <section id="s5">
 <h2>5. 실험 결과</h2>
 <p>표에서 "73% / −0.10 dB"는 불필요한 핸드오버를 73% 줄였고 평균 신호는 망보다 0.10 dB 약했다는 뜻이다.</p>
 
-<h3 id="e1">실험 1. 예측 없이 학습한 AI와 단순 규칙 비교</h3>
-<p>4차까지는 실제 망하고만 비교했다. 망보다 좋아진 것이 AI 덕분인지 알아보려고, 예측 없이 기본 입력 36개만으로 학습한 AI 3개를 단순 규칙과 비교했다. 규칙의 값도 같은 학습 데이터로 골랐다.</p>
+<h3 id="e1">실험 1. 기본 AI와 단순 규칙 비교</h3>
+<p>4차까지는 실제 망하고만 비교했다. 망보다 좋아진 것이 AI 덕분인지 알아보려고, 예측 모델 없이 기본 입력 36개만으로 학습한 기본 AI 3개를 단순 규칙과 비교했다. 규칙의 값도 같은 학습 데이터로 골랐다.</p>
 <div class="scroll"><table>
 <thead><tr><th>판단 방법</th><th class="n">불필요 감소</th><th class="n">신호 변화</th><th class="n">점수</th><th class="n">규칙과의 점수 차이 [95% 구간]</th></tr></thead>
 <tbody>
 <tr><td>3 dB만 세면 바로 옮김</td><td class="n">−67%</td><td class="n">+0.47 dB</td><td class="n">−0.578</td><td class="n">−1.323 [−1.615, −1.203]</td></tr>
 <tr class="hi"><td>단순 규칙 (6.5 dB, 되돌아가기 제한)</td><td class="n">79%</td><td class="n">−0.21 dB</td><td class="n">0.746</td><td class="n">기준</td></tr>
-<tr><td>DQN</td><td class="n">69%</td><td class="n">−0.05 dB</td><td class="n">0.683</td><td class="n">−0.062 [−0.117, +0.003]</td></tr>
-<tr><td>PPO</td><td class="n">75%</td><td class="n">−0.06 dB</td><td class="n">0.739</td><td class="n">−0.007 [−0.054, +0.037]</td></tr>
-<tr><td>SAC</td><td class="n">82%</td><td class="n">−0.45 dB</td><td class="n">0.729</td><td class="n">−0.016 [−0.046, +0.045]</td></tr>
+<tr><td>기본 DQN</td><td class="n">69%</td><td class="n">−0.05 dB</td><td class="n">0.683</td><td class="n">−0.062 [−0.117, +0.003]</td></tr>
+<tr><td>기본 PPO</td><td class="n">75%</td><td class="n">−0.06 dB</td><td class="n">0.739</td><td class="n">−0.007 [−0.054, +0.037]</td></tr>
+<tr><td>기본 SAC</td><td class="n">82%</td><td class="n">−0.45 dB</td><td class="n">0.729</td><td class="n">−0.016 [−0.046, +0.045]</td></tr>
 </tbody></table></div>
 <p>세 AI 모두 실제 망보다 훨씬 좋았다. 단순 규칙과는 차이가 확인되지 않았다. 95% 구간이 셋 다 0을 포함한다.</p>
 <p>3 dB만 세면 바로 옮기는 규칙은 망보다도 불필요한 핸드오버가 많았다. 줄어든 것의 대부분은 옮기는 기준을 높이고, 방금 떠난 셀로 돌아가는 것을 막은 효과로 보인다.</p>
@@ -283,10 +296,10 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <p>판단 모델 앞에 붙인 선행 모델이 정말 도움이 안 되는지 확인해 달라는 피드백이 있었다. 신호 예측, 핑퐁 위험, 불필요 확률을 하나씩 또는 섞어서 입력에 넣었다. 비교용으로 예측 대신 과거 평균 신호를 넣은 것까지 18가지이고, AI 3개로 5번씩 반복했다.</p>
 <figure>
 <p class="ft">그림 2. 예측의 종류, 쓰는 방법, 범위에 따른 점수 차이</p>
-<p class="fs">AI 3개를 합친 평균이다. 점은 예측 없이 학습한 모델과의 점수 차이, 가로선은 95% 구간이다. 구간이 0을 포함하지 않으면 파란색이다. 맨 아래 묶음은 실험 3의 벌점 방식이다.</p>
+<p class="fs">AI 3개를 합친 평균이다. 점은 기본 AI와의 점수 차이, 가로선은 95% 구간이다. 구간이 0을 포함하지 않으면 파란색이다. 맨 아래 묶음은 실험 3의 바로 벌점 AI다.</p>
 <svg id="f2" role="img" aria-label="예측 사용 방식과 범위별 점수 차이"></svg>
 </figure>
-<p>54번 비교(18가지 × AI 3개)에서 예측 없는 모델보다 확실히 좋아진 경우는 한 번도 없었다. 이 중 예측값을 넣은 것은 51번이고, 3번은 과거 평균 신호만 넣은 비교용이다. 기존 선행 모델 2개(신호 예측, 핑퐁 위험)를 함께 넣은 구성의 점수 차이도 DQN −0.3점, PPO −0.1점, SAC −1.1점(100점 기준)으로 모두 확인되지 않는 크기였다.</p>
+<p>54번 비교(18가지 × AI 3개)에서 기본 AI보다 확실히 좋아진 경우는 한 번도 없었다. 이 중 예측값을 넣은 것은 51번이고, 3번은 과거 평균 신호만 넣은 비교용이다. 기존 선행 모델 2개(신호 예측, 핑퐁 위험)를 함께 넣은 구성의 점수 차이도 DQN −0.3점, PPO −0.1점, SAC −1.1점(100점 기준)으로 모두 확인되지 않는 크기였다.</p>
 <p>모델이 예측값을 실제로 이용하는지도 확인했다. 시험할 때만 예측값을 다른 순간의 값과 섞어 넣었다. 모델이 예측값을 이용하고 있었다면 점수가 떨어져야 한다.</p>
 <div class="scroll"><table>
 <thead><tr><th>PPO에 넣은 예측값</th><th class="n">원래 값일 때 점수</th><th class="n">섞었을 때 점수</th><th>해석</th></tr></thead>
@@ -295,32 +308,31 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>핑퐁 위험</td><td class="n">0.744</td><td class="n">0.743</td><td>그대로다. 거의 이용하지 않는다</td></tr>
 <tr><td>불필요 확률</td><td class="n">0.769</td><td class="n">0.671</td><td>크게 떨어진다. 이용하고 있다</td></tr>
 </tbody></table></div>
-<p>신호 예측과 핑퐁 위험은 넣어도 모델이 거의 이용하지 않았다. 불필요 확률은 이용하지만 예측 없는 모델과 성적이 같았다. 기본 입력 36개만으로도 비슷한 판단을 할 수 있기 때문으로 보인다.</p>
+<p>신호 예측과 핑퐁 위험은 넣어도 모델이 거의 이용하지 않았다. 불필요 확률은 이용하지만 기본 AI와 성적이 같았다. 기본 입력 36개만으로도 비슷한 판단을 할 수 있기 때문으로 보인다.</p>
 
-<h3 id="e3">실험 3. 불필요 확률을 학습 벌점으로 쓴 결과</h3>
-<p>원래 벌점은 되돌아온 뒤에 주기 때문에, 어느 이동 때문에 받은 벌점인지 모델이 알기 어렵다. 그래서 셀을 옮기는 순간 "불필요 확률 × 5"를 바로 벌점으로 주고, 나중에 주던 벌점은 뺐다. 판단 모델의 입력은 예측 없는 모델과 똑같다. 예측 범위는 다섯 가지로 시험했고, 아래 표는 이동수단마다 예측이 가장 잘 맞은 범위를 쓴 결과다.</p>
+<h3 id="e3">실험 3. 옮기는 순간 불필요 확률만큼 벌점을 준 결과 (바로 벌점 AI)</h3>
+<p>원래 벌점은 되돌아온 뒤에 주기 때문에, 어느 이동 때문에 받은 벌점인지 모델이 알기 어렵다. 그래서 셀을 옮기는 순간 "불필요 확률 × 5"를 바로 벌점으로 주고, 나중에 주던 벌점은 뺐다. 판단 모델의 입력은 기본 AI와 똑같다. 예측 범위는 다섯 가지로 시험했고, 아래 표는 이동수단마다 예측이 가장 잘 맞은 범위를 쓴 결과다.</p>
 <div class="scroll"><table>
-<thead><tr><th></th><th class="n">예측 없음</th><th class="n">불필요 확률을 벌점으로</th><th class="n">예측 없음과의 점수 차이</th><th class="n">단순 규칙과의 점수 차이</th></tr></thead>
+<thead><tr><th></th><th class="n">기본 AI</th><th class="n">바로 벌점 AI</th><th class="n">기본 AI와의 점수 차이</th><th class="n">단순 규칙과의 점수 차이</th></tr></thead>
 <tbody>
 <tr><td>DQN</td><td class="n">69% / −0.05 dB</td><td class="n">84% / −0.28 dB</td><td class="n">+10.3 [+4.5, +16.3]</td><td class="n">+4.1 [+1.5, +9.8]</td></tr><tr><td>PPO</td><td class="n">75% / −0.06 dB</td><td class="n">82% / −0.19 dB</td><td class="n">+4.7 [+0.6, +11.3]</td><td class="n">+4.0 [+1.5, +9.7]</td></tr><tr><td>SAC</td><td class="n">82% / −0.45 dB</td><td class="n">86% / −0.58 dB</td><td class="n">+1.1 [−1.1, +3.3]</td><td class="n">−0.6 [−4.1, +5.5]</td></tr>
 </tbody></table></div>
 <p class="note">점수 차이는 100점 기준이고 대괄호 안은 95% 구간이다. 단순 규칙은 79% / −0.21 dB이다.</p>
-<p>DQN과 PPO는 예측 없는 모델보다 좋아졌고 단순 규칙보다도 높았다. SAC는 차이가 확인되지 않았다.</p>
+<p>DQN과 PPO는 기본 AI보다 좋아졌고 단순 규칙보다도 높았다. SAC는 차이가 확인되지 않았다.</p>
 <p>이 표만으로 AI가 규칙보다 낫다고 말할 수는 없다. 다섯 가지 범위 중 DQN과 PPO가 둘 다 규칙을 확실히 앞선 것은 이 범위 하나다. 다른 범위도 평균은 대부분 규칙보다 높았지만 구간이 0을 포함하는 경우가 많았다. 옆 셀 보정값을 2나 2.5 dB로 바꾸면 규칙과의 차이는 사라진다(실험 8).</p>
 <h4>좋아진 원인</h4>
-<p>벌점 방식은 두 가지를 한꺼번에 바꾼 것이다. 벌점을 주는 시점이 옮기는 순간으로 당겨졌고, 벌점의 크기가 불필요 확률에 따라 달라졌다. 둘 중 어느 쪽의 효과인지 알아보려고 두 가지를 더 학습했다.</p>
+<p>바로 벌점 AI는 기본 AI에서 두 가지를 한꺼번에 바꾼 것이다. 벌점을 주는 시점이 옮기는 순간으로 당겨졌고, 벌점의 크기가 불필요 확률에 따라 달라졌다. 둘 중 어느 쪽의 효과인지 알아보려고 두 가지를 더 학습했다.</p>
 <p>네 방법은 셀을 옮겼을 때 벌점을 언제, 얼마나 주는지만 다르다. 판단 모델이 보는 입력은 모두 같다. 아래는 모델이 두 번 옮긴 경우의 예이다. 하나는 잘한 이동이고 하나는 금방 되돌아온 불필요한 이동이며, 예측 모델은 불필요할 확률을 각각 20%와 70%로 봤다고 하자.</p>
 <div class="scroll"><table>
 <thead><tr><th style="min-width:150px">방법</th><th style="min-width:190px">벌점을 주는 때와 크기</th><th class="n">잘한 이동</th><th class="n">불필요한 이동</th></tr></thead>
 <tbody>
-<tr><td>나중에 벌점</td><td>불필요했던 것이 확인된 뒤(최대 30초 뒤) 5</td><td class="n">0</td><td class="n">5</td></tr>
+<tr><td>나중에 벌점 (기본 AI)</td><td>불필요했던 것이 확인된 뒤(최대 30초 뒤) 5</td><td class="n">0</td><td class="n">5</td></tr>
 <tr><td>바로 벌점 · 같은 크기</td><td>옮기는 순간, 이동수단마다 항상 같은 크기</td><td class="n">2.3</td><td class="n">2.3</td></tr>
-<tr class="hi"><td>바로 벌점 · 확률만큼</td><td>옮기는 순간, 5 × 불필요 확률</td><td class="n">1 (5 × 20%)</td><td class="n">3.5 (5 × 70%)</td></tr>
+<tr class="hi"><td>바로 벌점 · 확률만큼 (바로 벌점 AI)</td><td>옮기는 순간, 5 × 불필요 확률</td><td class="n">1 (5 × 20%)</td><td class="n">3.5 (5 × 70%)</td></tr>
 <tr><td>바로 벌점 · 정답대로</td><td>옮기는 순간, 실제로 불필요해진 이동에만 5</td><td class="n">0</td><td class="n">5</td></tr>
 </tbody></table></div>
 <p class="note">이해를 돕기 위한 예시 숫자다. "같은 크기"의 실제 값은 불필요 확률의 평균으로 정했다.</p>
 <ul>
-<li>나중에 벌점은 다른 그림과 표에서 "예측 없음"이라고 부른 모델이고, 바로 벌점 · 확률만큼은 "불필요 확률을 벌점으로"라고 부른 모델이다.</li>
 <li>바로 벌점 · 정답대로는 이미 끝난 측정 기록에서 그 뒤에 어떻게 됐는지를 미리 보고 벌점을 준다. 예측이 100% 맞는 경우에 해당하며, 실제로는 쓸 수 없는 비교용이다.</li>
 </ul>
 <figure>
@@ -342,13 +354,13 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <div class="scroll"><table>
 <thead><tr><th style="min-width:150px">두 값으로 나눈 차이</th><th class="n">DQN</th><th class="n">PPO</th><th class="n">SAC</th></tr></thead>
 <tbody>
-<tr><td>나중에 벌점 → 바로 벌점 · 확률만큼</td><td class="n">감소율 +14.8 [+8.5, +21.0]<br>신호 −0.23 [−0.32, −0.13]</td><td class="n">감소율 +7.4 [+1.6, +15.8]<br>신호 −0.14 [−0.26, −0.02]</td><td class="n">감소율 +3.7 [+0.5, +8.3]<br>신호 −0.13 [−0.34, +0.03]</td></tr><tr><td>나중에 벌점 → 바로 벌점 · 같은 크기</td><td class="n">감소율 +12.8 [+7.2, +19.7]<br>신호 −0.27 [−0.43, −0.14]</td><td class="n">감소율 +1.2 [−10.5, +12.6]<br>신호 −0.09 [−0.30, +0.01]</td><td class="n">감소율 +3.5 [+0.3, +8.8]<br>신호 −0.03 [−0.25, +0.12]</td></tr><tr><td>같은 크기 → 확률만큼</td><td class="n">감소율 +2.1 [−2.6, +4.3]<br>신호 +0.04 [−0.04, +0.18]</td><td class="n">감소율 +6.2 [−1.4, +21.1]<br>신호 −0.04 [−0.17, +0.10]</td><td class="n">감소율 +0.2 [−2.0, +2.5]<br>신호 −0.11 [−0.20, 0.00]</td></tr><tr><td>확률만큼 → 정답대로</td><td class="n">감소율 −8.2 [−12.1, −3.1]<br>신호 +0.10 [0.00, +0.18]</td><td class="n">감소율 −1.0 [−6.3, +2.8]<br>신호 +0.01 [−0.16, +0.16]</td><td class="n">감소율 −0.3 [−3.7, +3.0]<br>신호 −0.12 [−0.28, +0.08]</td></tr>
+<tr><td>나중에 → 바로, 확률만큼</td><td class="n">감소율 +14.8 [+8.5, +21.0]<br>신호 −0.23 [−0.32, −0.13]</td><td class="n">감소율 +7.4 [+1.6, +15.8]<br>신호 −0.14 [−0.26, −0.02]</td><td class="n">감소율 +3.7 [+0.5, +8.3]<br>신호 −0.13 [−0.34, +0.03]</td></tr><tr><td>나중에 → 바로, 같은 크기</td><td class="n">감소율 +12.8 [+7.2, +19.7]<br>신호 −0.27 [−0.43, −0.14]</td><td class="n">감소율 +1.2 [−10.5, +12.6]<br>신호 −0.09 [−0.30, +0.01]</td><td class="n">감소율 +3.5 [+0.3, +8.8]<br>신호 −0.03 [−0.25, +0.12]</td></tr><tr><td>같은 크기 → 확률만큼</td><td class="n">감소율 +2.1 [−2.6, +4.3]<br>신호 +0.04 [−0.04, +0.18]</td><td class="n">감소율 +6.2 [−1.4, +21.1]<br>신호 −0.04 [−0.17, +0.10]</td><td class="n">감소율 +0.2 [−2.0, +2.5]<br>신호 −0.11 [−0.20, 0.00]</td></tr><tr><td>확률만큼 → 정답대로</td><td class="n">감소율 −8.2 [−12.1, −3.1]<br>신호 +0.10 [0.00, +0.18]</td><td class="n">감소율 −1.0 [−6.3, +2.8]<br>신호 +0.01 [−0.16, +0.16]</td><td class="n">감소율 −0.3 [−3.7, +3.0]<br>신호 −0.12 [−0.28, +0.08]</td></tr>
 </tbody></table></div>
 <p class="note">감소율의 단위는 %p, 신호의 단위는 dB이고 대괄호 안은 95% 구간이다. 종합 점수로 합친 차이는 다음 표에 있다.</p>
 <div class="scroll"><table>
 <thead><tr><th>점수 차이 (100점 기준)</th><th class="n">DQN</th><th class="n">PPO</th><th class="n">SAC</th><th>알 수 있는 것</th></tr></thead>
 <tbody>
-<tr><td>나중에 벌점 → 바로 벌점 · 같은 크기</td><td class="n">+7.4 [+1.8, +13.6]</td><td class="n">−0.7 [−13.2, +7.7]</td><td class="n">+3.0 [+1.1, +5.3]</td><td>벌점을 바로 준 효과</td></tr>
+<tr><td>나중에 → 바로, 같은 크기</td><td class="n">+7.4 [+1.8, +13.6]</td><td class="n">−0.7 [−13.2, +7.7]</td><td class="n">+3.0 [+1.1, +5.3]</td><td>벌점을 바로 준 효과</td></tr>
 <tr><td>같은 크기 → 확률만큼</td><td class="n">+2.9 [+0.3, +4.4]</td><td class="n">+5.4 [−0.2, +20.8]</td><td class="n">−1.9 [−4.1, 0.0]</td><td>확률을 예측한 효과</td></tr>
 <tr><td>확률만큼 → 정답대로</td><td class="n">−6.3 [−10.3, −1.5]</td><td class="n">−0.8 [−3.7, +1.6]</td><td class="n">−2.7 [−6.7, +0.8]</td><td>예측이 100% 맞으면 더 얻는 것</td></tr>
 </tbody></table></div>
@@ -360,7 +372,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <p>정답으로 벌점을 준 것이 예측한 확률로 준 것보다 좋지 않았고, DQN은 더 나빴다. 정답을 판단 모델의 입력으로 넣었을 때는 크게 좋아졌으므로(실험 4) 결과가 반대다. 정답대로 주는 벌점은 모델이 보기에 비슷한 상황에서 어떤 때는 5, 어떤 때는 0이 나와 학습하기 어렵고, 예측한 확률은 그 중간값을 일정하게 주기 때문에 학습하기 쉬운 것으로 추측한다. 이 추측을 따로 시험하지는 않았다.</p>
 <p>따라서 "예측 모델이 핸드오버를 개선했다"고 쓰면 과장이다. DQN과 SAC는 벌점을 옮기는 순간에 준 것만으로 좋아졌고, 확률을 예측해서 더 좋아진 것은 DQN에서만 확인됐다.</p>
 <h4>판단 모델 없이 불필요 확률 예측만으로 정하는 규칙</h4>
-<p>강화학습 없이, 불필요 확률 예측 모델(10초 범위)이 낸 평균 이득이 크고 불필요 확률이 낮을 때만 옮기는 규칙도 만들었다. 결과는 83% / −0.21 dB이고, 종합 점수는 벌점 방식의 DQN·PPO와 같았다(0.786 대 0.786, 0.786). 이 규칙은 판단할 때마다 예측 모델을 돌려야 해서 계산이 더 많고(실험 7), 보정값을 바꾸면 단순 규칙보다 나은 점이 없어진다(실험 8).</p>
+<p>강화학습 없이, 불필요 확률 예측 모델(10초 범위)이 낸 평균 이득이 크고 불필요 확률이 낮을 때만 옮기는 규칙도 만들었다. 결과는 83% / −0.21 dB이고, 종합 점수는 바로 벌점 DQN·PPO와 같았다(0.786 대 0.786, 0.786). 이 규칙은 판단할 때마다 예측 모델을 돌려야 해서 계산이 더 많고(실험 7), 보정값을 바꾸면 단순 규칙보다 나은 점이 없어진다(실험 8).</p>
 
 <h3 id="e4">실험 4. 예측 모델의 정확도</h3>
 <p>지난 리포트의 60%, 61%가 무엇을 맞힌 숫자인지 알기 어렵다는 피드백이 있었다. 학습에 쓰지 않은 날짜에서 맞힌 비율을 다시 재고, 모델 없이 답했을 때와 비교했다.</p>
@@ -401,11 +413,11 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <p>10·20·30초를 모든 이동수단에 똑같이 쓴 경우와, 이동수단마다 다르게 쓴 두 경우를 비교했다. 수단별 ①은 한 셀에 보통 머무는 시간에 맞췄고(승용차 20초, 지하철 10초, KTX 10초), 수단별 ②는 학습 데이터에서 예측이 가장 잘 맞은 범위를 골랐다.</p>
 <figure>
 <p class="ft">그림 4. 이동수단과 예측 범위에 따른 점수 차이</p>
-<p class="fs">불필요 확률을 학습 벌점으로 쓴 경우이고 AI 3개를 합친 평균이다. 점은 예측 없는 모델과의 점수 차이, 가로선은 95% 구간이다.</p>
+<p class="fs">바로 벌점 AI 3개를 합친 평균이다. 점은 기본 AI와의 점수 차이, 가로선은 95% 구간이다.</p>
 <svg id="f5" role="img" aria-label="이동수단별 예측 범위에 따른 점수 차이"></svg>
 <figcaption>같은 이동수단 안의 다섯 줄을 비교하면 된다. 구간이 서로 많이 겹친다.</figcaption>
 </figure>
-<p>같은 이동수단 안에서 20초를 기준으로 나머지 네 가지를 직접 비교했다. 벌점 방식과 입력 방식 두 가지(신호 예측, 불필요 확률)를 모두 봐도 차이가 확인된 것은 없었다. 아래는 벌점 방식의 결과다.</p>
+<p>같은 이동수단 안에서 20초를 기준으로 나머지 네 가지를 직접 비교했다. 바로 벌점 AI와, 예측값을 입력으로 넣은 AI 두 가지(신호 예측, 불필요 확률)를 모두 봐도 차이가 확인된 것은 없었다. 아래는 바로 벌점 AI의 결과다.</p>
 <div class="scroll"><table>
 <thead><tr><th>20초와의 점수 차이 (100점 기준)</th><th class="n">승용차</th><th class="n">지하철</th><th class="n">KTX</th></tr></thead>
 <tbody>
@@ -415,7 +427,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <p>이 데이터에서는 예측 범위를 이동수단에 맞출 이유를 찾지 못했다. 속도가 이미 판단 모델의 입력에 들어 있고, 예측의 정확도도 10초와 30초가 비슷하기 때문으로 보인다. 지하철은 3번, KTX는 2번만 측정했으므로 작은 차이가 있어도 찾기 어렵다.</p>
 <h4>이동수단별 AI의 효과</h4>
 <div class="scroll"><table>
-<thead><tr><th></th><th class="n">단순 규칙</th><th class="n">DQN, 벌점 방식</th><th class="n">PPO, 벌점 방식</th><th class="n">PPO와 규칙의 점수 차이</th></tr></thead>
+<thead><tr><th></th><th class="n">단순 규칙</th><th class="n">바로 벌점 DQN</th><th class="n">바로 벌점 PPO</th><th class="n">바로 벌점 PPO와 규칙의 점수 차이</th></tr></thead>
 <tbody>
 <tr><td>승용차</td><td class="n">89% / −0.27 dB</td><td class="n">96% / −0.35 dB</td><td class="n">92% / −0.26 dB</td><td class="n">+3.3 [−4.0, +7.3]</td></tr><tr><td>지하철</td><td class="n">68% / −0.20 dB</td><td class="n">82% / −0.33 dB</td><td class="n">83% / −0.27 dB</td><td class="n">+13.6 [+7.9, +18.8]</td></tr><tr><td>KTX</td><td class="n">78% / −0.20 dB</td><td class="n">80% / −0.24 dB</td><td class="n">78% / −0.16 dB</td><td class="n">+1.1 [+0.2, +2.1]</td></tr>
 </tbody></table></div>
@@ -448,14 +460,14 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>8칸</td><td class="n">386</td><td class="n">368</td><td class="n">1.5 KB</td><td class="n">4.1 µs</td></tr><tr><td>16칸</td><td class="n">898</td><td class="n">864</td><td class="n">3.5 KB</td><td class="n">4.2 µs</td></tr><tr><td>32칸</td><td class="n">2,306</td><td class="n">2,240</td><td class="n">9.0 KB</td><td class="n">4.1 µs</td></tr><tr class="hi"><td>64칸 (본 실험)</td><td class="n">6,658</td><td class="n">6,528</td><td class="n">26.0 KB</td><td class="n">4.4 µs</td></tr><tr><td>128칸</td><td class="n">21,506</td><td class="n">21,248</td><td class="n">84.0 KB</td><td class="n">5.0 µs</td></tr>
 </tbody></table></div>
 <p class="note">1 µs는 100만분의 1초다. 이 PC의 CPU 코어 하나로 잰 값이고, 휴대폰에서는 아직 재지 않았다.</p>
-<p>신경망을 얼마나 줄여도 되는지 보려고 4칸부터 128칸까지 바꿔 다시 학습했다(예측 없는 모델, 3번 반복).</p>
+<p>신경망을 얼마나 줄여도 되는지 보려고 4칸부터 128칸까지 바꿔 다시 학습했다(기본 AI, 3번 반복).</p>
 <figure>
 <p class="ft">그림 6. 신경망 크기별 종합 점수</p>
 <ul class="lg"><li><i style="--c:var(--s1)"></i>DQN</li><li><i style="--c:var(--s2)"></i>PPO</li><li><i style="--c:var(--s3)"></i>SAC</li></ul>
 <svg id="f7" role="img" aria-label="신경망 크기별 종합 점수"></svg>
 </figure>
 <p>신경망 계산에는 백만분의 몇 초가 걸린다. 입력을 만드는 시간(8 µs)을 더해도 판단 한 번에 0.00001초쯤이고, 판단해야 하는 순간은 한 시간에 500~600번이다. DQN과 SAC는 8~16칸으로 줄여도 점수가 떨어지지 않았고, PPO는 8칸 이하에서 크게 나빠졌다.</p>
-<p>예측 모델은 이보다 100배쯤 무겁다. 불필요 확률을 입력으로 쓰려면 판단할 때마다 입력 요약에 157 µs, 예측에 1021 µs가 더 들고 용량도 약 1.9 MB다. 그래도 0.001초 정도다. 벌점 방식은 예측 모델을 학습할 때만 쓰므로 실제로 판단할 때는 이 비용이 들지 않는다.</p>
+<p>예측 모델은 이보다 100배쯤 무겁다. 불필요 확률을 입력으로 쓰려면 판단할 때마다 입력 요약에 157 µs, 예측에 1021 µs가 더 들고 용량도 약 1.9 MB다. 그래도 0.001초 정도다. 바로 벌점 AI는 예측 모델을 학습할 때만 쓰므로 실제로 판단할 때는 이 비용이 들지 않는다.</p>
 <p>계산량 때문에 휴대폰에서 못 쓸 일은 없어 보인다. 실제로 쓰기 어려운 이유는 셀 정보가 2초에 한 번만 오는 것과, 일반 앱이 휴대폰이 붙을 셀을 정할 수 없는 것이다.</p>
 
 <h3 id="e8">실험 8. 보정값과 학습 데이터를 바꾼 결과</h3>
@@ -464,17 +476,17 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <div class="scroll"><table>
 <thead><tr><th>규칙과의 점수 차이 (100점 기준)</th><th class="n">+2 dB</th><th class="n">+2.5 dB</th><th class="n">+3 dB (본 실험)</th></tr></thead>
 <tbody>
-<tr><td>DQN, 예측 없음</td><td class="n">−10.1 [−15.2, −5.7]</td><td class="n">−7.3 [−12.3, +0.4]</td><td class="n">−6.2 [−11.7, +0.3]</td></tr><tr><td>PPO, 예측 없음</td><td class="n">−6.4 [−14.1, −1.5]</td><td class="n">−3.3 [−9.1, +1.2]</td><td class="n">−0.7 [−5.4, +3.7]</td></tr><tr><td>SAC, 예측 없음</td><td class="n">−5.3 [−8.7, −0.7]</td><td class="n">−3.9 [−7.1, +2.6]</td><td class="n">−1.6 [−4.6, +4.5]</td></tr><tr class="hi"><td>DQN, 벌점 방식</td><td class="n">−0.3 [−4.8, +2.5]</td><td class="n">−0.4 [−7.8, +5.3]</td><td class="n">+4.1 [+1.5, +9.8]</td></tr><tr class="hi"><td>PPO, 벌점 방식</td><td class="n">−1.1 [−3.3, +2.4]</td><td class="n">+0.8 [−2.3, +5.4]</td><td class="n">+4.0 [+1.5, +9.7]</td></tr><tr class="hi"><td>SAC, 벌점 방식</td><td class="n">−0.2 [−3.8, +2.5]</td><td class="n">+0.6 [−3.4, +6.3]</td><td class="n">−0.6 [−4.1, +5.5]</td></tr>
+<tr><td>기본 DQN</td><td class="n">−10.1 [−15.2, −5.7]</td><td class="n">−7.3 [−12.3, +0.4]</td><td class="n">−6.2 [−11.7, +0.3]</td></tr><tr><td>기본 PPO</td><td class="n">−6.4 [−14.1, −1.5]</td><td class="n">−3.3 [−9.1, +1.2]</td><td class="n">−0.7 [−5.4, +3.7]</td></tr><tr><td>기본 SAC</td><td class="n">−5.3 [−8.7, −0.7]</td><td class="n">−3.9 [−7.1, +2.6]</td><td class="n">−1.6 [−4.6, +4.5]</td></tr><tr class="hi"><td>바로 벌점 DQN</td><td class="n">−0.3 [−4.8, +2.5]</td><td class="n">−0.4 [−7.8, +5.3]</td><td class="n">+4.1 [+1.5, +9.8]</td></tr><tr class="hi"><td>바로 벌점 PPO</td><td class="n">−1.1 [−3.3, +2.4]</td><td class="n">+0.8 [−2.3, +5.4]</td><td class="n">+4.0 [+1.5, +9.7]</td></tr><tr class="hi"><td>바로 벌점 SAC</td><td class="n">−0.2 [−3.8, +2.5]</td><td class="n">+0.6 [−3.4, +6.3]</td><td class="n">−0.6 [−4.1, +5.5]</td></tr>
 <tr><td>불필요 확률 예측만으로 정하는 규칙</td><td class="n">−1.4 [−4.5, +0.9]</td><td class="n">−0.6 [−4.8, +3.8]</td><td class="n">+4.1 [+0.7, +7.1]</td></tr>
 </tbody></table></div>
 <ul>
-<li>예측 없는 AI는 어느 보정값에서도 규칙보다 좋지 않았다. 2 dB에서는 셋 다 규칙보다 확실히 나빴다.</li>
-<li>벌점 방식이 예측 없는 AI보다 좋은 것은 보정값을 바꿔도 같았다. AI 3개 × 보정값 3개, 9번 비교에서 모두 좋아졌고 7번은 구간이 0을 포함하지 않았다.</li>
-<li>벌점 방식이 단순 규칙보다 좋은 것은 3 dB에서 DQN과 PPO뿐이었다. 2와 2.5 dB에서는 셋 다 규칙과 거의 같았다. 실제로 잰 편향이 2.5 dB이므로 중요한 결과다.</li>
+<li>기본 AI는 어느 보정값에서도 규칙보다 좋지 않았다. 2 dB에서는 셋 다 규칙보다 확실히 나빴다.</li>
+<li>바로 벌점 AI가 기본 AI보다 좋은 것은 보정값을 바꿔도 같았다. AI 3개 × 보정값 3개, 9번 비교에서 모두 좋아졌고 7번은 구간이 0을 포함하지 않았다.</li>
+<li>바로 벌점 AI가 단순 규칙보다 좋은 것은 3 dB에서 DQN과 PPO뿐이었다. 2와 2.5 dB에서는 셋 다 규칙과 거의 같았다. 실제로 잰 편향이 2.5 dB이므로 중요한 결과다.</li>
 </ul>
 <p>따라서 감소율과 신호로 AI가 규칙보다 낫다고 말할 수 없다.</p>
 <h4>학습 데이터</h4>
-<p>예측 없는 모델로 확인했다. 새 데이터만으로 학습하거나, KTX만으로 학습하거나, KTX를 빼고 학습해도 세 AI 모두 점수 차이가 확인되지 않았다. 기존 데이터를 섞은 것이 결과를 나쁘게 하지 않았고, KTX 전용 모델을 따로 만들 이유도 없었다.</p>
+<p>기본 AI로 확인했다. 새 데이터만으로 학습하거나, KTX만으로 학습하거나, KTX를 빼고 학습해도 세 AI 모두 점수 차이가 확인되지 않았다. 기존 데이터를 섞은 것이 결과를 나쁘게 하지 않았고, KTX 전용 모델을 따로 만들 이유도 없었다.</p>
 
 <h3 id="e9">실험 9. 끊김까지 채점한 결과</h3>
 <p>종합 점수에는 머물다가 끊겨서 옮긴 횟수가 들어 있지 않다. AI는 끊기면 벌점을 받으며 학습했는데 점수에는 그 결과가 나타나지 않는다. 그래서 AI가 학습할 때 받는 벌점을 모두 합친 점수로 다시 비교했다. 끊김 1번은 불필요한 핸드오버 0.6번으로 계산한다(벌점 3과 5). 이 비교는 실험 8의 결과를 본 뒤에 추가했다.</p>
@@ -482,13 +494,13 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <div class="scroll"><table>
 <thead><tr><th></th><th class="n">불필요 감소</th><th class="n">신호 변화</th><th class="n">끊김 (망 핸드오버 100번당)</th><th class="n">벌점 합계 점수</th></tr></thead>
 <tbody>
-<tr><td>① 단순 규칙</td><td class="n">79%</td><td class="n">−0.21 dB</td><td class="n">13.8</td><td class="n">43</td></tr><tr><td>② AI와 같은 벌점으로 고른 규칙</td><td class="n">67%</td><td class="n">−0.04 dB</td><td class="n">10.8</td><td class="n">42</td></tr><tr><td>③ 시험 데이터를 보고 고른 규칙</td><td class="n">74%</td><td class="n">−0.08 dB</td><td class="n">11.6</td><td class="n">46</td></tr><tr><td>PPO, 예측 없음</td><td class="n">75%</td><td class="n">−0.06 dB</td><td class="n">7.8</td><td class="n">56</td></tr><tr class="hi"><td>PPO, 벌점 방식</td><td class="n">82%</td><td class="n">−0.19 dB</td><td class="n">9.1</td><td class="n">58</td></tr><tr><td>DQN, 벌점 방식</td><td class="n">84%</td><td class="n">−0.28 dB</td><td class="n">11.0</td><td class="n">53</td></tr><tr><td>SAC, 벌점 방식</td><td class="n">86%</td><td class="n">−0.58 dB</td><td class="n">17.2</td><td class="n">34</td></tr>
+<tr><td>① 단순 규칙</td><td class="n">79%</td><td class="n">−0.21 dB</td><td class="n">13.8</td><td class="n">43</td></tr><tr><td>② AI와 같은 벌점으로 고른 규칙</td><td class="n">67%</td><td class="n">−0.04 dB</td><td class="n">10.8</td><td class="n">42</td></tr><tr><td>③ 시험 데이터를 보고 고른 규칙</td><td class="n">74%</td><td class="n">−0.08 dB</td><td class="n">11.6</td><td class="n">46</td></tr><tr><td>기본 PPO</td><td class="n">75%</td><td class="n">−0.06 dB</td><td class="n">7.8</td><td class="n">56</td></tr><tr class="hi"><td>바로 벌점 PPO</td><td class="n">82%</td><td class="n">−0.19 dB</td><td class="n">9.1</td><td class="n">58</td></tr><tr><td>바로 벌점 DQN</td><td class="n">84%</td><td class="n">−0.28 dB</td><td class="n">11.0</td><td class="n">53</td></tr><tr><td>바로 벌점 SAC</td><td class="n">86%</td><td class="n">−0.58 dB</td><td class="n">17.2</td><td class="n">34</td></tr>
 </tbody></table></div>
 <p>규칙은 많이 줄이면(①) 자주 끊기고, 덜 끊기게 맞추면(②) 줄이는 양이 적어졌다. PPO는 많이 줄이면서 덜 끊겼다.</p>
 <div class="scroll"><table>
 <thead><tr><th>벌점 합계 점수의 차이 (100점 기준)</th><th class="n">+2 dB</th><th class="n">+2.5 dB</th><th class="n">+3 dB</th></tr></thead>
 <tbody>
-<tr><td>PPO 예측 없음 − ①</td><td class="n">+8.8 [+1.7, +18.8]</td><td class="n">+12.1 [+3.6, +23.2]</td><td class="n">+12.9 [+8.2, +19.3]</td></tr><tr><td>PPO 예측 없음 − ③</td><td class="n">+5.3 [−3.8, +17.8]</td><td class="n">+8.6 [+2.4, +18.2]</td><td class="n">+9.8 [+5.8, +17.3]</td></tr><tr class="hi"><td>PPO 벌점 방식 − ①</td><td class="n">+14.5 [+8.6, +22.2]</td><td class="n">+14.9 [−1.2, +28.5]</td><td class="n">+14.7 [+8.7, +22.4]</td></tr><tr class="hi"><td>PPO 벌점 방식 − ③</td><td class="n">+11.0 [+4.9, +21.8]</td><td class="n">+11.3 [−2.5, +22.3]</td><td class="n">+11.6 [+6.6, +19.0]</td></tr><tr><td>DQN 벌점 방식 − ①</td><td class="n">+7.3 [−2.8, +13.0]</td><td class="n">+9.6 [+2.0, +16.1]</td><td class="n">+10.3 [+5.3, +16.7]</td></tr><tr><td>DQN 벌점 방식 − ③</td><td class="n">+3.8 [−10.2, +13.3]</td><td class="n">+6.0 [−2.2, +15.2]</td><td class="n">+7.3 [−0.4, +17.4]</td></tr><tr><td>SAC 벌점 방식 − ①</td><td class="n">−1.7 [−10.8, +8.2]</td><td class="n">+3.8 [−8.0, +10.3]</td><td class="n">−8.5 [−21.9, +1.7]</td></tr>
+<tr><td>기본 PPO − ①</td><td class="n">+8.8 [+1.7, +18.8]</td><td class="n">+12.1 [+3.6, +23.2]</td><td class="n">+12.9 [+8.2, +19.3]</td></tr><tr><td>기본 PPO − ③</td><td class="n">+5.3 [−3.8, +17.8]</td><td class="n">+8.6 [+2.4, +18.2]</td><td class="n">+9.8 [+5.8, +17.3]</td></tr><tr class="hi"><td>바로 벌점 PPO − ①</td><td class="n">+14.5 [+8.6, +22.2]</td><td class="n">+14.9 [−1.2, +28.5]</td><td class="n">+14.7 [+8.7, +22.4]</td></tr><tr class="hi"><td>바로 벌점 PPO − ③</td><td class="n">+11.0 [+4.9, +21.8]</td><td class="n">+11.3 [−2.5, +22.3]</td><td class="n">+11.6 [+6.6, +19.0]</td></tr><tr><td>바로 벌점 DQN − ①</td><td class="n">+7.3 [−2.8, +13.0]</td><td class="n">+9.6 [+2.0, +16.1]</td><td class="n">+10.3 [+5.3, +16.7]</td></tr><tr><td>바로 벌점 DQN − ③</td><td class="n">+3.8 [−10.2, +13.3]</td><td class="n">+6.0 [−2.2, +15.2]</td><td class="n">+7.3 [−0.4, +17.4]</td></tr><tr><td>바로 벌점 SAC − ①</td><td class="n">−1.7 [−10.8, +8.2]</td><td class="n">+3.8 [−8.0, +10.3]</td><td class="n">−8.5 [−21.9, +1.7]</td></tr>
 </tbody></table></div>
 <p>PPO는 보정값 세 가지 모두에서 규칙 ①보다 9~15점, 규칙 ③보다 5~12점 높았다. 구간이 0을 포함한 곳도 있지만 방향은 모두 같았다. DQN은 ①보다는 대체로 높았지만 ③과는 차이가 확인되지 않았고, SAC는 나은 점이 없었다.</p>
 <p>규칙은 6.5 dB가 안 되면 옮기지 않는데 PPO는 3~6 dB에서도 가끔 옮긴다. 옆 셀이 조금 더 센 상태로 있다가 원래 셀이 사라지는 일을 그만큼 피하는 것으로 보인다. 보정값을 바꿔도 AI가 규칙보다 좋게 나온 것은 이 비교뿐이다. 새로 측정해서 확인하기 전까지는 가능성으로만 말해야 한다.</p>
@@ -500,37 +512,37 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <p>실제 망이 셀을 옮긴 순간마다 모델은 어떻게 했는지 확인하고, 그 이동의 결과에 따라 다섯 가지로 나눠 셌다.</p>
 <figure>
 <p class="ft">그림 7. 실제 망이 옮긴 순간 모델의 행동</p>
-<p class="fs">같은 주파수 안에서 옮긴 순간만 셌다. 모델이 그때 이미 다른 셀에 있어서 비교할 수 없는 경우는 뺐다. "PPO 벌점"은 불필요 확률을 학습 벌점으로 쓴 PPO이고, PPO는 시드 5개 평균이다.</p>
+<p class="fs">같은 주파수 안에서 옮긴 순간만 셌다. 모델이 그때 이미 다른 셀에 있어서 비교할 수 없는 경우는 뺐다. PPO는 시드 5개 평균이다.</p>
 <ul class="lg" id="f8l"></ul>
 <div id="f8"></div>
-<figcaption>약해진 이동은 옮긴 셀이 더 약했던 경우, 원래 셀 사라짐은 옮길 수밖에 없던 경우다. 따라 옮김에는 망보다 먼저 옮긴 것도 들어 있다.</figcaption>
+<figcaption>따라 옮김에는 망보다 먼저 옮긴 것도 들어 있다.</figcaption>
 </figure>
 <ul>
-<li>핑퐁이 된 이동은 셋 다 절반 넘게 옮기지 않았다. 벌점 방식 PPO(66%)와 규칙(64%)이 비슷하고, 예측 없는 PPO는 55%다.</li>
-<li>옮겨도 조금만 좋아지는 경우에 차이가 컸다. 규칙은 머물다가 40%가 끊겼고, 벌점 방식 PPO는 22%가 끊겼다. 실험 9에서 PPO가 덜 끊긴 것은 이런 경우가 많다.</li>
-<li>좋아진 이동을 따라간 비율은 예측 없는 PPO가 가장 높다. 벌점 방식 PPO는 40%를 늦게 옮겼고, 그래서 신호를 조금 잃었다.</li>
+<li>핑퐁이 된 이동은 셋 다 절반 넘게 옮기지 않았다. 바로 벌점 PPO(66%)와 규칙(64%)이 비슷하고, 기본 PPO는 55%다.</li>
+<li>옮겨도 조금만 좋아지는 경우에 차이가 컸다. 규칙은 머물다가 40%가 끊겼고, 바로 벌점 PPO는 22%가 끊겼다. 실험 9에서 PPO가 덜 끊긴 것은 이런 경우가 많다.</li>
+<li>좋아진 이동을 따라간 비율은 기본 PPO가 가장 높다. 바로 벌점 PPO는 40%를 늦게 옮겼고, 그래서 신호를 조금 잃었다.</li>
 </ul>
 
 <h3>실제 장면 3개</h3>
-<p>위쪽 선은 셀별 신호 세기(dBm, 위로 갈수록 셈)이고 아래 막대는 그 시각에 붙어 있던 셀이다. 막대와 선의 색이 같으면 같은 셀이고 회색은 그 밖의 셀이다. 셋 다 승용차에서 측정했다.</p>
+<p>위쪽 선은 셀별 신호 세기(dBm, 위로 갈수록 셈)이고 아래 막대는 실제 망, AI, 단순 규칙이 각각 그 시각에 어느 셀에 붙어 있었는지를 보여 준다. 막대 안의 A셀, B셀은 장면마다 새로 붙인 셀 이름이고, 막대가 바뀌는 곳이 셀을 옮긴 때다. 막대와 선의 색이 같으면 같은 셀이고 회색은 그 밖의 셀이다. 셋 다 승용차에서 측정했다.</p>
 <figure>
-<p class="ft">장면 1. 핑퐁을 피한 예. 50초 동안 망은 12번, PPO는 2번 옮김</p>
+<p class="ft">장면 1. 핑퐁을 피한 예. 50초 동안 실제 망은 12번, 바로 벌점 PPO는 2번 옮김</p>
 <svg id="x0" role="img" aria-label="핑퐁 장면에서 망과 모델의 셀 이동"></svg>
-<figcaption>세기가 비슷한 셀이 여러 개 있는 곳이다. 망은 A에서 B로 갔다가 1.6초 만에 돌아왔다. 벌점 방식 PPO는 A에 머물렀고, 이 구간의 평균 신호는 망과 거의 같았다(−0.02 dB). 단순 규칙은 4번 옮겼다.</figcaption>
+<figcaption>세기가 비슷한 셀이 여러 개 있는 곳이다. 망은 A셀에서 B셀로 갔다가 1.6초 만에 돌아왔다. 바로 벌점 PPO는 A셀에 머물렀고, 이 구간의 평균 신호는 망과 거의 같았다(−0.02 dB). 단순 규칙은 4번 옮겼다.
 </figure>
 <figure>
 <p class="ft">장면 2. 핑퐁은 피했지만 신호가 3 dB 약해진 예</p>
 <svg id="x1" role="img" aria-label="핑퐁을 피한 대신 신호를 잃은 장면"></svg>
-<figcaption>옆 셀 B가 6 dB 세졌다. 망은 B로 갔다가 20초 뒤 A로 돌아왔다. 벌점 방식 PPO와 규칙은 A에 계속 머물러서 되돌아오는 일은 없었지만 30초 평균 신호가 망보다 3 dB 약했다.</figcaption>
+<figcaption>옆에 있던 B셀이 A셀보다 6 dB 세졌다. 망은 B셀로 갔다가 20초 뒤 A셀로 돌아왔다. 바로 벌점 PPO와 규칙은 A셀에 계속 머물러서 되돌아오는 일은 없었지만 30초 평균 신호가 망보다 3 dB 약했다.
 </figure>
 <figure>
 <p class="ft">장면 3. 옮겨야 할 때 머물다가 끊긴 예</p>
 <svg id="x5" role="img" aria-label="머물다가 끊겨서 옮긴 장면"></svg>
-<figcaption>B가 5 dB 셌고 10초 뒤에는 차이가 9 dB까지 커졌다. 망과 예측 없는 PPO는 바로 B로 옮겼다. 벌점 방식 PPO는 A에 머물다가 18.7초 뒤 A가 사라져서 강제로 옮겼고, 평균 신호가 4.8 dB 약했다.</figcaption>
+<figcaption>B셀이 5 dB 셌고 10초 뒤에는 차이가 9 dB까지 커졌다. 망과 기본 PPO는 바로 B셀로 옮겼다. 바로 벌점 PPO는 A셀에 머물다가 18.7초 뒤 A셀이 사라져서 강제로 옮겼고, 평균 신호가 4.8 dB 약했다.
 </figure>
 
 <h3>판단에 많이 쓰는 입력</h3>
-<p>입력을 한 묶음씩 다른 순간의 값으로 바꿔 넣고 판단이 얼마나 바뀌는지 셌다. 많이 바뀔수록 모델이 판단에 많이 쓰는 입력이다. 벌점 방식 PPO의 결과다.</p>
+<p>입력을 한 묶음씩 다른 순간의 값으로 바꿔 넣고 판단이 얼마나 바뀌는지 셌다. 많이 바뀔수록 모델이 판단에 많이 쓰는 입력이다. 바로 벌점 PPO의 결과다.</p>
 <div class="scroll"><table>
 <thead><tr><th>바꿔 넣은 입력</th><th class="n">판단이 바뀐 비율</th></tr></thead>
 <tbody>
@@ -546,7 +558,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <thead><tr><th style="width:24%">연구 질문</th><th>답</th><th style="width:27%">근거</th></tr></thead>
 <tbody>
 <tr><td>1. AI가 개선을 하는가</td><td>실제 망보다는 확실히 개선한다. 학습 데이터로 값을 맞춘 단순 규칙과는 감소율과 신호가 비슷하고, 끊김까지 보면 PPO가 낫다.</td><td>실험 1, 3, 8, 9<br>PPO 82% / −0.19 dB<br>규칙 79% / −0.21 dB<br>끊김 9.1 대 13.8</td></tr>
-<tr><td>　선행 모델은 도움이 되나</td><td>신호 예측, 핑퐁 위험, 불필요 확률 모두 판단 모델의 입력으로 넣으면 도움이 안 된다. 불필요 확률을 학습 벌점으로 쓰면 도움이 되는데, 확률을 예측한 효과는 DQN에서만 확인됐다.</td><td>실험 2, 3, 4</td></tr>
+<tr><td>　선행 모델은 도움이 되나</td><td>신호 예측, 핑퐁 위험, 불필요 확률 모두 판단 모델의 입력으로 넣으면 도움이 안 된다. 옮기는 순간 불필요 확률만큼 벌점을 주면(바로 벌점 AI) 도움이 되는데, 확률을 예측한 효과는 DQN에서만 확인됐다.</td><td>실험 2, 3, 4</td></tr>
 <tr><td>2. 이동수단별 속도를 감안해 적용할 수 있는가</td><td>한 모델로 모든 이동수단에서 망보다 개선한다. 예측 범위를 이동수단마다 다르게 할 근거는 찾지 못했다.</td><td>실험 5<br>승용차 92%, 지하철 83%, KTX 78% 감소</td></tr>
 <tr><td>3. 판단 비용이 적절한가</td><td>적절하다. 토큰은 쓰지 않고, 휴대폰에서도 부담이 없을 크기다. 휴대폰에서 직접 재는 일은 남아 있다.</td><td>실험 7<br>곱셈 6,528번, 26 KB</td></tr>
 </tbody></table></div>
@@ -557,9 +569,9 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <h3>확인된 것</h3>
 <ul>
 <li>실제 망보다 불필요한 핸드오버를 크게 줄일 수 있다. 규칙과 AI 모두 69~86%를 줄였고 다섯 시험 묶음에서 방향이 같았다.</li>
-<li>예측 없는 AI가 단순 규칙보다 낫다는 증거는 없다. 보정값을 바꿔도 같았고, 2 dB에서는 규칙이 더 나았다.</li>
+<li>기본 AI가 단순 규칙보다 낫다는 증거는 없다. 보정값을 바꿔도 같았고, 2 dB에서는 규칙이 더 나았다.</li>
 <li>신호 예측, 핑퐁 위험, 불필요 확률을 판단 모델의 입력으로 넣는 것은 효과가 없었다(51번 비교).</li>
-<li>불필요 확률을 학습 벌점으로 쓰면 예측 없는 AI보다 좋다. 보정값을 바꾼 9번 비교에서 모두 좋아졌고 7번은 구간이 0을 포함하지 않았다.</li>
+<li>바로 벌점 AI는 기본 AI보다 좋다. 보정값을 바꾼 9번 비교에서 모두 좋아졌고 7번은 구간이 0을 포함하지 않았다.</li>
 <li>불필요한 핸드오버에만 벌점을 주면 세 AI 모두 신호가 나빠졌다.</li>
 <li>판단 모델은 휴대폰에서 돌려도 될 만큼 작다.</li>
 </ul>
@@ -583,53 +595,12 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 </section>
 
 <section id="s9">
-<h2>9. 예상 질문</h2>
-<div class="qa">
-<h3>4차에서는 38% 줄였다고 했는데 왜 이번에는 80%대인가?</h3>
-<p>대부분 불필요한 핸드오버의 정의가 달라졌기 때문이다. 4차의 정의는 신호가 좋아진 이동까지 불필요로 셌고, 그런 이동은 줄이기 어렵다. 이번 PPO(예측 없음)를 4차의 정의로 재면 42%다. 두 숫자를 비교해서 두 배 좋아졌다고 말하면 안 된다.</p>
-<h3>단순 규칙도 잘하는데 AI가 왜 필요한가?</h3>
-<p>줄이는 양과 신호만 보면 규칙으로도 충분하다. AI가 나은 점은 끊김이다. 규칙은 덜 끊기게 맞추면 줄이는 양이 79%에서 67%로 떨어진다. PPO는 82%를 줄이면서 끊김이 100번당 14번에서 9번으로 줄었다.</p>
-<h3>여기서 말하는 예측은 무엇에 대한 예측인가?</h3>
-<p>세 가지다. 신호 예측은 10·20·30초 뒤의 신호 세기, 핑퐁 위험 예측은 지금 옮기면 30초 안에 되돌아올 확률, 불필요 확률 예측은 지금 옮기면 불필요한 핸드오버가 될 확률이다. 입력으로 넣는 실험은 셋 다 했고, 학습 벌점으로 쓰는 실험은 불필요 확률로만 했다.</p>
-<h3>예측값을 입력으로 쓰는 것과 벌점으로 쓰는 것은 뭐가 다른가?</h3>
-<p>입력으로 쓰면 모델이 판단할 때마다 예측값을 보고, 그 값을 어떻게 이용할지 스스로 학습해야 한다. 벌점으로 쓰면 모델은 예측값을 보지 않는다. 학습하는 동안 불필요할 것 같은 이동을 하면 그 자리에서 벌점을 받는다. 학습이 끝나면 예측 모델은 필요 없다.</p>
-<h3>실제로 휴대폰에 넣어 본 것도 아닌데 믿을 수 있나?</h3>
-<p>측정한 기록에서 모델의 선택이 망의 선택보다 나았다는 것까지만 말할 수 있다. 기록에 옆 셀의 신호가 함께 남아 있어서 신호 세기는 비교할 수 있다. 모델이 머물기로 했을 때 망이 어떻게 반응할지는 기록에 없다.</p>
-<h3>왜 속도(Mbps)가 아니라 신호 세기로 재나?</h3>
-<p>속도는 실제로 붙어 있던 셀에서만 잴 수 있어서, 모델이 고른 다른 셀의 속도는 기록에 없다. 신호 세기는 옆 셀도 함께 기록된다.</p>
-<h3>권한을 더 받으면 1초마다 측정할 수 있나?</h3>
-<p>할 수 없다. 앱은 1초마다 기록하지만 안드로이드가 셀 정보를 2초에 한 번만 새로 준다. 안드로이드에 고정된 값이라 권한과 상관이 없다. 제조사나 통신사의 시스템 앱, 또는 휴대폰의 통신 칩을 직접 읽는 전문 장비로는 더 자주 볼 수 있다.</p>
-<h3>점수의 0.2는 누가 정했나?</h3>
-<p>우리가 정했다. 이 비율을 바꿔도 순서가 같은지 확인했다. 벌점 방식 PPO는 단순 규칙보다 감소율과 신호가 둘 다 높아서 비율과 상관없이 앞선다. 신호 1 dB를 감소율 100%포인트로 계산하면 예측 없는 PPO가 1등이 된다.</p>
-<h3>AI 3개 중 무엇을 써야 하나?</h3>
-<p>벌점 방식 PPO다. 세 보정값 모두에서 벌점 합계 점수가 가장 높았고, 벌점 방식 중에서 신호를 가장 잘 지켰고, 덜 끊겼다. SAC는 가장 많이 줄이지만 신호를 많이 잃고 자주 끊긴다. DQN은 그 중간이다. PPO는 신경망을 8칸 이하로 줄이면 크게 나빠지므로 32칸 이상으로 쓴다.</p>
-</div>
-</section>
-
-<section id="s10">
-<h2>10. 고친 숫자</h2>
-<p>지금까지 보고했거나 대화에서 말한 것 중 틀렸거나 바뀐 것이다. 논문에는 오른쪽 값을 쓴다.</p>
-<div class="scroll"><table>
-<thead><tr><th>예전에 한 말</th><th>고친 내용</th></tr></thead>
-<tbody>
-<tr><td>1초 기록에서는 떨어져 보이는 핸드오버가 52% → 10%로 줄었다</td><td>10%는 21건만 본 값이었다. 새 데이터 전체 2,388건으로는 28%다</td></tr>
-<tr><td>불필요 확률 예측의 구별력은 0.73~0.82다</td><td>실제로 고를 일이 없는 약한 옆 셀까지 섞어 잰 값이었다. 판단하는 순간만 보면 0.58~0.60이다</td></tr>
-<tr><td>불필요한 핸드오버는 전체의 64%다</td><td>신호가 좋아진 이동까지 센 정의였다. 새 정의로는 26%다</td></tr>
-<tr><td>신호를 같이 벌점으로 주면 감소율은 그대로이고 신호 손해만 4분의 1이 된다</td><td>신호 손해가 크게 주는 것은 맞지만 감소율도 같이 줄어든다 (PPO 85% → 75%)</td></tr>
-<tr><td>핑퐁이 98% 줄었다 (3차)</td><td>기존 데이터의 값이다. 새 데이터에서는 PPO가 예측 없이 76%, 벌점 방식으로 85%다</td></tr>
-<tr><td>신호를 망 수준으로 맞추면 PPO가 규칙보다 낫다 (12/22 대화, 한 번 돌린 값)</td><td>3번 반복하고 규칙도 같은 조건으로 맞추면 차이가 확인되지 않는다</td></tr>
-<tr><td>벌점 방식 DQN·PPO는 단순 규칙을 앞선다 (12/22 밤 대화)</td><td>보정값 3 dB에서만 그렇다. 2와 2.5 dB에서는 종합 점수가 규칙과 같다. PPO가 덜 끊긴다는 것은 이번에 새로 찾았다</td></tr>
-<tr><td>KTX에서는 예측값을 입력으로 넣으면 조금 도움이 되는 것 같다 (12/22 대화, 두 번 돌린 값)</td><td>5번 반복하니 차이가 확인되지 않았다</td></tr>
-</tbody></table></div>
-</section>
-
-<section id="s11">
 <h2>부록. 전체 결과표</h2>
 <p>179줄이다. 시험 묶음 5개를 합친 값의 시드 평균이다. 점수 차이의 대괄호는 95% 구간이고, 0을 포함하지 않으면 차이가 있다고 본다.</p>
 <p class="small">예측 범위의 "수단별 ①"은 이동수단마다 한 셀에 머무는 시간에 가까운 범위(승용차 20초, 지하철·KTX 10초)를, "수단별 ②"는 학습 데이터에서 예측이 가장 잘 맞은 범위를 쓴 것이다.</p>
 <details><summary>전체 결과표 펼치기</summary>
 <div class="scroll"><table>
-<thead><tr><th>구성</th><th class="n">불필요 감소</th><th class="n">신호 변화 dB</th><th class="n">점수</th><th class="n">핸드오버 감소</th><th class="n">끊겨서 옮김</th><th class="n">예측 없음과 점수 차이</th><th class="n">단순 규칙과 점수 차이</th><th class="n">시드</th></tr></thead>
+<thead><tr><th>구성</th><th class="n">불필요 감소</th><th class="n">신호 변화 dB</th><th class="n">점수</th><th class="n">핸드오버 감소</th><th class="n">끊겨서 옮김</th><th class="n">기본 AI와 점수 차이</th><th class="n">단순 규칙과 점수 차이</th><th class="n">시드</th></tr></thead>
 <tbody>
 <tr class="g"><th colspan="9">규칙</th></tr>
 <tr><td>3 dB 세면 바로 옮김</td><td class="n">−67%</td><td class="n">+0.47</td><td class="n">−0.578</td><td class="n">−33%</td><td class="n">7%</td><td class="n"></td><td class="n">−1.323 [−1.615, −1.203]</td><td class="n">1</td></tr>
@@ -643,7 +614,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>불필요 확률 예측만으로 정함 (30초)</td><td class="n">83%</td><td class="n">−0.29</td><td class="n">0.777</td><td class="n">31%</td><td class="n">22%</td><td class="n"></td><td class="n">+0.031 [−0.009, +0.059]</td><td class="n">1</td></tr>
 <tr><td>불필요 확률 예측만으로 정함 (수단별 ②)</td><td class="n">82%</td><td class="n">−0.29</td><td class="n">0.763</td><td class="n">31%</td><td class="n">22%</td><td class="n"></td><td class="n">+0.017 [−0.051, +0.059]</td><td class="n">1</td></tr>
 <tr class="g"><th colspan="9">본 실험 · DQN</th></tr>
-<tr><td>예측 없음</td><td class="n">69%</td><td class="n">−0.05</td><td class="n">0.683</td><td class="n">21%</td><td class="n">10%</td><td class="n"></td><td class="n">−0.062 [−0.117, +0.003]</td><td class="n">5</td></tr>
+<tr><td>기본 AI</td><td class="n">69%</td><td class="n">−0.05</td><td class="n">0.683</td><td class="n">21%</td><td class="n">10%</td><td class="n"></td><td class="n">−0.062 [−0.117, +0.003]</td><td class="n">5</td></tr>
 <tr><td>최근 평균 신호 차이 (예측 아님)</td><td class="n">67%</td><td class="n">−0.08</td><td class="n">0.657</td><td class="n">21%</td><td class="n">11%</td><td class="n">−0.026 [−0.075, +0.012]</td><td class="n">−0.089 [−0.167, −0.009]</td><td class="n">5</td></tr>
 <tr><td>핑퐁 위험 입력</td><td class="n">71%</td><td class="n">−0.09</td><td class="n">0.688</td><td class="n">22%</td><td class="n">11%</td><td class="n">+0.005 [−0.036, +0.047]</td><td class="n">−0.057 [−0.106, +0.013]</td><td class="n">5</td></tr>
 <tr><td>신호 예측 입력 (10초)</td><td class="n">70%</td><td class="n">−0.08</td><td class="n">0.681</td><td class="n">22%</td><td class="n">10%</td><td class="n">−0.002 [−0.032, +0.030]</td><td class="n">−0.064 [−0.124, +0.007]</td><td class="n">5</td></tr>
@@ -662,12 +633,12 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>최근 평균 + 불필요 확률 입력 (수단별 ①)</td><td class="n">71%</td><td class="n">−0.09</td><td class="n">0.694</td><td class="n">22%</td><td class="n">10%</td><td class="n">+0.011 [−0.025, +0.051]</td><td class="n">−0.051 [−0.097, +0.016]</td><td class="n">5</td></tr>
 <tr><td>최근 평균 + 불필요 확률 입력 (수단별 ②)</td><td class="n">69%</td><td class="n">−0.06</td><td class="n">0.677</td><td class="n">21%</td><td class="n">10%</td><td class="n">−0.007 [−0.051, +0.028]</td><td class="n">−0.069 [−0.129, +0.013]</td><td class="n">5</td></tr>
 <tr><td>최근 평균 + 핑퐁 위험 + 불필요 확률 입력</td><td class="n">71%</td><td class="n">−0.07</td><td class="n">0.697</td><td class="n">23%</td><td class="n">11%</td><td class="n">+0.013 [−0.040, +0.048]</td><td class="n">−0.049 [−0.102, +0.008]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (10초)</td><td class="n">81%</td><td class="n">−0.27</td><td class="n">0.758</td><td class="n">29%</td><td class="n">14%</td><td class="n">+0.075 [+0.017, +0.135]</td><td class="n">+0.013 [−0.017, +0.066]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (20초)</td><td class="n">84%</td><td class="n">−0.33</td><td class="n">0.779</td><td class="n">31%</td><td class="n">18%</td><td class="n">+0.095 [+0.042, +0.151]</td><td class="n">+0.033 [+0.007, +0.084]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (30초)</td><td class="n">84%</td><td class="n">−0.34</td><td class="n">0.774</td><td class="n">31%</td><td class="n">19%</td><td class="n">+0.091 [+0.037, +0.149]</td><td class="n">+0.029 [−0.001, +0.083]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ①)</td><td class="n">82%</td><td class="n">−0.26</td><td class="n">0.767</td><td class="n">29%</td><td class="n">14%</td><td class="n">+0.084 [+0.020, +0.148]</td><td class="n">+0.022 [−0.011, +0.070]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ②)</td><td class="n">84%</td><td class="n">−0.28</td><td class="n">0.786</td><td class="n">30%</td><td class="n">16%</td><td class="n">+0.103 [+0.045, +0.163]</td><td class="n">+0.041 [+0.015, +0.098]</td><td class="n">5</td></tr>
-<tr class="g"><th colspan="9">벌점 방식의 원인 비교 · DQN</th></tr>
+<tr><td>바로 벌점 AI (10초)</td><td class="n">81%</td><td class="n">−0.27</td><td class="n">0.758</td><td class="n">29%</td><td class="n">14%</td><td class="n">+0.075 [+0.017, +0.135]</td><td class="n">+0.013 [−0.017, +0.066]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (20초)</td><td class="n">84%</td><td class="n">−0.33</td><td class="n">0.779</td><td class="n">31%</td><td class="n">18%</td><td class="n">+0.095 [+0.042, +0.151]</td><td class="n">+0.033 [+0.007, +0.084]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (30초)</td><td class="n">84%</td><td class="n">−0.34</td><td class="n">0.774</td><td class="n">31%</td><td class="n">19%</td><td class="n">+0.091 [+0.037, +0.149]</td><td class="n">+0.029 [−0.001, +0.083]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (수단별 ①)</td><td class="n">82%</td><td class="n">−0.26</td><td class="n">0.767</td><td class="n">29%</td><td class="n">14%</td><td class="n">+0.084 [+0.020, +0.148]</td><td class="n">+0.022 [−0.011, +0.070]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (수단별 ②)</td><td class="n">84%</td><td class="n">−0.28</td><td class="n">0.786</td><td class="n">30%</td><td class="n">16%</td><td class="n">+0.103 [+0.045, +0.163]</td><td class="n">+0.041 [+0.015, +0.098]</td><td class="n">5</td></tr>
+<tr class="g"><th colspan="9">벌점을 주는 방법 비교 · DQN</th></tr>
 <tr><td>바로 벌점 · 같은 크기</td><td class="n">82%</td><td class="n">−0.32</td><td class="n">0.758</td><td class="n">30%</td><td class="n">20%</td><td class="n">+0.074 [+0.018, +0.136]</td><td class="n">+0.012 [−0.021, +0.082]</td><td class="n">5</td></tr>
 <tr><td>바로 벌점 · 정답대로</td><td class="n">76%</td><td class="n">−0.18</td><td class="n">0.724</td><td class="n">25%</td><td class="n">13%</td><td class="n">+0.040 [−0.001, +0.084]</td><td class="n">−0.022 [−0.065, +0.052]</td><td class="n">5</td></tr>
 <tr class="g"><th colspan="9">정답 입력 · DQN</th></tr>
@@ -675,7 +646,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>신호 정답 입력 (30초)</td><td class="n">72%</td><td class="n">−0.07</td><td class="n">0.709</td><td class="n">23%</td><td class="n">11%</td><td class="n">+0.037 [−0.011, +0.080]</td><td class="n">−0.037 [−0.088, +0.047]</td><td class="n">3</td></tr>
 <tr><td>불필요 여부 정답 입력 (10초)</td><td class="n">82%</td><td class="n">+0.07</td><td class="n">0.829</td><td class="n">26%</td><td class="n">8%</td><td class="n">+0.158 [+0.064, +0.235]</td><td class="n">+0.083 [+0.040, +0.123]</td><td class="n">3</td></tr>
 <tr><td>불필요 여부 정답 입력 (30초)</td><td class="n">85%</td><td class="n">+0.01</td><td class="n">0.857</td><td class="n">29%</td><td class="n">8%</td><td class="n">+0.185 [+0.089, +0.267]</td><td class="n">+0.111 [+0.060, +0.160]</td><td class="n">3</td></tr>
-<tr class="g"><th colspan="9">벌점 방식 · DQN</th></tr>
+<tr class="g"><th colspan="9">신호 비중과 벌점 종류 · DQN</th></tr>
 <tr><td>신호 비중 0.05</td><td class="n">73%</td><td class="n">−0.20</td><td class="n">0.690</td><td class="n">24%</td><td class="n">14%</td><td class="n">+0.018 [−0.034, +0.063]</td><td class="n">−0.056 [−0.100, +0.006]</td><td class="n">3</td></tr>
 <tr><td>신호 비중 0.1</td><td class="n">72%</td><td class="n">−0.12</td><td class="n">0.700</td><td class="n">23%</td><td class="n">12%</td><td class="n">+0.028 [−0.003, +0.059]</td><td class="n">−0.046 [−0.106, +0.034]</td><td class="n">3</td></tr>
 <tr><td>신호 비중 0.3</td><td class="n">64%</td><td class="n">+0.03</td><td class="n">0.647</td><td class="n">18%</td><td class="n">9%</td><td class="n">−0.025 [−0.057, +0.012]</td><td class="n">−0.099 [−0.164, −0.002]</td><td class="n">3</td></tr>
@@ -696,17 +667,17 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>KTX만 학습 (KTX 있는 묶음 2개)</td><td class="n">71%</td><td class="n">−0.09</td><td class="n">0.687</td><td class="n">22%</td><td class="n">11%</td><td class="n">+0.037 [−0.132, +0.123]</td><td class="n">−0.066 [−0.236, +0.001]</td><td class="n">3</td></tr>
 <tr><td>KTX 빼고 학습 (KTX 있는 묶음 2개)</td><td class="n">69%</td><td class="n">−0.15</td><td class="n">0.658</td><td class="n">21%</td><td class="n">12%</td><td class="n">+0.009 [−0.147, +0.092]</td><td class="n">−0.095 [−0.189, −0.054]</td><td class="n">3</td></tr>
 <tr class="g"><th colspan="9">보정 +2 dB · DQN</th></tr>
-<tr><td>예측 없음</td><td class="n">66%</td><td class="n">−0.12</td><td class="n">0.631</td><td class="n">20%</td><td class="n">8%</td><td class="n"></td><td class="n">−0.101 [−0.152, −0.057]</td><td class="n">3</td></tr>
+<tr><td>기본 AI</td><td class="n">66%</td><td class="n">−0.12</td><td class="n">0.631</td><td class="n">20%</td><td class="n">8%</td><td class="n"></td><td class="n">−0.101 [−0.152, −0.057]</td><td class="n">3</td></tr>
 <tr><td>최근 평균 신호 차이 (예측 아님)</td><td class="n">64%</td><td class="n">−0.17</td><td class="n">0.608</td><td class="n">20%</td><td class="n">9%</td><td class="n">−0.023 [−0.072, +0.036]</td><td class="n">−0.124 [−0.208, −0.039]</td><td class="n">3</td></tr>
 <tr><td>불필요 확률 입력 (수단별 ②)</td><td class="n">66%</td><td class="n">−0.17</td><td class="n">0.629</td><td class="n">21%</td><td class="n">10%</td><td class="n">−0.002 [−0.056, +0.062]</td><td class="n">−0.103 [−0.168, −0.028]</td><td class="n">3</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ②)</td><td class="n">80%</td><td class="n">−0.38</td><td class="n">0.729</td><td class="n">29%</td><td class="n">14%</td><td class="n">+0.098 [+0.024, +0.163]</td><td class="n">−0.003 [−0.048, +0.025]</td><td class="n">3</td></tr>
+<tr><td>바로 벌점 AI (수단별 ②)</td><td class="n">80%</td><td class="n">−0.38</td><td class="n">0.729</td><td class="n">29%</td><td class="n">14%</td><td class="n">+0.098 [+0.024, +0.163]</td><td class="n">−0.003 [−0.048, +0.025]</td><td class="n">3</td></tr>
 <tr class="g"><th colspan="9">보정 +2.5 dB · DQN</th></tr>
-<tr><td>예측 없음</td><td class="n">69%</td><td class="n">−0.08</td><td class="n">0.673</td><td class="n">20%</td><td class="n">9%</td><td class="n"></td><td class="n">−0.073 [−0.123, +0.004]</td><td class="n">3</td></tr>
+<tr><td>기본 AI</td><td class="n">69%</td><td class="n">−0.08</td><td class="n">0.673</td><td class="n">20%</td><td class="n">9%</td><td class="n"></td><td class="n">−0.073 [−0.123, +0.004]</td><td class="n">3</td></tr>
 <tr><td>최근 평균 신호 차이 (예측 아님)</td><td class="n">68%</td><td class="n">−0.08</td><td class="n">0.667</td><td class="n">20%</td><td class="n">9%</td><td class="n">−0.006 [−0.042, +0.028]</td><td class="n">−0.079 [−0.140, +0.004]</td><td class="n">3</td></tr>
 <tr><td>불필요 확률 입력 (수단별 ②)</td><td class="n">69%</td><td class="n">−0.11</td><td class="n">0.669</td><td class="n">21%</td><td class="n">10%</td><td class="n">−0.004 [−0.036, +0.045]</td><td class="n">−0.077 [−0.125, +0.022]</td><td class="n">3</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ②)</td><td class="n">80%</td><td class="n">−0.28</td><td class="n">0.741</td><td class="n">27%</td><td class="n">13%</td><td class="n">+0.069 [−0.026, +0.142]</td><td class="n">−0.004 [−0.077, +0.053]</td><td class="n">3</td></tr>
+<tr><td>바로 벌점 AI (수단별 ②)</td><td class="n">80%</td><td class="n">−0.28</td><td class="n">0.741</td><td class="n">27%</td><td class="n">13%</td><td class="n">+0.069 [−0.026, +0.142]</td><td class="n">−0.004 [−0.077, +0.053]</td><td class="n">3</td></tr>
 <tr class="g"><th colspan="9">본 실험 · PPO</th></tr>
-<tr><td>예측 없음</td><td class="n">75%</td><td class="n">−0.06</td><td class="n">0.739</td><td class="n">25%</td><td class="n">11%</td><td class="n"></td><td class="n">−0.007 [−0.054, +0.037]</td><td class="n">5</td></tr>
+<tr><td>기본 AI</td><td class="n">75%</td><td class="n">−0.06</td><td class="n">0.739</td><td class="n">25%</td><td class="n">11%</td><td class="n"></td><td class="n">−0.007 [−0.054, +0.037]</td><td class="n">5</td></tr>
 <tr><td>최근 평균 신호 차이 (예측 아님)</td><td class="n">74%</td><td class="n">−0.08</td><td class="n">0.726</td><td class="n">24%</td><td class="n">11%</td><td class="n">−0.013 [−0.042, +0.029]</td><td class="n">−0.020 [−0.062, +0.027]</td><td class="n">5</td></tr>
 <tr><td>핑퐁 위험 입력</td><td class="n">77%</td><td class="n">−0.15</td><td class="n">0.744</td><td class="n">27%</td><td class="n">15%</td><td class="n">+0.005 [−0.035, +0.061]</td><td class="n">−0.002 [−0.039, +0.044]</td><td class="n">5</td></tr>
 <tr><td>신호 예측 입력 (10초)</td><td class="n">78%</td><td class="n">−0.13</td><td class="n">0.750</td><td class="n">27%</td><td class="n">14%</td><td class="n">+0.011 [−0.015, +0.059]</td><td class="n">+0.004 [−0.028, +0.056]</td><td class="n">5</td></tr>
@@ -725,12 +696,12 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>최근 평균 + 불필요 확률 입력 (수단별 ①)</td><td class="n">79%</td><td class="n">−0.14</td><td class="n">0.759</td><td class="n">28%</td><td class="n">14%</td><td class="n">+0.020 [−0.015, +0.068]</td><td class="n">+0.013 [−0.013, +0.044]</td><td class="n">5</td></tr>
 <tr><td>최근 평균 + 불필요 확률 입력 (수단별 ②)</td><td class="n">77%</td><td class="n">−0.09</td><td class="n">0.756</td><td class="n">26%</td><td class="n">13%</td><td class="n">+0.017 [−0.012, +0.068]</td><td class="n">+0.011 [−0.012, +0.048]</td><td class="n">5</td></tr>
 <tr><td>최근 평균 + 핑퐁 위험 + 불필요 확률 입력</td><td class="n">78%</td><td class="n">−0.14</td><td class="n">0.755</td><td class="n">28%</td><td class="n">14%</td><td class="n">+0.016 [−0.024, +0.058]</td><td class="n">+0.009 [−0.018, +0.036]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (10초)</td><td class="n">77%</td><td class="n">−0.15</td><td class="n">0.737</td><td class="n">26%</td><td class="n">12%</td><td class="n">−0.002 [−0.048, +0.053]</td><td class="n">−0.009 [−0.065, +0.053]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (20초)</td><td class="n">80%</td><td class="n">−0.16</td><td class="n">0.771</td><td class="n">28%</td><td class="n">13%</td><td class="n">+0.032 [−0.001, +0.099]</td><td class="n">+0.025 [−0.008, +0.088]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (30초)</td><td class="n">82%</td><td class="n">−0.19</td><td class="n">0.779</td><td class="n">29%</td><td class="n">13%</td><td class="n">+0.040 [+0.005, +0.112]</td><td class="n">+0.034 [−0.001, +0.101]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ①)</td><td class="n">79%</td><td class="n">−0.12</td><td class="n">0.762</td><td class="n">27%</td><td class="n">11%</td><td class="n">+0.023 [−0.017, +0.096]</td><td class="n">+0.016 [−0.027, +0.084]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ②)</td><td class="n">82%</td><td class="n">−0.19</td><td class="n">0.786</td><td class="n">29%</td><td class="n">13%</td><td class="n">+0.047 [+0.006, +0.113]</td><td class="n">+0.040 [+0.015, +0.097]</td><td class="n">5</td></tr>
-<tr class="g"><th colspan="9">벌점 방식의 원인 비교 · PPO</th></tr>
+<tr><td>바로 벌점 AI (10초)</td><td class="n">77%</td><td class="n">−0.15</td><td class="n">0.737</td><td class="n">26%</td><td class="n">12%</td><td class="n">−0.002 [−0.048, +0.053]</td><td class="n">−0.009 [−0.065, +0.053]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (20초)</td><td class="n">80%</td><td class="n">−0.16</td><td class="n">0.771</td><td class="n">28%</td><td class="n">13%</td><td class="n">+0.032 [−0.001, +0.099]</td><td class="n">+0.025 [−0.008, +0.088]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (30초)</td><td class="n">82%</td><td class="n">−0.19</td><td class="n">0.779</td><td class="n">29%</td><td class="n">13%</td><td class="n">+0.040 [+0.005, +0.112]</td><td class="n">+0.034 [−0.001, +0.101]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (수단별 ①)</td><td class="n">79%</td><td class="n">−0.12</td><td class="n">0.762</td><td class="n">27%</td><td class="n">11%</td><td class="n">+0.023 [−0.017, +0.096]</td><td class="n">+0.016 [−0.027, +0.084]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (수단별 ②)</td><td class="n">82%</td><td class="n">−0.19</td><td class="n">0.786</td><td class="n">29%</td><td class="n">13%</td><td class="n">+0.047 [+0.006, +0.113]</td><td class="n">+0.040 [+0.015, +0.097]</td><td class="n">5</td></tr>
+<tr class="g"><th colspan="9">벌점을 주는 방법 비교 · PPO</th></tr>
 <tr><td>바로 벌점 · 같은 크기</td><td class="n">76%</td><td class="n">−0.15</td><td class="n">0.732</td><td class="n">27%</td><td class="n">14%</td><td class="n">−0.007 [−0.132, +0.077]</td><td class="n">−0.013 [−0.136, +0.068]</td><td class="n">5</td></tr>
 <tr><td>바로 벌점 · 정답대로</td><td class="n">81%</td><td class="n">−0.19</td><td class="n">0.778</td><td class="n">29%</td><td class="n">15%</td><td class="n">+0.039 [0.000, +0.094]</td><td class="n">+0.032 [+0.007, +0.093]</td><td class="n">5</td></tr>
 <tr class="g"><th colspan="9">정답 입력 · PPO</th></tr>
@@ -738,7 +709,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>신호 정답 입력 (30초)</td><td class="n">79%</td><td class="n">−0.12</td><td class="n">0.762</td><td class="n">27%</td><td class="n">11%</td><td class="n">+0.014 [−0.015, +0.057]</td><td class="n">+0.016 [−0.026, +0.070]</td><td class="n">3</td></tr>
 <tr><td>불필요 여부 정답 입력 (10초)</td><td class="n">84%</td><td class="n">+0.08</td><td class="n">0.860</td><td class="n">28%</td><td class="n">8%</td><td class="n">+0.112 [+0.057, +0.159]</td><td class="n">+0.114 [+0.073, +0.138]</td><td class="n">3</td></tr>
 <tr><td>불필요 여부 정답 입력 (30초)</td><td class="n">86%</td><td class="n">−0.01</td><td class="n">0.857</td><td class="n">31%</td><td class="n">14%</td><td class="n">+0.109 [+0.040, +0.169]</td><td class="n">+0.112 [+0.064, +0.156]</td><td class="n">3</td></tr>
-<tr class="g"><th colspan="9">벌점 방식 · PPO</th></tr>
+<tr class="g"><th colspan="9">신호 비중과 벌점 종류 · PPO</th></tr>
 <tr><td>신호 비중 0.05</td><td class="n">78%</td><td class="n">−0.14</td><td class="n">0.751</td><td class="n">27%</td><td class="n">13%</td><td class="n">+0.003 [−0.025, +0.035]</td><td class="n">+0.005 [−0.029, +0.058]</td><td class="n">3</td></tr>
 <tr><td>신호 비중 0.1</td><td class="n">79%</td><td class="n">−0.23</td><td class="n">0.749</td><td class="n">29%</td><td class="n">17%</td><td class="n">+0.001 [−0.041, +0.036]</td><td class="n">+0.003 [−0.035, +0.048]</td><td class="n">3</td></tr>
 <tr><td>신호 비중 0.3</td><td class="n">69%</td><td class="n">+0.04</td><td class="n">0.701</td><td class="n">21%</td><td class="n">8%</td><td class="n">−0.047 [−0.116, −0.003]</td><td class="n">−0.045 [−0.123, +0.023]</td><td class="n">3</td></tr>
@@ -759,17 +730,17 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>KTX만 학습 (KTX 있는 묶음 2개)</td><td class="n">77%</td><td class="n">−0.16</td><td class="n">0.733</td><td class="n">28%</td><td class="n">16%</td><td class="n">−0.005 [−0.065, +0.031]</td><td class="n">−0.019 [−0.087, +0.006]</td><td class="n">3</td></tr>
 <tr><td>KTX 빼고 학습 (KTX 있는 묶음 2개)</td><td class="n">82%</td><td class="n">−0.31</td><td class="n">0.754</td><td class="n">29%</td><td class="n">17%</td><td class="n">+0.015 [−0.034, +0.058]</td><td class="n">+0.001 [−0.040, +0.023]</td><td class="n">3</td></tr>
 <tr class="g"><th colspan="9">보정 +2 dB · PPO</th></tr>
-<tr><td>예측 없음</td><td class="n">70%</td><td class="n">−0.14</td><td class="n">0.668</td><td class="n">23%</td><td class="n">9%</td><td class="n"></td><td class="n">−0.064 [−0.141, −0.015]</td><td class="n">3</td></tr>
+<tr><td>기본 AI</td><td class="n">70%</td><td class="n">−0.14</td><td class="n">0.668</td><td class="n">23%</td><td class="n">9%</td><td class="n"></td><td class="n">−0.064 [−0.141, −0.015]</td><td class="n">3</td></tr>
 <tr><td>최근 평균 신호 차이 (예측 아님)</td><td class="n">72%</td><td class="n">−0.18</td><td class="n">0.680</td><td class="n">24%</td><td class="n">9%</td><td class="n">+0.012 [−0.047, +0.067]</td><td class="n">−0.052 [−0.108, −0.017]</td><td class="n">3</td></tr>
 <tr><td>불필요 확률 입력 (수단별 ②)</td><td class="n">73%</td><td class="n">−0.14</td><td class="n">0.698</td><td class="n">23%</td><td class="n">8%</td><td class="n">+0.030 [−0.059, +0.132]</td><td class="n">−0.034 [−0.102, +0.016]</td><td class="n">3</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ②)</td><td class="n">76%</td><td class="n">−0.21</td><td class="n">0.721</td><td class="n">26%</td><td class="n">9%</td><td class="n">+0.053 [+0.017, +0.138]</td><td class="n">−0.011 [−0.033, +0.024]</td><td class="n">3</td></tr>
+<tr><td>바로 벌점 AI (수단별 ②)</td><td class="n">76%</td><td class="n">−0.21</td><td class="n">0.721</td><td class="n">26%</td><td class="n">9%</td><td class="n">+0.053 [+0.017, +0.138]</td><td class="n">−0.011 [−0.033, +0.024]</td><td class="n">3</td></tr>
 <tr class="g"><th colspan="9">보정 +2.5 dB · PPO</th></tr>
-<tr><td>예측 없음</td><td class="n">73%</td><td class="n">−0.10</td><td class="n">0.713</td><td class="n">24%</td><td class="n">9%</td><td class="n"></td><td class="n">−0.033 [−0.091, +0.012]</td><td class="n">3</td></tr>
+<tr><td>기본 AI</td><td class="n">73%</td><td class="n">−0.10</td><td class="n">0.713</td><td class="n">24%</td><td class="n">9%</td><td class="n"></td><td class="n">−0.033 [−0.091, +0.012]</td><td class="n">3</td></tr>
 <tr><td>최근 평균 신호 차이 (예측 아님)</td><td class="n">73%</td><td class="n">−0.12</td><td class="n">0.709</td><td class="n">25%</td><td class="n">11%</td><td class="n">−0.004 [−0.041, +0.052]</td><td class="n">−0.037 [−0.074, +0.012]</td><td class="n">3</td></tr>
 <tr><td>불필요 확률 입력 (수단별 ②)</td><td class="n">77%</td><td class="n">−0.19</td><td class="n">0.734</td><td class="n">26%</td><td class="n">13%</td><td class="n">+0.021 [−0.010, +0.055]</td><td class="n">−0.012 [−0.049, +0.025]</td><td class="n">3</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ②)</td><td class="n">79%</td><td class="n">−0.20</td><td class="n">0.754</td><td class="n">26%</td><td class="n">10%</td><td class="n">+0.041 [+0.004, +0.104]</td><td class="n">+0.008 [−0.023, +0.054]</td><td class="n">3</td></tr>
+<tr><td>바로 벌점 AI (수단별 ②)</td><td class="n">79%</td><td class="n">−0.20</td><td class="n">0.754</td><td class="n">26%</td><td class="n">10%</td><td class="n">+0.041 [+0.004, +0.104]</td><td class="n">+0.008 [−0.023, +0.054]</td><td class="n">3</td></tr>
 <tr class="g"><th colspan="9">본 실험 · SAC</th></tr>
-<tr><td>예측 없음</td><td class="n">82%</td><td class="n">−0.45</td><td class="n">0.729</td><td class="n">29%</td><td class="n">20%</td><td class="n"></td><td class="n">−0.016 [−0.046, +0.045]</td><td class="n">5</td></tr>
+<tr><td>기본 AI</td><td class="n">82%</td><td class="n">−0.45</td><td class="n">0.729</td><td class="n">29%</td><td class="n">20%</td><td class="n"></td><td class="n">−0.016 [−0.046, +0.045]</td><td class="n">5</td></tr>
 <tr><td>최근 평균 신호 차이 (예측 아님)</td><td class="n">82%</td><td class="n">−0.43</td><td class="n">0.737</td><td class="n">30%</td><td class="n">20%</td><td class="n">+0.008 [−0.018, +0.036]</td><td class="n">−0.009 [−0.044, +0.057]</td><td class="n">5</td></tr>
 <tr><td>핑퐁 위험 입력</td><td class="n">81%</td><td class="n">−0.47</td><td class="n">0.720</td><td class="n">30%</td><td class="n">20%</td><td class="n">−0.010 [−0.034, +0.019]</td><td class="n">−0.026 [−0.065, +0.042]</td><td class="n">5</td></tr>
 <tr><td>신호 예측 입력 (10초)</td><td class="n">82%</td><td class="n">−0.43</td><td class="n">0.739</td><td class="n">30%</td><td class="n">20%</td><td class="n">+0.010 [−0.013, +0.027]</td><td class="n">−0.007 [−0.038, +0.048]</td><td class="n">5</td></tr>
@@ -788,12 +759,12 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>최근 평균 + 불필요 확률 입력 (수단별 ①)</td><td class="n">81%</td><td class="n">−0.42</td><td class="n">0.729</td><td class="n">30%</td><td class="n">18%</td><td class="n">−0.001 [−0.029, +0.031]</td><td class="n">−0.017 [−0.054, +0.059]</td><td class="n">5</td></tr>
 <tr><td>최근 평균 + 불필요 확률 입력 (수단별 ②)</td><td class="n">83%</td><td class="n">−0.50</td><td class="n">0.726</td><td class="n">31%</td><td class="n">22%</td><td class="n">−0.004 [−0.036, +0.029]</td><td class="n">−0.020 [−0.059, +0.050]</td><td class="n">5</td></tr>
 <tr><td>최근 평균 + 핑퐁 위험 + 불필요 확률 입력</td><td class="n">81%</td><td class="n">−0.47</td><td class="n">0.720</td><td class="n">30%</td><td class="n">21%</td><td class="n">−0.010 [−0.040, +0.014]</td><td class="n">−0.026 [−0.062, +0.035]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (10초)</td><td class="n">86%</td><td class="n">−0.48</td><td class="n">0.760</td><td class="n">32%</td><td class="n">21%</td><td class="n">+0.031 [+0.004, +0.054]</td><td class="n">+0.015 [−0.020, +0.070]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (20초)</td><td class="n">86%</td><td class="n">−0.59</td><td class="n">0.746</td><td class="n">34%</td><td class="n">27%</td><td class="n">+0.017 [−0.010, +0.037]</td><td class="n">0.000 [−0.030, +0.057]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (30초)</td><td class="n">87%</td><td class="n">−0.63</td><td class="n">0.742</td><td class="n">34%</td><td class="n">29%</td><td class="n">+0.013 [−0.014, +0.036]</td><td class="n">−0.004 [−0.044, +0.064]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ①)</td><td class="n">85%</td><td class="n">−0.55</td><td class="n">0.742</td><td class="n">32%</td><td class="n">23%</td><td class="n">+0.013 [−0.019, +0.043]</td><td class="n">−0.004 [−0.044, +0.054]</td><td class="n">5</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ②)</td><td class="n">86%</td><td class="n">−0.58</td><td class="n">0.740</td><td class="n">33%</td><td class="n">26%</td><td class="n">+0.011 [−0.011, +0.033]</td><td class="n">−0.006 [−0.041, +0.055]</td><td class="n">5</td></tr>
-<tr class="g"><th colspan="9">벌점 방식의 원인 비교 · SAC</th></tr>
+<tr><td>바로 벌점 AI (10초)</td><td class="n">86%</td><td class="n">−0.48</td><td class="n">0.760</td><td class="n">32%</td><td class="n">21%</td><td class="n">+0.031 [+0.004, +0.054]</td><td class="n">+0.015 [−0.020, +0.070]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (20초)</td><td class="n">86%</td><td class="n">−0.59</td><td class="n">0.746</td><td class="n">34%</td><td class="n">27%</td><td class="n">+0.017 [−0.010, +0.037]</td><td class="n">0.000 [−0.030, +0.057]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (30초)</td><td class="n">87%</td><td class="n">−0.63</td><td class="n">0.742</td><td class="n">34%</td><td class="n">29%</td><td class="n">+0.013 [−0.014, +0.036]</td><td class="n">−0.004 [−0.044, +0.064]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (수단별 ①)</td><td class="n">85%</td><td class="n">−0.55</td><td class="n">0.742</td><td class="n">32%</td><td class="n">23%</td><td class="n">+0.013 [−0.019, +0.043]</td><td class="n">−0.004 [−0.044, +0.054]</td><td class="n">5</td></tr>
+<tr><td>바로 벌점 AI (수단별 ②)</td><td class="n">86%</td><td class="n">−0.58</td><td class="n">0.740</td><td class="n">33%</td><td class="n">26%</td><td class="n">+0.011 [−0.011, +0.033]</td><td class="n">−0.006 [−0.041, +0.055]</td><td class="n">5</td></tr>
+<tr class="g"><th colspan="9">벌점을 주는 방법 비교 · SAC</th></tr>
 <tr><td>바로 벌점 · 같은 크기</td><td class="n">85%</td><td class="n">−0.47</td><td class="n">0.759</td><td class="n">33%</td><td class="n">25%</td><td class="n">+0.030 [+0.011, +0.053]</td><td class="n">+0.013 [−0.014, +0.073]</td><td class="n">5</td></tr>
 <tr><td>바로 벌점 · 정답대로</td><td class="n">85%</td><td class="n">−0.70</td><td class="n">0.713</td><td class="n">33%</td><td class="n">28%</td><td class="n">−0.016 [−0.053, +0.019]</td><td class="n">−0.033 [−0.077, +0.044]</td><td class="n">5</td></tr>
 <tr class="g"><th colspan="9">정답 입력 · SAC</th></tr>
@@ -801,7 +772,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>신호 정답 입력 (30초)</td><td class="n">81%</td><td class="n">−0.47</td><td class="n">0.720</td><td class="n">30%</td><td class="n">20%</td><td class="n">−0.011 [−0.050, +0.036]</td><td class="n">−0.026 [−0.071, +0.046]</td><td class="n">3</td></tr>
 <tr><td>불필요 여부 정답 입력 (10초)</td><td class="n">87%</td><td class="n">−0.56</td><td class="n">0.763</td><td class="n">31%</td><td class="n">11%</td><td class="n">+0.032 [−0.004, +0.060]</td><td class="n">+0.017 [−0.016, +0.055]</td><td class="n">3</td></tr>
 <tr><td>불필요 여부 정답 입력 (30초)</td><td class="n">88%</td><td class="n">−0.66</td><td class="n">0.749</td><td class="n">32%</td><td class="n">14%</td><td class="n">+0.018 [−0.018, +0.045]</td><td class="n">+0.003 [−0.034, +0.046]</td><td class="n">3</td></tr>
-<tr class="g"><th colspan="9">벌점 방식 · SAC</th></tr>
+<tr class="g"><th colspan="9">신호 비중과 벌점 종류 · SAC</th></tr>
 <tr><td>신호 비중 0.05</td><td class="n">82%</td><td class="n">−0.78</td><td class="n">0.665</td><td class="n">31%</td><td class="n">27%</td><td class="n">−0.066 [−0.115, −0.002]</td><td class="n">−0.080 [−0.130, +0.009]</td><td class="n">3</td></tr>
 <tr><td>신호 비중 0.1</td><td class="n">82%</td><td class="n">−0.61</td><td class="n">0.700</td><td class="n">30%</td><td class="n">24%</td><td class="n">−0.031 [−0.060, +0.014]</td><td class="n">−0.046 [−0.086, +0.044]</td><td class="n">3</td></tr>
 <tr><td>신호 비중 0.3</td><td class="n">79%</td><td class="n">−0.23</td><td class="n">0.740</td><td class="n">27%</td><td class="n">15%</td><td class="n">+0.009 [−0.036, +0.047]</td><td class="n">−0.005 [−0.042, +0.058]</td><td class="n">3</td></tr>
@@ -822,15 +793,15 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <tr><td>KTX만 학습 (KTX 있는 묶음 2개)</td><td class="n">75%</td><td class="n">−0.26</td><td class="n">0.696</td><td class="n">25%</td><td class="n">14%</td><td class="n">−0.013 [−0.050, +0.011]</td><td class="n">−0.056 [−0.115, −0.038]</td><td class="n">3</td></tr>
 <tr><td>KTX 빼고 학습 (KTX 있는 묶음 2개)</td><td class="n">85%</td><td class="n">−0.81</td><td class="n">0.690</td><td class="n">35%</td><td class="n">33%</td><td class="n">−0.019 [−0.064, +0.038]</td><td class="n">−0.062 [−0.111, −0.019]</td><td class="n">3</td></tr>
 <tr class="g"><th colspan="9">보정 +2 dB · SAC</th></tr>
-<tr><td>예측 없음</td><td class="n">77%</td><td class="n">−0.46</td><td class="n">0.679</td><td class="n">27%</td><td class="n">15%</td><td class="n"></td><td class="n">−0.053 [−0.087, −0.007]</td><td class="n">3</td></tr>
+<tr><td>기본 AI</td><td class="n">77%</td><td class="n">−0.46</td><td class="n">0.679</td><td class="n">27%</td><td class="n">15%</td><td class="n"></td><td class="n">−0.053 [−0.087, −0.007]</td><td class="n">3</td></tr>
 <tr><td>최근 평균 신호 차이 (예측 아님)</td><td class="n">76%</td><td class="n">−0.43</td><td class="n">0.672</td><td class="n">26%</td><td class="n">15%</td><td class="n">−0.007 [−0.050, +0.022]</td><td class="n">−0.060 [−0.101, −0.018]</td><td class="n">3</td></tr>
 <tr><td>불필요 확률 입력 (수단별 ②)</td><td class="n">78%</td><td class="n">−0.45</td><td class="n">0.689</td><td class="n">28%</td><td class="n">14%</td><td class="n">+0.010 [−0.038, +0.050]</td><td class="n">−0.043 [−0.073, −0.002]</td><td class="n">3</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ②)</td><td class="n">85%</td><td class="n">−0.61</td><td class="n">0.730</td><td class="n">33%</td><td class="n">20%</td><td class="n">+0.051 [+0.006, +0.082]</td><td class="n">−0.002 [−0.038, +0.025]</td><td class="n">3</td></tr>
+<tr><td>바로 벌점 AI (수단별 ②)</td><td class="n">85%</td><td class="n">−0.61</td><td class="n">0.730</td><td class="n">33%</td><td class="n">20%</td><td class="n">+0.051 [+0.006, +0.082]</td><td class="n">−0.002 [−0.038, +0.025]</td><td class="n">3</td></tr>
 <tr class="g"><th colspan="9">보정 +2.5 dB · SAC</th></tr>
-<tr><td>예측 없음</td><td class="n">78%</td><td class="n">−0.36</td><td class="n">0.707</td><td class="n">27%</td><td class="n">16%</td><td class="n"></td><td class="n">−0.039 [−0.071, +0.026]</td><td class="n">3</td></tr>
+<tr><td>기본 AI</td><td class="n">78%</td><td class="n">−0.36</td><td class="n">0.707</td><td class="n">27%</td><td class="n">16%</td><td class="n"></td><td class="n">−0.039 [−0.071, +0.026]</td><td class="n">3</td></tr>
 <tr><td>최근 평균 신호 차이 (예측 아님)</td><td class="n">80%</td><td class="n">−0.37</td><td class="n">0.722</td><td class="n">27%</td><td class="n">15%</td><td class="n">+0.015 [−0.014, +0.033]</td><td class="n">−0.024 [−0.051, +0.026]</td><td class="n">3</td></tr>
 <tr><td>불필요 확률 입력 (수단별 ②)</td><td class="n">79%</td><td class="n">−0.44</td><td class="n">0.703</td><td class="n">28%</td><td class="n">17%</td><td class="n">−0.004 [−0.033, +0.025]</td><td class="n">−0.042 [−0.082, +0.022]</td><td class="n">3</td></tr>
-<tr><td>불필요 확률을 벌점으로 (수단별 ②)</td><td class="n">84%</td><td class="n">−0.42</td><td class="n">0.752</td><td class="n">30%</td><td class="n">17%</td><td class="n">+0.045 [+0.008, +0.081]</td><td class="n">+0.006 [−0.034, +0.063]</td><td class="n">3</td></tr>
+<tr><td>바로 벌점 AI (수단별 ②)</td><td class="n">84%</td><td class="n">−0.42</td><td class="n">0.752</td><td class="n">30%</td><td class="n">17%</td><td class="n">+0.045 [+0.008, +0.081]</td><td class="n">+0.006 [−0.034, +0.063]</td><td class="n">3</td></tr>
 <tr class="g"><th colspan="9">보정 +2 dB · 규칙</th></tr>
 <tr><td>단순 규칙 (비교 기준)</td><td class="n">81%</td><td class="n">−0.39</td><td class="n">0.732</td><td class="n">29%</td><td class="n">18%</td><td class="n"></td><td class="n"></td><td class="n">1</td></tr>
 <tr><td>불필요 확률 예측만으로 정함 (10초)</td><td class="n">79%</td><td class="n">−0.34</td><td class="n">0.718</td><td class="n">30%</td><td class="n">19%</td><td class="n"></td><td class="n">−0.014 [−0.045, +0.009]</td><td class="n">1</td></tr>
@@ -845,7 +816,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700}
 <div id="tip" role="status"></div>
 <script>
 {
-const D={"sum":{"rule":[-0.2087,78.73],"pred":[-0.2094,82.81],"m":{"dqn":[[-0.0507,69.35],[-0.2781,84.19]],"ppo":[[-0.0575,75.02],[-0.1936,82.47]],"sac":[[-0.446,81.84],[-0.5792,85.58]]}},"ranges":{"B10":{"all":[0.63,-0.79,2.68],"car":[0.88,-2.04,5.24],"subway":[2.67,-3.29,7.98],"ktx":[0.42,-1.44,2.51]},"B20":{"all":[0.33,-1.9,3.14],"car":[0.17,-4.04,5.74],"subway":[2.33,-2.22,10.03],"ktx":[-0.23,-2.6,2.14]},"B30":{"all":[-1.49,-4.59,1.23],"car":[-1.79,-6.14,1.05],"subway":[-0.82,-4.76,2.25],"ktx":[-1.48,-5.48,1.79]},"Bdw":{"all":[0.04,-1.94,2.14],"car":[-0.52,-3.6,3.89],"subway":[2.15,-2.6,5.21],"ktx":[-0.37,-2.85,1.52]},"Bac":{"all":[0.09,-1.83,1.78],"car":[-0.48,-4.54,2.2],"subway":[-0.12,-4.12,2.4],"ktx":[0.4,-1.76,2.57]},"T10":{"all":[-0.34,-2.39,1.44],"car":[-0.57,-3.7,3.24],"subway":[0.2,-7.39,3.56],"ktx":[-0.5,-2.9,1.87]},"T20":{"all":[0.46,-1.66,2.54],"car":[-0.48,-3.86,4.13],"subway":[-0.54,-5.24,2.15],"ktx":[0.78,-1.54,2.89]},"T30":{"all":[0.26,-1.56,2.31],"car":[-0.52,-4.18,3.4],"subway":[1.21,-3.14,7.49],"ktx":[-0.21,-2.25,2.29]},"Tdw":{"all":[0.98,-1.03,3.04],"car":[0.63,-2.26,4.53],"subway":[0.84,-2.8,4.54],"ktx":[0.69,-1.86,2.99]},"Tac":{"all":[1.23,-0.57,3.36],"car":[-0.05,-3.18,3.52],"subway":[2.87,-1.33,9.13],"ktx":[1.21,-1.14,3.27]},"S10":{"all":[3.46,0.66,6.84],"car":[5.62,-0.31,9.48],"subway":[1.86,-8.44,9.74],"ktx":[2.91,0.01,6.31]},"S20":{"all":[4.8,2.17,8.26],"car":[6.99,3.1,11.16],"subway":[3.53,-8.75,13.01],"ktx":[4.23,1.18,7.44]},"S30":{"all":[4.8,1.71,8.5],"car":[6.58,2.57,10.59],"subway":[5.21,-7.94,14.39],"ktx":[3.87,0.01,7.73]},"Sdw":{"all":[3.99,1.04,7.9],"car":[6.24,2.63,10.59],"subway":[2.23,-11.33,12.89],"ktx":[3.71,-0.09,7.62]},"Sac":{"all":[5.37,1.97,9.53],"car":[7.39,3.56,11.42],"subway":[5.04,-6.42,14.54],"ktx":[4.59,-0.42,8.72]}},"abl":{"dqn":{"나중에 벌점":[69.35,-0.051,0.6834],"바로 벌점 · 같은 크기":[82.11,-0.317,0.7576],"바로 벌점 · 확률만큼":[84.19,-0.278,0.7863],"바로 벌점 · 정답대로":[75.99,-0.181,0.7236]},"ppo":{"나중에 벌점":[75.02,-0.058,0.7387],"바로 벌점 · 같은 크기":[76.26,-0.152,0.7322],"바로 벌점 · 확률만큼":[82.47,-0.194,0.786],"바로 벌점 · 정답대로":[81.48,-0.185,0.7777]},"sac":{"나중에 벌점":[81.84,-0.446,0.7292],"바로 벌점 · 같은 크기":[85.37,-0.474,0.759],"바로 벌점 · 확률만큼":[85.58,-0.579,0.74],"바로 벌점 · 정답대로":[85.25,-0.698,0.7129]}},"front":{"dqn":[[0.05,-0.2044,73.05],[0.1,-0.122,72.4],[0.17,-0.0507,69.35],[0.3,0.0259,64.15],[0.5,0.0717,61.59],[1.0,0.1814,50.43]],"ppo":[[0.05,-0.1358,77.83],[0.1,-0.2311,79.49],[0.17,-0.0575,75.02],[0.3,0.0379,69.33],[0.5,0.0817,64.1],[1.0,0.2037,33.43]],"sac":[[0.05,-0.7757,82.05],[0.1,-0.6053,82.1],[0.17,-0.446,81.84],[0.3,-0.2318,78.68],[0.5,-0.0238,74.21],[1.0,0.1116,61.59]],"rule":[[0.05,-0.4938,85.97],[0.1,-0.3838,83.86],[0.17,-0.2087,78.73],[0.3,-0.0932,74.51],[0.5,0.0324,62.59],[1.0,0.1761,48.72]]},"lite":{"dqn":[[4,178,0.7056],[8,386,0.6929],[16,898,0.7071],[32,2306,0.6773],[64,6658,0.6834],[128,21506,0.6644]],"ppo":[[4,178,0.3267],[8,386,0.3407],[16,898,0.6888],[32,2306,0.7447],[64,6658,0.7387],[128,21506,0.7432]],"sac":[[4,178,0.7454],[8,386,0.7667],[16,898,0.765],[32,2306,0.7433],[64,6658,0.7292],[128,21506,0.6984]]},"scene":{"rule|thr_one":{"핑퐁":{"n":498,"v":[21.5,11.9,64.2,2.4],"sig":-0.403},"약해진 이동":{"n":139,"v":[21.2,31.8,8.2,38.8],"sig":-0.001},"조금 좋아짐":{"n":323,"v":[21.4,35.2,3.3,40.0],"sig":-0.417},"좋아진 이동":{"n":927,"v":[49.4,41.6,0.0,9.0],"sig":-0.524},"원래 셀 사라짐":{"n":502,"v":[55.0,22.3,0.0,22.7],"sig":-0.319}},"ppo|A":{"핑퐁":{"n":498,"v":[31.2,12.0,55.3,1.5],"sig":0.004},"약해진 이동":{"n":139,"v":[29.4,40.0,5.0,25.5],"sig":0.135},"조금 좋아짐":{"n":323,"v":[43.6,35.2,1.2,20.0],"sig":-0.117},"좋아진 이동":{"n":927,"v":[66.1,29.6,0.0,4.3],"sig":-0.296},"원래 셀 사라짐":{"n":502,"v":[67.8,16.6,0.0,15.6],"sig":-0.163}},"ppo|Sac":{"핑퐁":{"n":498,"v":[21.0,11.4,65.7,1.9],"sig":-0.221},"약해진 이동":{"n":139,"v":[23.8,41.3,5.4,29.5],"sig":0.026},"조금 좋아짐":{"n":323,"v":[33.5,41.6,2.7,22.2],"sig":-0.268},"좋아진 이동":{"n":927,"v":[53.1,40.3,0.1,6.6],"sig":-0.532},"원래 셀 사라짐":{"n":502,"v":[59.5,22.3,0.0,18.2],"sig":-0.286}},"dqn|A":{"핑퐁":{"n":498,"v":[35.6,10.8,52.1,1.4],"sig":-0.028},"약해진 이동":{"n":139,"v":[34.5,36.3,6.1,23.1],"sig":0.224},"조금 좋아짐":{"n":323,"v":[46.5,35.7,1.8,16.0],"sig":-0.087},"좋아진 이동":{"n":927,"v":[67.6,28.2,0.1,4.1],"sig":-0.228},"원래 셀 사라짐":{"n":502,"v":[71.4,16.0,0.0,12.5],"sig":-0.101}},"dqn|Sac":{"핑퐁":{"n":498,"v":[20.0,10.7,67.7,1.6],"sig":-0.337},"약해진 이동":{"n":139,"v":[23.8,34.2,6.0,36.0],"sig":-0.081},"조금 좋아짐":{"n":323,"v":[26.8,41.2,3.3,28.7],"sig":-0.426},"좋아진 이동":{"n":927,"v":[45.2,45.7,0.2,9.0],"sig":-0.73},"원래 셀 사라짐":{"n":502,"v":[56.1,23.2,0.0,20.7],"sig":-0.361}}},"ex":[{"scene":"핑퐁","tag":"대표","did":"안 옮김(망이 되돌아옴)","sig":-0.02,"act":"car","t":[-14.7,-14.4,-14.0,-13.0,-12.6,-12.1,-12.1,-12.0,-11.6,-11.0,-10.5,-10.2,-10.1,-10.0,-9.7,-8.9,-8.3,-7.9,-6.9,-6.2,-5.9,-5.0,-5.0,-4.9,-4.5,-4.1,-3.9,-2.9,-2.0,-1.9,-0.9,0.0,0.0,0.2,0.5,1.2,1.6,1.6,2.1,2.2,2.5,3.2,4.2,4.7,5.2,6.2,6.5,7.2,8.2,8.6,9.3,10.3,10.7,11.3,11.6,12.1,12.3,12.8,13.3,13.7,13.7,14.2,14.3,14.5,14.9,15.3,16.1,16.1,16.3,16.6,17.1,17.3,18.4,19.2,19.4,20.4,21.3,21.4,22.4,23.4,23.4,24.2,24.2,24.4,24.7,25.4,25.8,26.1,26.1,26.4,26.6,29.7,29.7,30.2,30.5,31.5,31.9,32.5,33.5,34.0,34.5],"fresh":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"net":["D","C","C","C","C","D","D","D","D","D","D","E","E","E","E","E","E","E","E","E","E","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","B","B","B","E","E","E","E","E","E","E","E","E","E","E","E","E","E","E","C","C","C","C","C","C","G","G","G","G","A","A","A","A","A","A","A","A","A","A"],"model":{"벌점으로":["D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C"],"예측 없음":["D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C","C","C","C","C","C","C","D","D","D","D"],"단순 규칙":["C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","F","F","F","F","F","F","F","F","F","F","F","F","F","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C"]},"rsrp":{"A":[-97.0,-95.0,-95.0,-95.0,-90.0,-92.0,-92.0,-92.0,-92.0,-92.0,-94.0,-90.0,-90.0,-90.0,-90.0,-90.0,-92.0,-92.0,-92.0,-92.0,-92.0,-94.0,-94.0,-94.0,-94.0,-97.0,-97.0,-97.0,-93.0,-93.0,-93.0,-97.0,-97.0,-97.0,-97.0,-97.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-96.0,-96.0,-96.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-98.0,-98.0,-98.0,-98.0,-98.0,-94.0,-94.0,-96.0,-96.0,-96.0,-96.0,-93.0,-92.0,-92.0,-94.0,-94.0,-94.0,-94.0,-91.0,-91.0,-91.0,-88.0,-88.0,-88.0,-94.0,-94.0,-94.0,-94.0,-94.0,-95.0,-95.0,-95.0,-95.0,-95.0,null,null,null,null,null,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-92.0,-92.0],"B":[-95.0,-96.0,-96.0,-96.0,-96.0,-97.0,-97.0,-97.0,-97.0,-97.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-92.0,-92.0,-92.0,-95.0,-95.0,-97.0,-97.0,-97.0,-97.0,-93.0,-93.0,-93.0,-92.0,-92.0,-92.0,-96.0,-96.0,-96.0,-96.0,-96.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-91.0,-91.0,-91.0,-90.0,-90.0,-90.0,-104.0,-104.0,-104.0,-104.0,-104.0,-104.0,-104.0,-91.0,-91.0,-91.0,-91.0,-95.0,-95.0,-95.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,-93.0,-93.0,-93.0,-88.0,-88.0,-88.0,-94.0,-94.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-97.0,-97.0,-97.0,-97.0,-97.0,-98.0,-98.0,-98.0,-89.0,-89.0],"C":[-89.0,-92.0,-92.0,-92.0,-98.0,-95.0,-95.0,-95.0,-95.0,-95.0,-96.0,-98.0,-98.0,-98.0,-98.0,-98.0,-97.0,-97.0,-97.0,-99.0,-99.0,-101.0,-101.0,-101.0,-101.0,-101.0,-101.0,-101.0,-94.0,-94.0,-94.0,-102.0,-102.0,-102.0,-102.0,-102.0,-102.0,-102.0,-102.0,-102.0,-94.0,-94.0,-94.0,-96.0,-96.0,-96.0,-94.0,-94.0,-94.0,-96.0,-96.0,-96.0,-103.0,-103.0,-103.0,-103.0,-103.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-99.0,-95.0,-95.0,-91.0,-91.0,-91.0,-91.0,-93.0,-93.0,-93.0,-94.0,-94.0,-94.0,-90.0,-90.0,-90.0,-92.0,-92.0,-94.0,-94.0,-94.0,-94.0,-94.0,-94.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-94.0,-94.0,-94.0,-84.0,-84.0],"D":[-98.0,-96.0,-96.0,-96.0,-92.0,-94.0,-94.0,-94.0,-94.0,-94.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-98.0,-98.0,-98.0,-97.0,-97.0,-100.0,-100.0,-100.0,-100.0,-101.0,-101.0,-101.0,null,null,null,null,null,null,null,null,null,null,null,null,-103.0,-103.0,-103.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-89.0,-89.0,-89.0,-89.0,-89.0,-88.0,-88.0,-88.0,-88.0,-88.0],"E":[-93.0,-93.0,-93.0,-93.0,-96.0,-97.0,-97.0,-97.0,-97.0,-97.0,-93.0,-92.0,-92.0,-92.0,-92.0,-92.0,-93.0,-93.0,-93.0,-98.0,-98.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-96.0,-96.0,-96.0,-96.0,-96.0,-97.0,-97.0,-97.0,-97.0,-97.0,-97.0,-97.0,-93.0,-93.0,-93.0,-96.0,-96.0,-96.0,-97.0,-97.0,-97.0,-97.0,-97.0,-97.0,-104.0,-104.0,-104.0,-104.0,-104.0,-104.0,-104.0,-95.0,-95.0,-95.0,-95.0,-96.0,-95.0,-95.0,-93.0,-93.0,-93.0,-93.0,-89.0,-89.0,-89.0,-91.0,-91.0,-91.0,-94.0,-94.0,-94.0,-96.0,-96.0,-94.0,-94.0,-94.0,-94.0,-94.0,-89.0,-91.0,-91.0,-91.0,-91.0,-89.0,-89.0,-89.0,-89.0,-89.0,-92.0,-92.0,-92.0,-87.0,-87.0],"F":[-98.0,-99.0,-99.0,-99.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-95.0,-95.0,-95.0,-95.0,-95.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,-94.0,-94.0,-94.0,-97.0,-97.0,-97.0,-94.0,-94.0,-94.0,-92.0,-92.0,-92.0,-96.0,-96.0,-96.0,-96.0,-96.0,-98.0,-98.0,-96.0,-96.0,-96.0,-96.0,-96.0,-100.0,-100.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,null,null,null,null,null,null,null,-97.0,-95.0,-95.0,-95.0,-95.0,null,null,null,null,null,null,null,null,null,null],"G":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-92.0,-92.0,-92.0,-92.0,-92.0,-92.0,-92.0,-92.0,-92.0,-94.0,-94.0,-94.0,-94.0,-94.0]},"dec":{"벌점으로":[[-14.4,"C",4.0,0],[-13.0,"C",4.0,0],[-10.5,"E",6.0,0],[-8.9,"A",9.0,0],[-7.9,"A",6.0,0],[-6.9,"A",6.0,0],[-5.9,"A",5.0,0],[-4.9,"A",6.0,0],[-3.9,"B",8.0,0],[-2.9,"B",8.0,0],[4.7,"?",3.0,0],[6.2,"?",3.0,0],[7.2,"B",4.0,0],[8.2,"B",4.0,0],[9.3,"B",5.0,0],[10.3,"B",5.0,0],[13.7,"B",5.0,0],[16.1,"C",3.0,0],[21.3,"B",6.0,0],[22.4,"B",6.0,0],[24.2,"?",3.0,0],[25.4,"?",3.0,0],[29.7,"E",4.0,0],[31.5,"E",4.0,0],[32.5,"D",6.0,0],[33.5,"D",6.0,0]],"예측 없음":[[-14.4,"C",4.0,0],[-13.0,"C",4.0,0],[-10.5,"E",6.0,0],[-8.9,"A",9.0,1],[-4.1,"B",4.0,0],[-2.9,"B",4.0,0],[4.7,"?",3.0,0],[6.2,"?",3.0,0],[7.2,"B",4.0,0],[8.2,"B",4.0,0],[9.3,"B",5.0,0],[10.3,"B",5.0,0],[13.7,"B",5.0,0],[16.1,"C",3.0,0],[21.3,"B",6.0,0],[22.4,"B",6.0,0],[24.2,"?",3.0,0],[25.4,"?",3.0,0],[29.7,"E",4.0,0],[31.5,"E",4.0,0],[32.5,"D",6.0,1],[34.0,"C",4.0,0]],"단순 규칙":[[-14.7,"C",8.0,1],[-12.6,"A",8.0,0],[-11.0,"A",3.0,0],[-10.0,"A",8.0,0],[-8.9,"A",8.0,0],[-7.9,"A",5.0,0],[-6.9,"A",5.0,0],[-5.9,"A",7.0,0],[-4.9,"A",7.0,0],[-3.9,"B",8.0,1],[10.7,"F",8.0,1],[12.8,"A",4.0,0],[14.2,"B",5.0,0],[15.3,"A",8.0,1],[16.3,"C",3.0,0],[21.3,"B",6.0,0],[22.4,"B",6.0,0],[24.2,"?",3.0,0],[25.4,"?",3.0,0],[29.7,"E",4.0,0],[31.5,"E",4.0,0],[32.5,"D",6.0,0],[33.5,"D",6.0,0]]}},{"scene":"핑퐁","tag":"가장 손해","did":"안 옮김(망이 되돌아옴)","sig":-3.0,"act":"car","t":[-14.3,-13.3,-12.3,-11.2,-10.2,-9.2,-8.2,-7.2,-6.1,-5.1,-4.1,-3.1,-2.0,-1.0,0.0,1.0,2.0,3.1,4.1,5.1,6.1,7.2,8.2,9.2,10.2,11.3,12.3,13.3,14.4,15.4,16.4,17.4,18.4,19.5,20.5,21.5,22.5,23.6,24.6,25.6,26.6,27.6,28.7,29.7,30.7,31.7,32.7,33.8,34.8],"fresh":[true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true],"net":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C"],"model":{"벌점으로":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A"],"예측 없음":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C"],"단순 규칙":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A"]},"rsrp":{"A":[-69.0,-69.0,-69.0,-69.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-81.0,-81.0,-81.0,-81.0,-81.0],"B":[-78.0,-78.0,-78.0,-78.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,null,null,null,null,null],"C":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-76.0,-76.0,-76.0,-76.0,-76.0]},"dec":{"벌점으로":[[0.0,"B",6.0,0],[1.0,"B",6.0,0],[2.0,"B",6.0,0],[3.1,"B",6.0,0],[4.1,"B",6.0,0],[5.1,"B",6.0,0],[6.1,"B",6.0,0],[10.2,"B",3.0,0],[11.3,"B",3.0,0],[12.3,"B",3.0,0],[13.3,"B",3.0,0],[14.4,"B",3.0,0],[15.4,"B",3.0,0],[16.4,"B",3.0,0],[30.7,"C",5.0,0],[31.7,"C",5.0,0],[32.7,"C",5.0,0],[33.8,"C",5.0,0],[34.8,"C",5.0,0]],"예측 없음":[[0.0,"B",6.0,0],[1.0,"B",6.0,0],[2.0,"B",6.0,0],[3.1,"B",6.0,1],[20.5,"A",7.0,1],[30.7,"C",5.0,1]],"단순 규칙":[[0.0,"B",6.0,0],[1.0,"B",6.0,0],[2.0,"B",6.0,0],[3.1,"B",6.0,0],[4.1,"B",6.0,0],[5.1,"B",6.0,0],[6.1,"B",6.0,0],[10.2,"B",3.0,0],[11.3,"B",3.0,0],[12.3,"B",3.0,0],[13.3,"B",3.0,0],[14.4,"B",3.0,0],[15.4,"B",3.0,0],[16.4,"B",3.0,0],[30.7,"C",5.0,0],[31.7,"C",5.0,0],[32.7,"C",5.0,0],[33.8,"C",5.0,0],[34.8,"C",5.0,0]]}},{"model":{}},{"model":{}},{"model":{}},{"scene":"좋아진 이동","tag":"가장 손해","did":"끊겨서 옮김","sig":-4.81,"act":"car","t":[-14.3,-13.3,-12.3,-11.2,-10.2,-9.2,-8.2,-7.2,-6.1,-5.1,-4.1,-3.1,-2.1,-1.0,0.0,1.0,2.0,3.1,4.1,5.1,6.1,7.1,8.1,9.2,10.2,11.2,12.2,13.2,14.3,15.3,16.3,17.4,18.7,20.6,21.6,23.2,24.2,25.3],"fresh":[true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,true,true,true,true,true,true],"net":["D","D","D","D","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B"],"model":{"벌점으로":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B"],"예측 없음":["D","D","D","D","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B"],"단순 규칙":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C","C","C","C","C","C","B","B","B","B"]},"rsrp":{"A":[-81.0,-81.0,-81.0,-81.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,null,null,null,null,null,null],"B":[null,null,null,null,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-71.0,-71.0,-71.0,-71.0,-71.0,-71.0],"C":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-75.0,-75.0,-79.0,-79.0,-80.0,-80.0],"D":[-78.0,-78.0,-78.0,-78.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-77.0,-77.0]},"dec":{"벌점으로":[[-14.3,"D",3.0,0],[0.0,"B",5.0,0],[1.0,"B",5.0,0],[2.0,"B",5.0,0],[3.1,"B",5.0,0],[4.1,"B",5.0,0],[5.1,"B",5.0,0],[6.1,"B",5.0,0],[10.2,"C",9.0,0],[11.2,"C",9.0,0],[12.2,"C",9.0,0],[13.2,"C",9.0,0],[14.3,"C",9.0,0],[15.3,"C",9.0,0],[16.3,"C",9.0,0]],"예측 없음":[[-10.2,"A",7.0,1],[0.0,"B",5.0,1]],"단순 규칙":[[-14.3,"D",3.0,0],[0.0,"B",5.0,0],[1.0,"B",5.0,0],[2.0,"B",5.0,0],[3.1,"B",5.0,0],[4.1,"B",5.0,0],[5.1,"B",5.0,0],[6.1,"B",5.0,0],[10.2,"C",9.0,1],[18.7,"B",4.0,0],[20.6,"B",4.0,0],[21.6,"B",8.0,1]]}},{"model":{}},{"model":{}},{"model":{}},{"model":{}}],"move":{"ppo|A":{"all|처음 보는 셀":[[3,6306,0.1083],[4,5019,0.1548],[5,4088,0.229],[6,4317,0.372],[8,2090,0.5397],[10,1893,0.7216],[15,864,0.8912]],"all|최근 떠난 셀":[[3,882,0.0431],[4,592,0.0861],[5,576,0.1042],[6,582,0.1581],[8,256,0.2812],[10,256,0.4219],[15,139,0.446]],"car|처음 보는 셀":[[3,1614,0.075],[4,1354,0.0761],[5,1205,0.1295],[6,914,0.2998],[8,270,0.4259],[10,231,0.6667],[15,43,0.8605]],"car|최근 떠난 셀":[[3,256,0.0391],[4,160,0.125],[5,166,0.0482],[6,133,0.1579],[8,44,0.3182],[10,55,0.4182],[15,12,1.0]],"subway|처음 보는 셀":[[3,710,0.2845],[4,583,0.4031],[5,438,0.4566],[6,547,0.5905],[8,352,0.7102],[10,265,0.7962],[15,130,0.8769]],"subway|최근 떠난 셀":[[3,146,0.0548],[4,125,0.072],[5,91,0.1648],[6,115,0.1565],[8,43,0.2093],[10,67,0.1493],[15,43,0.0698]],"ktx|처음 보는 셀":[[3,3461,0.0916],[4,2757,0.1498],[5,2195,0.2506],[6,2643,0.3598],[8,1424,0.5239],[10,1351,0.7306],[15,691,0.8958]],"ktx|최근 떠난 셀":[[3,439,0.0387],[4,287,0.0767],[5,294,0.1122],[6,316,0.1677],[8,162,0.3025],[10,118,0.5424],[15,84,0.5595]]},"ppo|Sac":{"all|처음 보는 셀":[[3,6892,0.0588],[4,5642,0.1042],[5,4644,0.1503],[6,5200,0.2806],[8,2699,0.4168],[10,2376,0.6835],[15,1074,0.8622]],"all|최근 떠난 셀":[[3,712,0.0126],[4,424,0.0401],[5,469,0.0362],[6,431,0.1021],[8,263,0.1749],[10,256,0.2617],[15,148,0.3514]],"car|처음 보는 셀":[[3,1742,0.0281],[4,1517,0.0211],[5,1430,0.0769],[6,1279,0.165],[8,433,0.3072],[10,357,0.6218],[15,68,0.7794]],"car|최근 떠난 셀":[[3,160,0.0],[4,101,0.0],[5,137,0.0],[6,76,0.0395],[8,40,0.25],[10,59,0.2542],[15,11,1.0]],"subway|처음 보는 셀":[[3,954,0.043],[4,899,0.1357],[5,672,0.1369],[6,896,0.2902],[8,644,0.337],[10,488,0.7111],[15,275,0.9055]],"subway|최근 떠난 셀":[[3,94,0.0],[4,77,0.0],[5,58,0.0172],[6,59,0.0339],[8,27,0.037],[10,43,0.0233],[15,40,0.05]],"ktx|처음 보는 셀":[[3,3498,0.0858],[4,2807,0.1475],[5,2215,0.2172],[6,2724,0.344],[8,1564,0.4808],[10,1473,0.6972],[15,729,0.8532]],"ktx|최근 떠난 셀":[[3,451,0.02],[4,236,0.072],[5,255,0.0627],[6,283,0.1378],[8,185,0.1892],[10,143,0.3147],[15,97,0.4021]]}}};
+const D={"sum":{"rule":[-0.2087,78.73],"pred":[-0.2094,82.81],"m":{"dqn":[[-0.0507,69.35],[-0.2781,84.19]],"ppo":[[-0.0575,75.02],[-0.1936,82.47]],"sac":[[-0.446,81.84],[-0.5792,85.58]]}},"ranges":{"B10":{"all":[0.63,-0.79,2.68],"car":[0.88,-2.04,5.24],"subway":[2.67,-3.29,7.98],"ktx":[0.42,-1.44,2.51]},"B20":{"all":[0.33,-1.9,3.14],"car":[0.17,-4.04,5.74],"subway":[2.33,-2.22,10.03],"ktx":[-0.23,-2.6,2.14]},"B30":{"all":[-1.49,-4.59,1.23],"car":[-1.79,-6.14,1.05],"subway":[-0.82,-4.76,2.25],"ktx":[-1.48,-5.48,1.79]},"Bdw":{"all":[0.04,-1.94,2.14],"car":[-0.52,-3.6,3.89],"subway":[2.15,-2.6,5.21],"ktx":[-0.37,-2.85,1.52]},"Bac":{"all":[0.09,-1.83,1.78],"car":[-0.48,-4.54,2.2],"subway":[-0.12,-4.12,2.4],"ktx":[0.4,-1.76,2.57]},"T10":{"all":[-0.34,-2.39,1.44],"car":[-0.57,-3.7,3.24],"subway":[0.2,-7.39,3.56],"ktx":[-0.5,-2.9,1.87]},"T20":{"all":[0.46,-1.66,2.54],"car":[-0.48,-3.86,4.13],"subway":[-0.54,-5.24,2.15],"ktx":[0.78,-1.54,2.89]},"T30":{"all":[0.26,-1.56,2.31],"car":[-0.52,-4.18,3.4],"subway":[1.21,-3.14,7.49],"ktx":[-0.21,-2.25,2.29]},"Tdw":{"all":[0.98,-1.03,3.04],"car":[0.63,-2.26,4.53],"subway":[0.84,-2.8,4.54],"ktx":[0.69,-1.86,2.99]},"Tac":{"all":[1.23,-0.57,3.36],"car":[-0.05,-3.18,3.52],"subway":[2.87,-1.33,9.13],"ktx":[1.21,-1.14,3.27]},"S10":{"all":[3.46,0.66,6.84],"car":[5.62,-0.31,9.48],"subway":[1.86,-8.44,9.74],"ktx":[2.91,0.01,6.31]},"S20":{"all":[4.8,2.17,8.26],"car":[6.99,3.1,11.16],"subway":[3.53,-8.75,13.01],"ktx":[4.23,1.18,7.44]},"S30":{"all":[4.8,1.71,8.5],"car":[6.58,2.57,10.59],"subway":[5.21,-7.94,14.39],"ktx":[3.87,0.01,7.73]},"Sdw":{"all":[3.99,1.04,7.9],"car":[6.24,2.63,10.59],"subway":[2.23,-11.33,12.89],"ktx":[3.71,-0.09,7.62]},"Sac":{"all":[5.37,1.97,9.53],"car":[7.39,3.56,11.42],"subway":[5.04,-6.42,14.54],"ktx":[4.59,-0.42,8.72]}},"abl":{"dqn":{"나중에 벌점 (기본 AI)":[69.35,-0.051,0.6834],"바로 벌점 · 같은 크기":[82.11,-0.317,0.7576],"바로 벌점 · 확률만큼":[84.19,-0.278,0.7863],"바로 벌점 · 정답대로":[75.99,-0.181,0.7236]},"ppo":{"나중에 벌점 (기본 AI)":[75.02,-0.058,0.7387],"바로 벌점 · 같은 크기":[76.26,-0.152,0.7322],"바로 벌점 · 확률만큼":[82.47,-0.194,0.786],"바로 벌점 · 정답대로":[81.48,-0.185,0.7777]},"sac":{"나중에 벌점 (기본 AI)":[81.84,-0.446,0.7292],"바로 벌점 · 같은 크기":[85.37,-0.474,0.759],"바로 벌점 · 확률만큼":[85.58,-0.579,0.74],"바로 벌점 · 정답대로":[85.25,-0.698,0.7129]}},"front":{"dqn":[[0.05,-0.2044,73.05],[0.1,-0.122,72.4],[0.17,-0.0507,69.35],[0.3,0.0259,64.15],[0.5,0.0717,61.59],[1.0,0.1814,50.43]],"ppo":[[0.05,-0.1358,77.83],[0.1,-0.2311,79.49],[0.17,-0.0575,75.02],[0.3,0.0379,69.33],[0.5,0.0817,64.1],[1.0,0.2037,33.43]],"sac":[[0.05,-0.7757,82.05],[0.1,-0.6053,82.1],[0.17,-0.446,81.84],[0.3,-0.2318,78.68],[0.5,-0.0238,74.21],[1.0,0.1116,61.59]],"rule":[[0.05,-0.4938,85.97],[0.1,-0.3838,83.86],[0.17,-0.2087,78.73],[0.3,-0.0932,74.51],[0.5,0.0324,62.59],[1.0,0.1761,48.72]]},"lite":{"dqn":[[4,178,0.7056],[8,386,0.6929],[16,898,0.7071],[32,2306,0.6773],[64,6658,0.6834],[128,21506,0.6644]],"ppo":[[4,178,0.3267],[8,386,0.3407],[16,898,0.6888],[32,2306,0.7447],[64,6658,0.7387],[128,21506,0.7432]],"sac":[[4,178,0.7454],[8,386,0.7667],[16,898,0.765],[32,2306,0.7433],[64,6658,0.7292],[128,21506,0.6984]]},"scene":{"rule|thr_one":{"핑퐁":{"n":498,"v":[21.5,11.9,64.2,2.4],"sig":-0.403},"약해진 이동":{"n":139,"v":[21.2,31.8,8.2,38.8],"sig":-0.001},"조금 좋아짐":{"n":323,"v":[21.4,35.2,3.3,40.0],"sig":-0.417},"좋아진 이동":{"n":927,"v":[49.4,41.6,0.0,9.0],"sig":-0.524},"원래 셀 사라짐":{"n":502,"v":[55.0,22.3,0.0,22.7],"sig":-0.319}},"ppo|A":{"핑퐁":{"n":498,"v":[31.2,12.0,55.3,1.5],"sig":0.004},"약해진 이동":{"n":139,"v":[29.4,40.0,5.0,25.5],"sig":0.135},"조금 좋아짐":{"n":323,"v":[43.6,35.2,1.2,20.0],"sig":-0.117},"좋아진 이동":{"n":927,"v":[66.1,29.6,0.0,4.3],"sig":-0.296},"원래 셀 사라짐":{"n":502,"v":[67.8,16.6,0.0,15.6],"sig":-0.163}},"ppo|Sac":{"핑퐁":{"n":498,"v":[21.0,11.4,65.7,1.9],"sig":-0.221},"약해진 이동":{"n":139,"v":[23.8,41.3,5.4,29.5],"sig":0.026},"조금 좋아짐":{"n":323,"v":[33.5,41.6,2.7,22.2],"sig":-0.268},"좋아진 이동":{"n":927,"v":[53.1,40.3,0.1,6.6],"sig":-0.532},"원래 셀 사라짐":{"n":502,"v":[59.5,22.3,0.0,18.2],"sig":-0.286}},"dqn|A":{"핑퐁":{"n":498,"v":[35.6,10.8,52.1,1.4],"sig":-0.028},"약해진 이동":{"n":139,"v":[34.5,36.3,6.1,23.1],"sig":0.224},"조금 좋아짐":{"n":323,"v":[46.5,35.7,1.8,16.0],"sig":-0.087},"좋아진 이동":{"n":927,"v":[67.6,28.2,0.1,4.1],"sig":-0.228},"원래 셀 사라짐":{"n":502,"v":[71.4,16.0,0.0,12.5],"sig":-0.101}},"dqn|Sac":{"핑퐁":{"n":498,"v":[20.0,10.7,67.7,1.6],"sig":-0.337},"약해진 이동":{"n":139,"v":[23.8,34.2,6.0,36.0],"sig":-0.081},"조금 좋아짐":{"n":323,"v":[26.8,41.2,3.3,28.7],"sig":-0.426},"좋아진 이동":{"n":927,"v":[45.2,45.7,0.2,9.0],"sig":-0.73},"원래 셀 사라짐":{"n":502,"v":[56.1,23.2,0.0,20.7],"sig":-0.361}}},"ex":[{"scene":"핑퐁","tag":"대표","did":"안 옮김(망이 되돌아옴)","sig":-0.02,"act":"car","t":[-14.7,-14.4,-14.0,-13.0,-12.6,-12.1,-12.1,-12.0,-11.6,-11.0,-10.5,-10.2,-10.1,-10.0,-9.7,-8.9,-8.3,-7.9,-6.9,-6.2,-5.9,-5.0,-5.0,-4.9,-4.5,-4.1,-3.9,-2.9,-2.0,-1.9,-0.9,0.0,0.0,0.2,0.5,1.2,1.6,1.6,2.1,2.2,2.5,3.2,4.2,4.7,5.2,6.2,6.5,7.2,8.2,8.6,9.3,10.3,10.7,11.3,11.6,12.1,12.3,12.8,13.3,13.7,13.7,14.2,14.3,14.5,14.9,15.3,16.1,16.1,16.3,16.6,17.1,17.3,18.4,19.2,19.4,20.4,21.3,21.4,22.4,23.4,23.4,24.2,24.2,24.4,24.7,25.4,25.8,26.1,26.1,26.4,26.6,29.7,29.7,30.2,30.5,31.5,31.9,32.5,33.5,34.0,34.5],"fresh":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"net":["D","C","C","C","C","D","D","D","D","D","D","E","E","E","E","E","E","E","E","E","E","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","B","B","B","E","E","E","E","E","E","E","E","E","E","E","E","E","E","E","C","C","C","C","C","C","G","G","G","G","A","A","A","A","A","A","A","A","A","A"],"model":{"벌점으로":["D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C"],"예측 없음":["D","D","D","D","D","D","D","D","D","D","D","D","D","D","D","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C","C","C","C","C","C","C","D","D","D","D"],"단순 규칙":["C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","F","F","F","F","F","F","F","F","F","F","F","F","F","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C","C","C","C","C","C","C","C","C","C","C"]},"rsrp":{"A":[-97.0,-95.0,-95.0,-95.0,-90.0,-92.0,-92.0,-92.0,-92.0,-92.0,-94.0,-90.0,-90.0,-90.0,-90.0,-90.0,-92.0,-92.0,-92.0,-92.0,-92.0,-94.0,-94.0,-94.0,-94.0,-97.0,-97.0,-97.0,-93.0,-93.0,-93.0,-97.0,-97.0,-97.0,-97.0,-97.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-96.0,-96.0,-96.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-98.0,-98.0,-98.0,-98.0,-98.0,-94.0,-94.0,-96.0,-96.0,-96.0,-96.0,-93.0,-92.0,-92.0,-94.0,-94.0,-94.0,-94.0,-91.0,-91.0,-91.0,-88.0,-88.0,-88.0,-94.0,-94.0,-94.0,-94.0,-94.0,-95.0,-95.0,-95.0,-95.0,-95.0,null,null,null,null,null,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-92.0,-92.0],"B":[-95.0,-96.0,-96.0,-96.0,-96.0,-97.0,-97.0,-97.0,-97.0,-97.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-92.0,-92.0,-92.0,-95.0,-95.0,-97.0,-97.0,-97.0,-97.0,-93.0,-93.0,-93.0,-92.0,-92.0,-92.0,-96.0,-96.0,-96.0,-96.0,-96.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-91.0,-91.0,-91.0,-90.0,-90.0,-90.0,-104.0,-104.0,-104.0,-104.0,-104.0,-104.0,-104.0,-91.0,-91.0,-91.0,-91.0,-95.0,-95.0,-95.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,-93.0,-93.0,-93.0,-88.0,-88.0,-88.0,-94.0,-94.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-97.0,-97.0,-97.0,-97.0,-97.0,-98.0,-98.0,-98.0,-89.0,-89.0],"C":[-89.0,-92.0,-92.0,-92.0,-98.0,-95.0,-95.0,-95.0,-95.0,-95.0,-96.0,-98.0,-98.0,-98.0,-98.0,-98.0,-97.0,-97.0,-97.0,-99.0,-99.0,-101.0,-101.0,-101.0,-101.0,-101.0,-101.0,-101.0,-94.0,-94.0,-94.0,-102.0,-102.0,-102.0,-102.0,-102.0,-102.0,-102.0,-102.0,-102.0,-94.0,-94.0,-94.0,-96.0,-96.0,-96.0,-94.0,-94.0,-94.0,-96.0,-96.0,-96.0,-103.0,-103.0,-103.0,-103.0,-103.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-99.0,-95.0,-95.0,-91.0,-91.0,-91.0,-91.0,-93.0,-93.0,-93.0,-94.0,-94.0,-94.0,-90.0,-90.0,-90.0,-92.0,-92.0,-94.0,-94.0,-94.0,-94.0,-94.0,-94.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-93.0,-94.0,-94.0,-94.0,-84.0,-84.0],"D":[-98.0,-96.0,-96.0,-96.0,-92.0,-94.0,-94.0,-94.0,-94.0,-94.0,-99.0,-99.0,-99.0,-99.0,-99.0,-99.0,-98.0,-98.0,-98.0,-97.0,-97.0,-100.0,-100.0,-100.0,-100.0,-101.0,-101.0,-101.0,null,null,null,null,null,null,null,null,null,null,null,null,-103.0,-103.0,-103.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-89.0,-89.0,-89.0,-89.0,-89.0,-88.0,-88.0,-88.0,-88.0,-88.0],"E":[-93.0,-93.0,-93.0,-93.0,-96.0,-97.0,-97.0,-97.0,-97.0,-97.0,-93.0,-92.0,-92.0,-92.0,-92.0,-92.0,-93.0,-93.0,-93.0,-98.0,-98.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-96.0,-96.0,-96.0,-96.0,-96.0,-97.0,-97.0,-97.0,-97.0,-97.0,-97.0,-97.0,-93.0,-93.0,-93.0,-96.0,-96.0,-96.0,-97.0,-97.0,-97.0,-97.0,-97.0,-97.0,-104.0,-104.0,-104.0,-104.0,-104.0,-104.0,-104.0,-95.0,-95.0,-95.0,-95.0,-96.0,-95.0,-95.0,-93.0,-93.0,-93.0,-93.0,-89.0,-89.0,-89.0,-91.0,-91.0,-91.0,-94.0,-94.0,-94.0,-96.0,-96.0,-94.0,-94.0,-94.0,-94.0,-94.0,-89.0,-91.0,-91.0,-91.0,-91.0,-89.0,-89.0,-89.0,-89.0,-89.0,-92.0,-92.0,-92.0,-87.0,-87.0],"F":[-98.0,-99.0,-99.0,-99.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-95.0,-95.0,-95.0,-95.0,-95.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,-94.0,-94.0,-94.0,-97.0,-97.0,-97.0,-94.0,-94.0,-94.0,-92.0,-92.0,-92.0,-96.0,-96.0,-96.0,-96.0,-96.0,-98.0,-98.0,-96.0,-96.0,-96.0,-96.0,-96.0,-100.0,-100.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-96.0,-96.0,-96.0,-96.0,-96.0,-96.0,null,null,null,null,null,null,null,-97.0,-95.0,-95.0,-95.0,-95.0,null,null,null,null,null,null,null,null,null,null],"G":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-92.0,-92.0,-92.0,-92.0,-92.0,-92.0,-92.0,-92.0,-92.0,-94.0,-94.0,-94.0,-94.0,-94.0]},"dec":{"벌점으로":[[-14.4,"C",4.0,0],[-13.0,"C",4.0,0],[-10.5,"E",6.0,0],[-8.9,"A",9.0,0],[-7.9,"A",6.0,0],[-6.9,"A",6.0,0],[-5.9,"A",5.0,0],[-4.9,"A",6.0,0],[-3.9,"B",8.0,0],[-2.9,"B",8.0,0],[4.7,"?",3.0,0],[6.2,"?",3.0,0],[7.2,"B",4.0,0],[8.2,"B",4.0,0],[9.3,"B",5.0,0],[10.3,"B",5.0,0],[13.7,"B",5.0,0],[16.1,"C",3.0,0],[21.3,"B",6.0,0],[22.4,"B",6.0,0],[24.2,"?",3.0,0],[25.4,"?",3.0,0],[29.7,"E",4.0,0],[31.5,"E",4.0,0],[32.5,"D",6.0,0],[33.5,"D",6.0,0]],"예측 없음":[[-14.4,"C",4.0,0],[-13.0,"C",4.0,0],[-10.5,"E",6.0,0],[-8.9,"A",9.0,1],[-4.1,"B",4.0,0],[-2.9,"B",4.0,0],[4.7,"?",3.0,0],[6.2,"?",3.0,0],[7.2,"B",4.0,0],[8.2,"B",4.0,0],[9.3,"B",5.0,0],[10.3,"B",5.0,0],[13.7,"B",5.0,0],[16.1,"C",3.0,0],[21.3,"B",6.0,0],[22.4,"B",6.0,0],[24.2,"?",3.0,0],[25.4,"?",3.0,0],[29.7,"E",4.0,0],[31.5,"E",4.0,0],[32.5,"D",6.0,1],[34.0,"C",4.0,0]],"단순 규칙":[[-14.7,"C",8.0,1],[-12.6,"A",8.0,0],[-11.0,"A",3.0,0],[-10.0,"A",8.0,0],[-8.9,"A",8.0,0],[-7.9,"A",5.0,0],[-6.9,"A",5.0,0],[-5.9,"A",7.0,0],[-4.9,"A",7.0,0],[-3.9,"B",8.0,1],[10.7,"F",8.0,1],[12.8,"A",4.0,0],[14.2,"B",5.0,0],[15.3,"A",8.0,1],[16.3,"C",3.0,0],[21.3,"B",6.0,0],[22.4,"B",6.0,0],[24.2,"?",3.0,0],[25.4,"?",3.0,0],[29.7,"E",4.0,0],[31.5,"E",4.0,0],[32.5,"D",6.0,0],[33.5,"D",6.0,0]]}},{"scene":"핑퐁","tag":"가장 손해","did":"안 옮김(망이 되돌아옴)","sig":-3.0,"act":"car","t":[-14.3,-13.3,-12.3,-11.2,-10.2,-9.2,-8.2,-7.2,-6.1,-5.1,-4.1,-3.1,-2.0,-1.0,0.0,1.0,2.0,3.1,4.1,5.1,6.1,7.2,8.2,9.2,10.2,11.3,12.3,13.3,14.4,15.4,16.4,17.4,18.4,19.5,20.5,21.5,22.5,23.6,24.6,25.6,26.6,27.6,28.7,29.7,30.7,31.7,32.7,33.8,34.8],"fresh":[true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true],"net":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C"],"model":{"벌점으로":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A"],"예측 없음":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C"],"단순 규칙":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A"]},"rsrp":{"A":[-69.0,-69.0,-69.0,-69.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-81.0,-81.0,-81.0,-81.0,-81.0],"B":[-78.0,-78.0,-78.0,-78.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-75.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-73.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-78.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,null,null,null,null,null],"C":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-76.0,-76.0,-76.0,-76.0,-76.0]},"dec":{"벌점으로":[[0.0,"B",6.0,0],[1.0,"B",6.0,0],[2.0,"B",6.0,0],[3.1,"B",6.0,0],[4.1,"B",6.0,0],[5.1,"B",6.0,0],[6.1,"B",6.0,0],[10.2,"B",3.0,0],[11.3,"B",3.0,0],[12.3,"B",3.0,0],[13.3,"B",3.0,0],[14.4,"B",3.0,0],[15.4,"B",3.0,0],[16.4,"B",3.0,0],[30.7,"C",5.0,0],[31.7,"C",5.0,0],[32.7,"C",5.0,0],[33.8,"C",5.0,0],[34.8,"C",5.0,0]],"예측 없음":[[0.0,"B",6.0,0],[1.0,"B",6.0,0],[2.0,"B",6.0,0],[3.1,"B",6.0,1],[20.5,"A",7.0,1],[30.7,"C",5.0,1]],"단순 규칙":[[0.0,"B",6.0,0],[1.0,"B",6.0,0],[2.0,"B",6.0,0],[3.1,"B",6.0,0],[4.1,"B",6.0,0],[5.1,"B",6.0,0],[6.1,"B",6.0,0],[10.2,"B",3.0,0],[11.3,"B",3.0,0],[12.3,"B",3.0,0],[13.3,"B",3.0,0],[14.4,"B",3.0,0],[15.4,"B",3.0,0],[16.4,"B",3.0,0],[30.7,"C",5.0,0],[31.7,"C",5.0,0],[32.7,"C",5.0,0],[33.8,"C",5.0,0],[34.8,"C",5.0,0]]}},{"model":{}},{"model":{}},{"model":{}},{"scene":"좋아진 이동","tag":"가장 손해","did":"끊겨서 옮김","sig":-4.81,"act":"car","t":[-14.3,-13.3,-12.3,-11.2,-10.2,-9.2,-8.2,-7.2,-6.1,-5.1,-4.1,-3.1,-2.1,-1.0,0.0,1.0,2.0,3.1,4.1,5.1,6.1,7.1,8.1,9.2,10.2,11.2,12.2,13.2,14.3,15.3,16.3,17.4,18.7,20.6,21.6,23.2,24.2,25.3],"fresh":[true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,false,false,true,true,true,true,true,true,true,false,true,true,true,true,true,true],"net":["D","D","D","D","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B"],"model":{"벌점으로":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B"],"예측 없음":["D","D","D","D","A","A","A","A","A","A","A","A","A","A","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B","B"],"단순 규칙":["A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","A","C","C","C","C","C","C","C","C","C","C","B","B","B","B"]},"rsrp":{"A":[-81.0,-81.0,-81.0,-81.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-79.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-81.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,null,null,null,null,null,null],"B":[null,null,null,null,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-84.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-76.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-71.0,-71.0,-71.0,-71.0,-71.0,-71.0],"C":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-67.0,-75.0,-75.0,-79.0,-79.0,-80.0,-80.0],"D":[-78.0,-78.0,-78.0,-78.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,-86.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-77.0,-77.0]},"dec":{"벌점으로":[[-14.3,"D",3.0,0],[0.0,"B",5.0,0],[1.0,"B",5.0,0],[2.0,"B",5.0,0],[3.1,"B",5.0,0],[4.1,"B",5.0,0],[5.1,"B",5.0,0],[6.1,"B",5.0,0],[10.2,"C",9.0,0],[11.2,"C",9.0,0],[12.2,"C",9.0,0],[13.2,"C",9.0,0],[14.3,"C",9.0,0],[15.3,"C",9.0,0],[16.3,"C",9.0,0]],"예측 없음":[[-10.2,"A",7.0,1],[0.0,"B",5.0,1]],"단순 규칙":[[-14.3,"D",3.0,0],[0.0,"B",5.0,0],[1.0,"B",5.0,0],[2.0,"B",5.0,0],[3.1,"B",5.0,0],[4.1,"B",5.0,0],[5.1,"B",5.0,0],[6.1,"B",5.0,0],[10.2,"C",9.0,1],[18.7,"B",4.0,0],[20.6,"B",4.0,0],[21.6,"B",8.0,1]]}},{"model":{}},{"model":{}},{"model":{}},{"model":{}}],"move":{"ppo|A":{"all|처음 보는 셀":[[3,6306,0.1083],[4,5019,0.1548],[5,4088,0.229],[6,4317,0.372],[8,2090,0.5397],[10,1893,0.7216],[15,864,0.8912]],"all|최근 떠난 셀":[[3,882,0.0431],[4,592,0.0861],[5,576,0.1042],[6,582,0.1581],[8,256,0.2812],[10,256,0.4219],[15,139,0.446]],"car|처음 보는 셀":[[3,1614,0.075],[4,1354,0.0761],[5,1205,0.1295],[6,914,0.2998],[8,270,0.4259],[10,231,0.6667],[15,43,0.8605]],"car|최근 떠난 셀":[[3,256,0.0391],[4,160,0.125],[5,166,0.0482],[6,133,0.1579],[8,44,0.3182],[10,55,0.4182],[15,12,1.0]],"subway|처음 보는 셀":[[3,710,0.2845],[4,583,0.4031],[5,438,0.4566],[6,547,0.5905],[8,352,0.7102],[10,265,0.7962],[15,130,0.8769]],"subway|최근 떠난 셀":[[3,146,0.0548],[4,125,0.072],[5,91,0.1648],[6,115,0.1565],[8,43,0.2093],[10,67,0.1493],[15,43,0.0698]],"ktx|처음 보는 셀":[[3,3461,0.0916],[4,2757,0.1498],[5,2195,0.2506],[6,2643,0.3598],[8,1424,0.5239],[10,1351,0.7306],[15,691,0.8958]],"ktx|최근 떠난 셀":[[3,439,0.0387],[4,287,0.0767],[5,294,0.1122],[6,316,0.1677],[8,162,0.3025],[10,118,0.5424],[15,84,0.5595]]},"ppo|Sac":{"all|처음 보는 셀":[[3,6892,0.0588],[4,5642,0.1042],[5,4644,0.1503],[6,5200,0.2806],[8,2699,0.4168],[10,2376,0.6835],[15,1074,0.8622]],"all|최근 떠난 셀":[[3,712,0.0126],[4,424,0.0401],[5,469,0.0362],[6,431,0.1021],[8,263,0.1749],[10,256,0.2617],[15,148,0.3514]],"car|처음 보는 셀":[[3,1742,0.0281],[4,1517,0.0211],[5,1430,0.0769],[6,1279,0.165],[8,433,0.3072],[10,357,0.6218],[15,68,0.7794]],"car|최근 떠난 셀":[[3,160,0.0],[4,101,0.0],[5,137,0.0],[6,76,0.0395],[8,40,0.25],[10,59,0.2542],[15,11,1.0]],"subway|처음 보는 셀":[[3,954,0.043],[4,899,0.1357],[5,672,0.1369],[6,896,0.2902],[8,644,0.337],[10,488,0.7111],[15,275,0.9055]],"subway|최근 떠난 셀":[[3,94,0.0],[4,77,0.0],[5,58,0.0172],[6,59,0.0339],[8,27,0.037],[10,43,0.0233],[15,40,0.05]],"ktx|처음 보는 셀":[[3,3498,0.0858],[4,2807,0.1475],[5,2215,0.2172],[6,2724,0.344],[8,1564,0.4808],[10,1473,0.6972],[15,729,0.8532]],"ktx|최근 떠난 셀":[[3,451,0.02],[4,236,0.072],[5,255,0.0627],[6,283,0.1378],[8,185,0.1892],[10,143,0.3147],[15,97,0.4021]]}}};
 const $=s=>document.querySelector(s),tip=$('#tip'),M=x=>String(x).replace('-','−');
 const C={dqn:'var(--s1)',ppo:'var(--s2)',sac:'var(--s3)',rule:'var(--gray)'},N={dqn:'DQN',ppo:'PPO',sac:'SAC',rule:'단순 규칙'};
 const f2=x=>(x>0?'+':'')+M((Math.abs(x)<.005?0:x).toFixed(2));
@@ -870,10 +841,10 @@ chart('#f1',w=>w<520?390:430,(w,H)=>{
  for(const p of['dqn','ppo','sac']){const[a,b]=q.m[p];if(a&&b){const X=x(b[0])-x(a[0]),Y=y(b[1])-y(a[1]),l=Math.hypot(X,Y)||1,k=(l-11)/l;
   o+=ln(x(a[0])+X*9/l,y(a[1])+Y*9/l,x(a[0])+X*k,y(a[1])+Y*k,`stroke="${C[p]}" stroke-width="2" marker-end="url(#ar-${p})"`)}}
  const dot=(p,c,full,t)=>p?`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="7.5" fill="${full?c:'var(--bg)'}" stroke="${full?'var(--bg)':c}" stroke-width="${full?2:2.5}" data-t="${t}\n불필요한 핸드오버 ${p[1].toFixed(0)}% 감소\n평균 신호 ${f2(p[0])} dB"/>`:'';
- for(const p of['dqn','ppo','sac']){o+=dot(q.m[p][0],C[p],0,N[p]+' · 예측 없음')+dot(q.m[p][1],C[p],1,N[p]+' · 불필요 확률을 벌점으로')}
+ for(const p of['dqn','ppo','sac']){o+=dot(q.m[p][0],C[p],0,'기본 '+N[p])+dot(q.m[p][1],C[p],1,'바로 벌점 '+N[p])}
  o+=dot(q.rule,C.rule,1,'단순 규칙')+dot(q.pred,C.rule,1,'불필요 확률 예측만으로 정하는 규칙 (10초)');
  const lb=(p,t,dx,dy,an='start')=>p?tx(x(p[0])+dx,y(p[1])+dy,t,`class="k" text-anchor="${an}"`):'';
- [[q.m.dqn[0],'DQN 예측 없음',-12,18,'end'],[q.m.ppo[0],'PPO 예측 없음',-12,16,'end'],[q.m.sac[0],'SAC 예측 없음',0,24,'middle'],[q.m.dqn[1],'DQN 벌점',-12,-6,'end'],[q.m.ppo[1],'PPO 벌점',12,6],[q.m.sac[1],'SAC 벌점',0,-14,'middle'],[q.rule,'단순 규칙',-12,8,'end'],[q.pred,'불필요 확률 규칙',-4,-14]].forEach(a=>o+=lb(...a));
+ [[q.m.dqn[0],'기본 DQN',-12,18,'end'],[q.m.ppo[0],'기본 PPO',8,-12],[q.m.sac[0],'기본 SAC',0,24,'middle'],[q.m.dqn[1],'바로 벌점 DQN',-12,-6,'end'],[q.m.ppo[1],'바로 벌점 PPO',12,6],[q.m.sac[1],'바로 벌점 SAC',-4,24,'middle'],[q.rule,'단순 규칙',-12,8,'end'],[q.pred,'예측만 쓰는 규칙',-4,-14]].forEach(a=>o+=lb(...a));
  return`<defs>${['dqn','ppo','sac'].map(p=>`<marker id="ar-${p}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="${C[p]}"/></marker>`).join('')}</defs>`+o});
 
 /* 점수 차이 그림: 줄마다 점과 95% 구간 */
@@ -885,14 +856,14 @@ const forest=(id,rows,lim,xl)=>chart(id,()=>rows.reduce((s,r)=>s+(r.h?34:26),0)+
   o+=tx(10,Y+4,r.t,'class="k"')+ln(cl(a),Y,cl(b),Y,`stroke="${c}" stroke-width="2"`)+`<circle cx="${cl(m)}" cy="${Y}" r="5" fill="${c}" stroke="var(--bg)" stroke-width="2"/><rect x="0" y="${Y-13}" width="${w}" height="26" fill="transparent" data-t="${r.t}\n점수 차이 ${(m>0?'+':'')+M(m.toFixed(1))} (95% 구간 ${M(a.toFixed(1))} ~ ${M(b.toFixed(1))})"/>`}
  return o});
 const HN={10:'10초',20:'20초',30:'30초',dw:'수단별 ① 머문 시간',ac:'수단별 ② 잘 맞은 범위'},HS=['10','20','30','dw','ac'],rg=(p,a)=>HS.filter(h=>D.ranges[p+h]).map(h=>({t:HN[h],v:D.ranges[p+h][a]}));
-forest('#f2',[{h:'신호 예측을 입력으로'},...rg('B','all'),{h:'불필요 확률을 입력으로'},...rg('T','all'),{h:'불필요 확률을 벌점으로'},...rg('S','all')],10,'예측 없는 모델과의 점수 차이 (100점 만점 기준)');
-forest('#f5',[['car','승용차'],['subway','지하철'],['ktx','KTX']].flatMap(([a,n])=>[{h:n},...rg('S',a)]),20,'예측 없는 모델과의 점수 차이 (100점 만점 기준)');
+forest('#f2',[{h:'신호 예측을 입력으로'},...rg('B','all'),{h:'불필요 확률을 입력으로'},...rg('T','all'),{h:'바로 벌점 AI'},...rg('S','all')],10,'기본 AI와의 점수 차이 (100점 만점 기준)');
+forest('#f5',[['car','승용차'],['subway','지하철'],['ktx','KTX']].flatMap(([a,n])=>[{h:n},...rg('S',a)]),20,'기본 AI와의 점수 차이 (100점 만점 기준)');
 
 /* 원인 가르기 */
 {const e=$('#f3');if(e)e.innerHTML=['dqn','ppo','sac'].map(p=>`<div class="sgh">${N[p]}</div>`+Object.entries(D.abl[p]).filter(([,v])=>v).map(([n,v])=>`<div class="bar" data-t="${N[p]} · ${n}\n불필요 ${v[0].toFixed(0)}% 감소, 신호 ${f2(v[1])} dB"><span>${n}</span><span class="t"><i style="width:${v[2]*100}%;--c:${n=='바로 벌점 · 확률만큼'?C[p]:'var(--gray)'};opacity:${n=='바로 벌점 · 확률만큼'?1:.55}"></i></span><span class="v">${(100*v[2]).toFixed(1)}점</span></div>`).join('')).join('')}
 
 /* 원인 가르기: 감소율과 신호를 따로 */
-chart('#f31',w=>w<640?842:412,(w,H)=>{const nar=w<640,G=['dqn','ppo','sac'],K=['나중에 벌점','바로 벌점 · 같은 크기','바로 벌점 · 확률만큼','바로 벌점 · 정답대로'],LB=nar?146:152,gap=28,pw=nar?w-LB-6:(w-LB-gap-6)/2;let o='';
+chart('#f31',w=>w<640?842:412,(w,H)=>{const nar=w<640,G=['dqn','ppo','sac'],K=['나중에 벌점 (기본 AI)','바로 벌점 · 같은 크기','바로 벌점 · 확률만큼','바로 벌점 · 정답대로'],LB=nar?146:152,gap=28,pw=nar?w-LB-6:(w-LB-gap-6)/2;let o='';
  const panel=(X0,Y0,ti,x,zero,i,ticks,fmt,rule,rt,lab)=>{const T=Y0+44,B=T+3*116-6;o+=tx(X0,Y0+14,ti,'class="k" style="font-weight:700"');
   for(const v of ticks)o+=ln(x(v),T-4,x(v),B,v==zero?'stroke="var(--ink2)"':grid)+tx(x(v),B+18,fmt(v),'text-anchor="middle"');
   let L='';G.forEach((p,g)=>{const y0=T+g*116;if(lab)o+=tx(0,y0+11,N[p],'class="k" style="font-weight:700"');
@@ -923,18 +894,18 @@ chart('#f7',300,(w,H)=>{const L=46,R=w-54,T=14,B=H-46,ls=v=>Math.log2(v),x=sc(2,
  return o});
 
 /* 장면별 행동 */
-{const e=$('#f8'),A=['따라 옮김','늦게 옮김','안 옮김','끊겨서 옮김'],F=['var(--s1)','#84b9f3','#c9c9c9','var(--bad)'],T=['#fff','#191919','#191919','#fff'],W={'rule|thr_one':'단순 규칙','ppo|A':'PPO 예측 없음','ppo|Sac':'PPO 벌점'};
+{const e=$('#f8'),A=['따라 옮김','늦게 옮김','안 옮김','끊겨서 옮김'],F=['var(--s1)','#84b9f3','#c9c9c9','var(--bad)'],T=['#fff','#191919','#191919','#fff'],W={'rule|thr_one':'단순 규칙','ppo|A':'기본 PPO','ppo|Sac':'바로 벌점 PPO'};
 if(e){$('#f8l').innerHTML=A.map((a,i)=>`<li><i class="sq" style="--c:${F[i]}"></i>${a}</li>`).join('');
- e.innerHTML=['핑퐁','약해진 이동','조금 좋아짐','좋아진 이동','원래 셀 사라짐'].map(k=>`<div class="sgh">${k}</div>`+Object.keys(W).filter(w=>D.scene[w]).map(w=>{const s=D.scene[w][k];return`<div class="sg"><span>${W[w]}</span><span class="seg">${s.v.map((v,i)=>v<.5?'':`<i style="flex:${v} 1 0;--c:${F[i]};--f:${T[i]};${v<9?'padding:0':''}" data-t="${k} · ${W[w]}\n${A[i]} ${v.toFixed(0)}%">${v<9?'':v.toFixed(0)+'%'}</i>`).join('')}</span></div>`}).join('')).join('')}}
+ e.innerHTML=['핑퐁','약해진 이동','조금 좋아짐','좋아진 이동','원래 셀 사라짐'].map(k=>`<div class="sgh">${({'핑퐁':'핑퐁이 된 이동','약해진 이동':'옮긴 셀이 더 약했던 이동','조금 좋아짐':'조금 좋아진 이동 (3 dB 미만)','좋아진 이동':'좋아진 이동 (3 dB 이상)','원래 셀 사라짐':'원래 셀이 사라져서 옮길 수밖에 없던 이동'})[k]}</div>`+Object.keys(W).filter(w=>D.scene[w]).map(w=>{const s=D.scene[w][k];return`<div class="sg"><span>${W[w]}</span><span class="seg">${s.v.map((v,i)=>v<.5?'':`<i style="flex:${v} 1 0;--c:${F[i]};--f:${T[i]};${v<9?'padding:0':''}" data-t="${k} · ${W[w]}\n${A[i]} ${v.toFixed(0)}%">${v<9?'':v.toFixed(0)+'%'}</i>`).join('')}</span></div>`}).join('')).join('')}}
 
 /* 실제 장면 */
-(D.ex||[]).forEach((e,n)=>{const id='#x'+n;chart(id,w=>250,(w,H)=>{const W=Object.keys(e.model),L=w<520?74:92,R=w-10,T=12,B=140,x=sc(-15,35,L,R),K=['var(--s1)','var(--s2)','var(--s3)'],cs=Object.keys(e.rsrp).filter(c=>e.net.includes(c)||W.some(m=>e.model[m].includes(c)));
+(D.ex||[]).forEach((e,n)=>{const id='#x'+n;chart(id,w=>250,(w,H)=>{const W=Object.keys(e.model),L=w<520?92:104,R=w-10,T=12,B=140,x=sc(-15,35,L,R),K=['var(--s1)','var(--s2)','var(--s3)'],cs=Object.keys(e.rsrp).filter(c=>e.net.includes(c)||W.some(m=>e.model[m].includes(c)));
  const v=cs.flatMap(c=>e.rsrp[c]).filter(z=>z!=null),lo=Math.floor((Math.min(...v)-2)/10)*10,hi=Math.ceil((Math.max(...v)+2)/10)*10,y=sc(lo,hi,B,T),col=c=>K[cs.indexOf(c)]||'var(--gray)';let o='';
  for(let g=lo;g<=hi;g+=10)o+=ln(L,y(g),R,y(g),grid)+tx(L-6,y(g)+4,M(g),'text-anchor="end"');
  o+=ln(x(0),T-4,x(0),H-26,ref);
  for(const c of cs){let d='',on=0;e.t.forEach((t,i)=>{const z=e.rsrp[c][i];if(z==null){on=0;return}d+=(on?'L':'M')+x(t).toFixed(1)+' '+y(z).toFixed(1);on=1});o+=`<path d="${d}" fill="none" stroke="${col(c)}" stroke-width="2"/>`}
- [['실제 망',e.net],...W.map(m=>[m,e.model[m]])].forEach(([nm,p],r)=>{const Y=154+r*18;o+=tx(0,Y+11,nm,'class="k" style="font-size:12.5px"');let s=0;for(let i=1;i<=p.length;i++)if(i==p.length||p[i]!=p[s]){const a=x(e.t[s]),b=x(e.t[Math.min(i,p.length-1)]);o+=`<rect x="${a}" y="${Y}" width="${Math.max(1,b-a-1)}" height="13" rx="2" fill="${col(p[s])}"/>`+(b-a>20?`<text x="${a+5}" y="${Y+11}" style="font-size:11.5px;fill:#fff;font-weight:700">${p[s]}</text>`:'');s=i}});
- for(const t of[-15,0,15,30])o+=tx(x(t),H-6,t?(t>0?'+':'')+M(t)+'초':'망이 옮김','text-anchor="middle"');
+ [['실제 망',e.net],...W.map(m=>[({'벌점으로':'바로 벌점 PPO','예측 없음':'기본 PPO'})[m]||m,e.model[m]])].forEach(([nm,p],r)=>{const Y=154+r*18;o+=tx(0,Y+11,nm,'class="k" style="font-size:12.5px"');let s=0;for(let i=1;i<=p.length;i++)if(i==p.length||p[i]!=p[s]){const a=x(e.t[s]),b=x(e.t[Math.min(i,p.length-1)]);o+=`<rect x="${a}" y="${Y}" width="${Math.max(1,b-a-1)}" height="13" rx="2" fill="${col(p[s])}"/>`+(b-a>20?`<text x="${a+5}" y="${Y+11}" style="font-size:11.5px;fill:#fff;font-weight:700">${p[s]}${b-a>34?'셀':''}</text>`:'');s=i}});
+ for(const t of[-15,0,15,30])o+=tx(x(t),H-6,t?(t>0?'+':'')+M(t)+'초':'망이 옮긴 순간','text-anchor="middle"');
  return o})});
 ro.observe($('main'));
 }

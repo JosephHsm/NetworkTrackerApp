@@ -194,7 +194,7 @@ def fig_data():
     R = S.get("ranges", {})
     d["ranges"] = {c: {a: [round(100 * x, 2) for x in v[a]["score"]] for a in ("all", "car", "subway", "ktx")} for c, v in R.items()}
     d["abl"] = {p: {n: (lambda o: o and [round(o["all"]["un_red"][0] * 100, 2), round(o["all"]["sig"][0], 3), round(o["all"]["un_red"][0] + .2 * o["all"]["sig"][0], 4)])(S.get(k.format(p=p)))
-                    for n, k in (("나중에 벌점", "main|{p}|A"), ("바로 벌점 · 같은 크기", "ablate|{p}|Kac"), ("바로 벌점 · 확률만큼", "main|{p}|Sac"), ("바로 벌점 · 정답대로", "ablate|{p}|Zac"))} for p in ("dqn", "ppo", "sac")}
+                    for n, k in (("나중에 벌점 (기본 AI)", "main|{p}|A"), ("바로 벌점 · 같은 크기", "ablate|{p}|Kac"), ("바로 벌점 · 확률만큼", "main|{p}|Sac"), ("바로 벌점 · 정답대로", "ablate|{p}|Zac"))} for p in ("dqn", "ppo", "sac")}
     d["front"] = {**{p: [[w, *(pt(f"reward|{p}|goal{w:g}") or (None, None))] if w != .17 else [w, *(pt(f"main|{p}|A") or (None, None))] for w in (.05, .1, .17, .3, .5, 1.0)] for p in ("dqn", "ppo", "sac")},
                   "rule": [[w, *(pt(f"base|rule|thr_one@{w}" if w != .17 else "base|rule|thr_one") or (None, None))] for w in (.05, .1, .17, .3, .5, 1.0)]}
     d["lite"] = {p: [[h, (COST.get("nets", {}).get(str(h)) or {}).get("params"), round(score_(f"lite|{p}|h{h}" if h != 64 else f"main|{p}|A"), 4)] for h in (4, 8, 16, 32, 64, 128) if (f"lite|{p}|h{h}" if h != 64 else f"main|{p}|A") in S] for p in ("dqn", "ppo", "sac")}
@@ -214,9 +214,9 @@ def fig_data():
     return d
 
 
-NAMES = {"A": "예측 없음", "M": "최근 평균 신호 차이 (예측 아님)", "C": "핑퐁 위험 입력", "Ddw": "신호 예측 + 핑퐁 위험 입력", "CTac": "핑퐁 위험 + 불필요 확률 입력", "MDdw": "최근 평균 + 신호 예측 + 핑퐁 위험 입력",
+NAMES = {"A": "기본 AI", "M": "최근 평균 신호 차이 (예측 아님)", "C": "핑퐁 위험 입력", "Ddw": "신호 예측 + 핑퐁 위험 입력", "CTac": "핑퐁 위험 + 불필요 확률 입력", "MDdw": "최근 평균 + 신호 예측 + 핑퐁 위험 입력",
          "MTdw": "최근 평균 + 불필요 확률 입력 (수단별 ①)", "MTac": "최근 평균 + 불필요 확률 입력 (수단별 ②)", "MCTac": "최근 평균 + 핑퐁 위험 + 불필요 확률 입력"}
-for _p, _n in (("B", "신호 예측 입력"), ("T", "불필요 확률 입력"), ("S", "불필요 확률을 벌점으로")):
+for _p, _n in (("B", "신호 예측 입력"), ("T", "불필요 확률 입력"), ("S", "바로 벌점 AI")):
     for _h, _t in (("10", "10초"), ("20", "20초"), ("30", "30초"), ("dw", "수단별 ①"), ("ac", "수단별 ②")):
         NAMES[_p + _h] = f"{_n} ({_t})"
 RN = {"a3": "3 dB 세면 바로 옮김", "a3_ban": "3 dB + 방금 떠난 셀로는 안 돌아감", "stay": "끊길 때까지 안 옮김", "thr_one": "단순 규칙 (비교 기준)", "thr_act": "단순 규칙, 수단마다 값 따로", "avg_one": "최근 평균 신호 차이 규칙", "pred10": "불필요 확률 예측만으로 정함 (10초)",
@@ -239,12 +239,12 @@ def full_table():
     for p in ("dqn", "ppo", "sac"):
         for c in ["A", "M", "C", "B10", "B20", "B30", "Bdw", "Bac", "Ddw", "T10", "T20", "T30", "Tdw", "Tac", "CTac", "MDdw", "MTdw", "MTac", "MCTac", "S10", "S20", "S30", "Sdw", "Sac"]:
             add(f"본 실험 · {POL[p]}", NAMES[c], f"main|{p}|{c}")
-        add(f"벌점 방식의 원인 비교 · {POL[p]}", "바로 벌점 · 같은 크기", f"ablate|{p}|Kac")
-        add(f"벌점 방식의 원인 비교 · {POL[p]}", "바로 벌점 · 정답대로", f"ablate|{p}|Zac")
+        add(f"벌점을 주는 방법 비교 · {POL[p]}", "바로 벌점 · 같은 크기", f"ablate|{p}|Kac")
+        add(f"벌점을 주는 방법 비교 · {POL[p]}", "바로 벌점 · 정답대로", f"ablate|{p}|Zac")
         for c, t in (("OS10", "신호 정답 입력 (10초)"), ("OS30", "신호 정답 입력 (30초)"), ("OT10", "불필요 여부 정답 입력 (10초)"), ("OT30", "불필요 여부 정답 입력 (30초)")):
             add(f"정답 입력 · {POL[p]}", t, f"oracle|{p}|{c}")
         for c, t in RW.items():
-            add(f"벌점 방식 · {POL[p]}", t, f"reward|{p}|{c}")
+            add(f"신호 비중과 벌점 종류 · {POL[p]}", t, f"reward|{p}|{c}")
         for h in (4, 8, 16, 32, 128):
             add(f"크기 · {POL[p]}", f"은닉 {h}칸", f"lite|{p}|h{h}")
         for c, t in (("new", "새 데이터만 학습"), ("ktx", "KTX만 학습 (KTX 있는 묶음 2개)"), ("noktx", "KTX 빼고 학습 (KTX 있는 묶음 2개)")):
